@@ -27,8 +27,10 @@ const t = ar
   let attr: Record<string, string> = {};
   try { attr = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch {}
   if (keys.some((k) => qs.get(k))) { attr = Object.fromEntries(keys.filter((k) => qs.get(k)).map((k) => [k, qs.get(k)!])); try { sessionStorage.setItem(KEY, JSON.stringify(attr)); } catch {} }
-  const track = (event: string, params: Record<string, unknown> = {}) => { (window as any).dataLayer = (window as any).dataLayer || []; (window as any).dataLayer.push({ event, ...params }); };
-  document.querySelectorAll<HTMLElement>('[data-event]').forEach((el) => el.addEventListener('click', () => track(el.dataset.event!, { project_id: (document.querySelector('[name=project_id]') as HTMLInputElement | null)?.value })));
+  const track = (event: string, params: Record<string, unknown> = {}) => {
+    if (typeof (window as any).__dueTrack === 'function') (window as any).__dueTrack(event, params);
+    else { (window as any).dataLayer = (window as any).dataLayer || []; (window as any).dataLayer.push({ event, ...params }); }
+  };
   document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
     (form.elements.namedItem('page') as HTMLInputElement).value = location.pathname;
     (form.elements.namedItem('source') as HTMLInputElement).value = attr.utm_source || document.referrer || 'direct';

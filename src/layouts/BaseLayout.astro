@@ -30,6 +30,25 @@ const t = ar
 <link rel="alternate" hreflang={ar ? 'en' : 'ar'} href={altHref}/>
 <meta property="og:title" content={title}/>{description && <meta property="og:description" content={description}/>}<meta property="og:image" content={new URL(image ?? '/brand/og.png', origin).href}/>
 <slot name="head"/>
+{site.ga4Id && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>
+    <script is:inline define:vars={{ ga4Id: site.ga4Id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', ga4Id);
+    </script>
+  </>
+)}
+{site.metaPixelId && (
+  <script is:inline define:vars={{ pixelId: site.metaPixelId }}>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', pixelId);
+    fbq('track', 'PageView');
+  </script>
+)}
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href={ar ? 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap' : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'}/>
 </head>
@@ -108,6 +127,30 @@ const t = ar
   openers.forEach((b) => b.addEventListener('click', open));
   mm.querySelectorAll('[data-mm-close]').forEach((b) => b.addEventListener('click', close));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mm.hidden) close(); });
+  // Unified conversion tracking bridge -> dataLayer + GA4 (gtag) + Meta Pixel (fbq)
+  (window as any).__dueTrack = (event: string, params: Record<string, unknown> = {}) => {
+    (window as any).dataLayer = (window as any).dataLayer || [];
+    (window as any).dataLayer.push({ event, ...params });
+    if (typeof (window as any).gtag === 'function') (window as any).gtag('event', event, params);
+    if (typeof (window as any).fbq === 'function') {
+      const fbMap: Record<string, string> = {
+        generate_lead: 'Lead',
+        click_whatsapp: 'Contact',
+        click_call: 'Contact',
+        download_brochure: 'ViewContent',
+      };
+      const fbEvent = fbMap[event];
+      if (fbEvent) (window as any).fbq('track', fbEvent, params);
+      else (window as any).fbq('trackCustom', event, params);
+    }
+  };
+  document.addEventListener('click', (e) => {
+    const el = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-event]');
+    if (!el) return;
+    const pid = (document.querySelector('[name=project_id]') as HTMLInputElement | null)?.value || '';
+    (window as any).__dueTrack(el.dataset.event!, { project_id: pid, page: location.pathname });
+  });
+
   // Header gets a shadow once the page scrolls.
   const hdr = document.querySelector('.site-header')!;
   const onScroll = () => hdr.classList.toggle('is-scrolled', scrollY > 8);

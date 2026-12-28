@@ -9,6 +9,8 @@ export const site = {
   whatsapp: '201110146344', // international format without "+", e.g. 2010XXXXXXXX
   phone: '+201110146344', // e.g. +2010XXXXXXXX
   leadEndpoint: '', // POST endpoint for the lead form (CRM / webhook)
+  ga4Id: import.meta.env.PUBLIC_GA4_ID || '', // e.g. G-XXXXXXXXXX
+  metaPixelId: import.meta.env.PUBLIC_META_PIXEL_ID || '', // e.g. 1234567890123456
 };
 
 export const whatsappHref = (text: string) => (site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : '#request');
