@@ -9488,7 +9488,68 @@
       }
     ]
   },
-  "BM-079": {},
+  "BM-079": {
+    "hero": [
+      {
+        "file": "projects/rixoz-mall-new-capital/hero/c5a305f9da.jpg",
+        "source": "https://img-2.aqarmap.com.eg/new-aqarmap-media/large/2101/60170b7fe03bd577009030.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "aqarmap"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/rixoz-mall-new-capital/gallery/41e15f0c08.jpg",
+        "source": "https://img-2.aqarmap.com.eg/new-aqarmap-media/large/2101/60170b806b687462471186.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "aqarmap"
+      },
+      {
+        "file": "projects/rixoz-mall-new-capital/gallery/69f6bc66bc.jpg",
+        "source": "https://img-4.aqarmap.com.eg/new-aqarmap-media/large/2101/60170b2a69c0e104494359.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "aqarmap"
+      },
+      {
+        "file": "projects/rixoz-mall-new-capital/gallery/dfe8a3de91.jpg",
+        "source": "https://img-0.aqarmap.com.eg/new-aqarmap-media/large/2101/60170b2be4400517383600.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "aqarmap"
+      },
+      {
+        "file": "projects/rixoz-mall-new-capital/gallery/e811490b39.jpg",
+        "source": "https://img-0.aqarmap.com.eg/new-aqarmap-media/large/2101/60170bca7eb04669175750.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "aqarmap"
+      },
+      {
+        "file": "projects/rixoz-mall-new-capital/gallery/5565bb7038.jpg",
+        "source": "https://img-2.aqarmap.com.eg/new-aqarmap-media/large/2101/60170bc93c09f721949983.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "aqarmap"
+      },
+      {
+        "file": "projects/rixoz-mall-new-capital/gallery/ddb9d1d924.jpg",
+        "source": "https://img-1.aqarmap.com.eg/new-aqarmap-media/large/2101/60170b2b4036b921458095.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "aqarmap"
+      },
+      {
+        "file": "projects/rixoz-mall-new-capital/gallery/a60ac21df4.jpg",
+        "source": "https://img-1.aqarmap.com.eg/new-aqarmap-media/large/2101/60170b2bab449091885753.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "aqarmap"
+      }
+    ]
+  },
   "BM-080": {
     "hero": [
       {

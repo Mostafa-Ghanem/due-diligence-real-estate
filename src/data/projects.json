@@ -41443,8 +41443,8 @@
     "status": "Active Sales",
     "salesSignal": "",
     "price": {
-      "display": "2,731,000 EGP",
-      "basis": "Advertised starting price"
+      "display": "EGP 4,290,000",
+      "basis": "Starting price from Aqarmap Egypt"
     },
     "paymentPlan": "5% down payment plus 5% after one year over 6 years; 10% down payment plus 5% after one year over 7 years; or 15% down payment plus 5% after one year over 8 years.",
     "delivery": "2 years after contract; commercial units are core and shell, while medical and administrative units are fully finished.",
@@ -41455,9 +41455,9 @@
     "publishDecision": "KEEP_CURRENT",
     "source": {
       "primary": "https://flatandvilla.com/en/new-capital/rixoz-mall/",
-      "secondary": "",
+      "secondary": "https://aqarmap.com.eg/en/listing/2726054-projects-rixoz/",
       "date": "2026-10-06",
-      "verifiedAt": "2026-10-06"
+      "verifiedAt": "2026-12-28"
     },
     "seo": {
       "h1": {
