@@ -2,34 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
 import { projectMedia } from '../lib/media';
+import type { InventoryUnit } from '../lib/calculator';
 import rawInventory from '../data/inventory.json';
-
-interface InventoryUnit {
-  unitId: string;
-  projectId: string;
-  projectSlug: string;
-  projectNameEn: string;
-  projectNameAr: string;
-  developer: string;
-  areaEn: string;
-  areaAr: string;
-  unitTypeEn: string;
-  unitTypeAr: string;
-  bedrooms: number | null;
-  bathrooms: number | null;
-  areaSqm: number | null;
-  priceEgp: number;
-  downPaymentPct: number;
-  downPaymentEgp: number;
-  years: number;
-  monthlyEgp: number;
-  quarterlyEgp: number;
-  deliveryYear: number | null;
-  statusCode: string;
-  source: string;
-  verifiedAt: string;
-  floorPlanUrl: string | null;
-}
 
 interface Props { lang: 'en' | 'ar'; mode?: 'client' | 'advisor' }
 const { lang, mode = 'client' } = Astro.props;
@@ -48,6 +22,20 @@ const devs = [...new Set(units.map((u) => u.developer))].sort();
 const uniqueProjects = new Set(units.map((u) => u.projectId)).size;
 const latestDate = units.map((u) => u.verifiedAt).sort().reverse()[0] ?? '2026-12-28';
 
+const presets = ar
+  ? [
+      { label: 'مقدم 500 ألف · قسط 35 ألف', dp: 500000, inst: 35000, del: '' },
+      { label: 'مقدم 1 مليون · قسط 65 ألف', dp: 1000000, inst: 65000, del: '' },
+      { label: 'مقدم 2 مليون · قسط 120 ألف', dp: 2000000, inst: 120000, del: '' },
+      { label: 'استلام فوري (حتى 2026)', dp: 0, inst: 0, del: '2026' },
+    ]
+  : [
+      { label: '500K Down · 35K/mo', dp: 500000, inst: 35000, del: '' },
+      { label: '1M Down · 65K/mo', dp: 1000000, inst: 65000, del: '' },
+      { label: '2M Down · 120K/mo', dp: 2000000, inst: 120000, del: '' },
+      { label: 'Ready to Move (by 2026)', dp: 0, inst: 0, del: '2026' },
+    ];
+
 const t = ar
   ? {
       title: advisor
@@ -57,8 +45,9 @@ const t = ar
       badge: advisor ? 'وضع المستشار العقاري — Advisor Mode' : 'حاسبة ذكية بالمخزون الحي',
       h1: advisor ? 'حاسبة المخزون وتجهيز عروض العملاء' : 'اعرف الوحدات المناسبة لميزانيتك فورًا',
       lead: advisor
-        ? `ابحث في ${units.length.toLocaleString('en-US')} وحدة عبر ${uniqueProjects} مشروعًا، ارفع شيت المطور اليومي (CSV)، وجهّز عرض واتساب احترافي للعميل بضغطة زر.`
+        ? `ابحث في ${units.length.toLocaleString('en-US')} وحدة عبر ${uniqueProjects} مشروعًا، ارفع شيت المطور اليومي (CSV)، وجهّز عرض واتساب أو PDF مقارن للعميل بضغطة زر.`
         : `أدخل المقدم المتاح والقسط الشهري أو الربع سنوي المناسب لك، وسنعرض لك فورًا كل الوحدات والمشروعات المتوافقة مع ميزانيتك من أصل ${units.length.toLocaleString('en-US')} وحدة محدثة بتاريخ ${latestDate}.`,
+      searchPh: 'ابحث باسم المشروع، المطور، المنطقة، أو نوع الوحدة...',
       dpLabel: 'المقدم المتاح (جنيه)',
       dpPh: 'مثال: 1000000',
       instLabel: 'أقصى قسط متاح (جنيه)',
@@ -85,14 +74,18 @@ const t = ar
       sortDp: 'الأقل مقدمًا',
       sortPrice: 'الأقل سعرًا',
       reset: 'إعادة ضبط',
+      shareLink: 'نسخ رابط البحث',
       switchMode: advisor ? 'التبديل لوضع العميل' : 'وضع المستشار العقاري',
       switchHref: advisor ? `${p}/calculator/` : `${p}/advisor/`,
       csvTitle: 'استيراد شيت توافر المطور (CSV / Excel)',
-      csvHelp: 'ارفع ملف CSV بأعمدة (project, developer, area, type, bedrooms, sqm, price, dp_pct, years) لدمج مخزون المطور الحي مباشرة داخل الحاسبة.',
+      csvHelp: 'ارفع ملف CSV بأعمدة (project, developer, area, type, bedrooms, sqm, price, dp_pct, years, delivery) لدمج مخزون المطور الحي فورًا.',
+      csvSample: 'تحميل نموذج CSV',
+      clientPh: 'اسم العميل (للـ Quote / PDF)',
+      advisorPh: 'اسم المستشار العقاري',
       quoteBarTitle: 'وحدات مختارة للعرض:',
       copyQuote: 'نسخ عرض واتساب',
-      sendQuote: 'إرسال العرض على واتساب',
-      printQuote: 'طباعة / PDF',
+      sendQuote: 'إرسال على واتساب',
+      previewProposal: 'معاينة ومقارنة PDF',
       clearQuote: 'مسح',
       copied: 'تم النسخ ✓',
     }
@@ -104,8 +97,9 @@ const t = ar
       badge: advisor ? 'Sales Advisor Mode' : 'Live Inventory Budget Matcher',
       h1: advisor ? 'Advisor Inventory & Client Quote Builder' : 'Find units that fit your exact budget',
       lead: advisor
-        ? `Search ${units.length.toLocaleString('en-US')} units across ${uniqueProjects} projects, import live developer CSV stock sheets, and generate ready-to-send WhatsApp client quotes.`
+        ? `Search ${units.length.toLocaleString('en-US')} units across ${uniqueProjects} projects, import live developer CSV stock sheets, and generate ready-to-send WhatsApp & PDF proposals.`
         : `Enter your available down payment and preferred monthly or quarterly installment to instantly match verified units across ${units.length.toLocaleString('en-US')} listings updated ${latestDate}.`,
+      searchPh: 'Search project, developer, area, or unit type...',
       dpLabel: 'Available Down Payment (EGP)',
       dpPh: 'e.g. 1000000',
       instLabel: 'Max Installment (EGP)',
@@ -132,14 +126,18 @@ const t = ar
       sortDp: 'Lowest down payment',
       sortPrice: 'Lowest total price',
       reset: 'Reset',
+      shareLink: 'Copy filter link',
       switchMode: advisor ? 'Switch to Client View' : 'Sales Advisor Mode',
       switchHref: advisor ? `${p}/calculator/` : `${p}/advisor/`,
       csvTitle: 'Import Live Developer Stock Sheet (CSV)',
-      csvHelp: 'Drop a CSV with columns (project, developer, area, type, bedrooms, sqm, price, dp_pct, years) to filter live brokerage stock alongside market inventory.',
-      quoteBarTitle: 'Selected for client quote:',
+      csvHelp: 'Upload a CSV with columns (project, developer, area, type, bedrooms, sqm, price, dp_pct, years, delivery) to merge live brokerage stock.',
+      csvSample: 'Download CSV Template',
+      clientPh: 'Client name (for Quote / PDF)',
+      advisorPh: 'Advisor name',
+      quoteBarTitle: 'selected for proposal:',
       copyQuote: 'Copy WhatsApp Quote',
       sendQuote: 'Send via WhatsApp',
-      printQuote: 'Print / PDF',
+      previewProposal: 'Compare & Print PDF',
       clearQuote: 'Clear',
       copied: 'Copied ✓',
     };
@@ -153,6 +151,12 @@ const t = ar
   .calc-hero p{color:rgba(255,255,255,.78);max-width:72ch}
   .calc-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
   .calc-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:-22px;box-shadow:var(--shadow-card);position:relative;z-index:2}
+  .calc-search-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .calc-search-row input{flex:1 1 280px;height:44px;border:1px solid var(--line-strong);border-radius:10px;padding:0 14px;background:#FAF8F5;font-size:.95rem;color:var(--ink)}
+  .calc-search-row input:focus{outline:none;border-color:var(--gold-dark);background:#fff}
+  .calc-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .preset-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--warm);color:var(--ink);font-size:.8rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+  .preset-btn:hover,.preset-btn.is-on{background:#0F0F10;color:#E3CAA8;border-color:#0F0F10}
   .calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   @media(max-width:960px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:560px){.calc-grid{grid-template-columns:1fr}}
@@ -166,7 +170,7 @@ const t = ar
   .calc-stats{display:flex;flex-wrap:wrap;gap:10px}
   .stat-pill{background:var(--warm);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--ink)}
   .stat-pill b{color:var(--gold-dark)}
-  .u-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:90px}
+  .u-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:100px}
   @media(max-width:1000px){.u-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:640px){.u-grid{grid-template-columns:1fr}}
   .ucard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
@@ -187,11 +191,30 @@ const t = ar
   .ucard-nums .hi strong{color:var(--gold-dark);font-size:1rem}
   .ucard-actions{display:flex;gap:8px;margin-top:6px}
   .ucard-actions .btn{flex:1;height:40px;font-size:.84rem;padding:0 12px}
-  .advisor-box{margin-top:16px;padding:16px;border-radius:12px;background:#FAF7F2;border:1px dashed var(--gold-dark);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-  .quote-bar{position:fixed;bottom:16px;inset-inline:16px;max-width:960px;margin-inline:auto;z-index:85;background:#0F0F10;color:#fff;border:1px solid rgba(200,165,126,.45);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-float);display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .advisor-box{margin-top:16px;padding:16px;border-radius:12px;background:#FAF7F2;border:1px dashed var(--gold-dark);display:grid;gap:12px}
+  .advisor-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+  .advisor-meta-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:600px){.advisor-meta-inputs{grid-template-columns:1fr}}
+  .advisor-meta-inputs input{height:40px;border:1px solid var(--line-strong);border-radius:8px;padding:0 12px;background:#fff;font-size:.88rem}
+  .quote-bar{position:fixed;bottom:16px;inset-inline:16px;max-width:980px;margin-inline:auto;z-index:85;background:#0F0F10;color:#fff;border:1px solid rgba(200,165,126,.45);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-float);display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .quote-bar.is-on{display:flex}
   .u-select{position:absolute;top:10px;inset-inline-end:10px;background:#fff;border-radius:8px;padding:4px 8px;display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
   .load-more-wrap{text-align:center;padding-bottom:70px}
+  /* Branded Proposal Comparison Modal */
+  .prop-modal{position:fixed;inset:0;z-index:220;background:rgba(10,10,12,.82);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px;overflow:auto}
+  .prop-modal.is-open{display:grid}
+  .prop-sheet{background:#fff;color:var(--ink);border-radius:18px;max-width:960px;width:100%;padding:28px;box-shadow:var(--shadow-float)}
+  .prop-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:16px;border-bottom:2px solid #0F0F10;margin-bottom:20px;flex-wrap:wrap}
+  .prop-brand{background:#0F0F10;padding:10px 16px;border-radius:10px}
+  .prop-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+  .prop-tbl th,.prop-tbl td{padding:10px 12px;border:1px solid var(--line);text-align:start}
+  .prop-tbl th{background:var(--warm);font-weight:700}
+  .prop-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+  @media print{
+    .site-header,.dest-bar,.site-footer,.calc-hero,.calc-panel,.calc-summary,.u-grid,.load-more-wrap,.quote-bar,.tabbar,.shortlist-bar,.prop-actions{display:none!important}
+    .prop-modal{position:static!important;background:#fff!important;padding:0!important;display:block!important}
+    .prop-sheet{box-shadow:none!important;padding:0!important;max-width:none!important}
+  }
 </style>
 
 <section class="calc-hero">
@@ -209,6 +232,15 @@ const t = ar
 
 <div class="container">
   <div class="calc-panel">
+    <div class="calc-search-row">
+      <input id="c-q" type="search" placeholder={t.searchPh} autocomplete="off"/>
+      <button type="button" id="c-share" class="btn btn-outline btn-sm">{t.shareLink}</button>
+    </div>
+    <div class="calc-presets">
+      {presets.map((pr) => (
+        <button type="button" class="preset-btn" data-preset-dp={pr.dp} data-preset-inst={pr.inst} data-preset-del={pr.del}>{pr.label}</button>
+      ))}
+    </div>
     <div class="calc-grid">
       <div class="cf">
         <label for="c-dp">{t.dpLabel}</label>
@@ -281,13 +313,20 @@ const t = ar
 
     {advisor && (
       <div class="advisor-box">
-        <div>
-          <strong style="display:block;color:var(--ink)">{t.csvTitle}</strong>
-          <small style="color:var(--muted)">{t.csvHelp}</small>
+        <div class="advisor-meta-inputs">
+          <input id="c-client-name" type="text" placeholder={t.clientPh}/>
+          <input id="c-advisor-name" type="text" placeholder={t.advisorPh}/>
         </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <input id="c-csv" type="file" accept=".csv,.txt" style="font-size:.82rem"/>
-          <span id="c-csv-status" style="font-size:.8rem;font-weight:600;color:var(--ok)"></span>
+        <div class="advisor-row">
+          <div>
+            <strong style="display:block;color:var(--ink)">{t.csvTitle}</strong>
+            <small style="color:var(--muted)">{t.csvHelp}</small>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button type="button" id="c-csv-tpl" class="btn btn-outline btn-sm">{t.csvSample}</button>
+            <input id="c-csv" type="file" accept=".csv,.txt" style="font-size:.82rem"/>
+            <span id="c-csv-status" style="font-size:.8rem;font-weight:600;color:var(--ok)"></span>
+          </div>
         </div>
       </div>
     )}
@@ -301,106 +340,113 @@ const t = ar
 </div>
 
 {advisor && (
-  <div class="quote-bar" id="q-bar">
-    <span><b id="q-count">0</b> {t.quoteBarTitle}</span>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" id="q-copy" class="btn btn-primary btn-sm">{t.copyQuote}</button>
-      <a id="q-wa" class="btn btn-wa btn-sm" target="_blank" rel="noopener">{t.sendQuote}</a>
-      <button type="button" id="q-print" class="btn btn-ghost-light btn-sm">{t.printQuote}</button>
-      <button type="button" id="q-clear" class="btn btn-ghost-light btn-sm">{t.clearQuote}</button>
+  <>
+    <div class="quote-bar" id="q-bar">
+      <span><b id="q-count">0</b> {t.quoteBarTitle}</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" id="q-copy" class="btn btn-primary btn-sm">{t.copyQuote}</button>
+        <a id="q-wa" class="btn btn-wa btn-sm" target="_blank" rel="noopener">{t.sendQuote}</a>
+        <button type="button" id="q-preview" class="btn btn-ghost-light btn-sm">{t.previewProposal}</button>
+        <button type="button" id="q-clear" class="btn btn-ghost-light btn-sm">{t.clearQuote}</button>
+      </div>
     </div>
-  </div>
+    <div class="prop-modal" id="prop-modal" role="dialog" aria-modal="true">
+      <div class="prop-sheet">
+        <div class="prop-head">
+          <div class="prop-brand"><img src="/brand/lockup-dark.svg" alt="D.U.E Diligence Real Estate" width="160" height="42"/></div>
+          <div id="prop-meta" style="text-align:end;font-size:.85rem;color:var(--muted)"></div>
+        </div>
+        <div style="overflow-x:auto"><table class="prop-tbl" id="prop-tbl"></table></div>
+        <p style="margin-top:14px;font-size:.78rem;color:var(--muted)">
+          {ar ? `تم إعداد هذا العرض عبر D.U.E Diligence العقارية — للتواصل: ${site.phone}` : `Prepared by D.U.E Diligence Real Estate — Contact: ${site.phone}`}
+        </p>
+        <div class="prop-actions">
+          <button type="button" id="prop-print-btn" class="btn btn-primary btn-sm">{ar ? 'طباعة / حفظ PDF' : 'Print / Save PDF'}</button>
+          <button type="button" id="prop-close-btn" class="btn btn-outline btn-sm">{ar ? 'إغلاق' : 'Close'}</button>
+        </div>
+      </div>
+    </div>
+  </>
 )}
 
 <script id="inv-data" type="application/json" set:html={JSON.stringify(units)}></script>
-<script define:vars={{ ar, advisor, waNum: site.whatsapp, basePrefix: p, copiedLabel: t.copied, copyLabel: t.copyQuote }}>
-  const baseUnits = JSON.parse(document.getElementById('inv-data').textContent || '[]');
-  let liveUnits = [];
-  let filtered = [];
+<script>
+  import { filterAndSortUnits, parseCsvStock, formatMoney, buildClientQuote, type InventoryUnit } from '../lib/calculator';
+
+  const ar = document.documentElement.lang === 'ar';
+  const advisor = location.pathname.includes('/advisor');
+  const basePrefix = ar ? '/ar' : '';
+  const waNum = '201110146344';
+
+  const baseUnits: InventoryUnit[] = JSON.parse(document.getElementById('inv-data')?.textContent || '[]');
+  let liveUnits: InventoryUnit[] = [];
+  let filtered: InventoryUnit[] = [];
   let shownLimit = 24;
-  const selectedIds = new Set();
+  const selectedIds = new Set<string>();
 
-  const $ = (id) => document.getElementById(id);
-  const fmtM = (n) => {
-    if (!n) return '—';
-    if (n >= 1e6) {
-      const v = Math.round((n / 1e6) * 100) / 100;
-      return ar ? `${v} مليون ج.م` : `EGP ${v}M`;
-    }
-    return ar ? `${Math.round(n).toLocaleString('en-US')} ج.م` : `EGP ${Math.round(n).toLocaleString('en-US')}`;
-  };
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
+  const getAllUnits = () => [...liveUnits, ...baseUnits];
 
-  function getAllUnits() {
-    return [...liveUnits, ...baseUnits];
+  // Hydrate initial filters from URL query parameters
+  const qs = new URLSearchParams(location.search);
+  const hydrate = (id: string, key: string) => { const v = qs.get(key); const el = $<HTMLInputElement | HTMLSelectElement>(id); if (v && el) el.value = v; };
+  hydrate('c-q', 'q'); hydrate('c-dp', 'dp'); hydrate('c-inst', 'inst'); hydrate('c-period', 'period');
+  hydrate('c-price', 'price'); hydrate('c-area', 'area'); hydrate('c-type', 'type'); hydrate('c-beds', 'beds'); hydrate('c-del', 'del');
+
+  function currentCriteria() {
+    return {
+      q: $<HTMLInputElement>('c-q')?.value || '',
+      dpMax: Number($<HTMLInputElement>('c-dp')?.value) || 0,
+      instMax: Number($<HTMLInputElement>('c-inst')?.value) || 0,
+      period: ($<HTMLSelectElement>('c-period')?.value === 'quarterly' ? 'quarterly' : 'monthly') as 'monthly' | 'quarterly',
+      priceMax: Number($<HTMLInputElement>('c-price')?.value) || 0,
+      area: $<HTMLSelectElement>('c-area')?.value || '',
+      type: $<HTMLSelectElement>('c-type')?.value || '',
+      beds: Number($<HTMLSelectElement>('c-beds')?.value) || 0,
+      deliveryMax: Number($<HTMLSelectElement>('c-del')?.value) || 0,
+      developer: $<HTMLSelectElement>('c-dev')?.value || '',
+      stretch: $<HTMLInputElement>('c-stretch')?.checked ?? true,
+      sort: ($<HTMLSelectElement>('c-sort')?.value || 'best') as 'best' | 'monthly' | 'dp' | 'price',
+    };
   }
 
   function applyFilters() {
-    const dpMax = Number($('c-dp').value) || 0;
-    const instMax = Number($('c-inst').value) || 0;
-    const period = $('c-period').value;
-    const priceMax = Number($('c-price').value) || 0;
-    const area = $('c-area').value;
-    const type = $('c-type').value;
-    const beds = Number($('c-beds').value) || 0;
-    const del = Number($('c-del').value) || 0;
-    const dev = $('c-dev') ? $('c-dev').value : '';
-    const stretch = $('c-stretch').checked ? 1.1 : 1.0;
-    const sort = $('c-sort').value;
-
-    filtered = getAllUnits().filter((u) => {
-      if (area && u.areaEn !== area) return false;
-      if (type && u.unitTypeEn !== type) return false;
-      if (dev && u.developer !== dev) return false;
-      if (beds && (u.bedrooms == null || u.bedrooms < beds)) return false;
-      if (del && (!u.deliveryYear || u.deliveryYear > del)) return false;
-      if (priceMax && u.priceEgp > priceMax * stretch) return false;
-      if (dpMax && u.downPaymentEgp > dpMax * stretch) return false;
-      if (instMax) {
-        const val = period === 'quarterly' ? u.quarterlyEgp : u.monthlyEgp;
-        if (val > instMax * stretch) return false;
-      }
-      return true;
-    });
-
-    if (sort === 'monthly') filtered.sort((a, b) => a.monthlyEgp - b.monthlyEgp);
-    else if (sort === 'dp') filtered.sort((a, b) => a.downPaymentEgp - b.downPaymentEgp);
-    else if (sort === 'price') filtered.sort((a, b) => a.priceEgp - b.priceEgp);
-    else if (dpMax || instMax || priceMax) {
-      // Closest to upper budget first (highest value within budget)
-      filtered.sort((a, b) => b.priceEgp - a.priceEgp);
-    } else {
-      // Default: live developer stock first, then newest projects
-      filtered.sort((a, b) => (a.source === 'live_stock' ? 0 : 1) - (b.source === 'live_stock' ? 0 : 1));
-    }
-
+    filtered = filterAndSortUnits(getAllUnits(), currentCriteria());
     shownLimit = 24;
     render();
   }
 
   function render() {
-    const period = $('c-period').value;
+    const period = $<HTMLSelectElement>('c-period')?.value === 'quarterly' ? 'quarterly' : 'monthly';
     const projCount = new Set(filtered.map((u) => u.projectId)).size;
     const minMonthly = filtered.length ? Math.min(...filtered.map((u) => u.monthlyEgp)) : 0;
     const minDp = filtered.length ? Math.min(...filtered.map((u) => u.downPaymentEgp)) : 0;
 
-    $('c-stats').innerHTML = ar
-      ? `<span class="stat-pill"><b>${filtered.length}</b> وحدة مطابقة</span>
-         <span class="stat-pill"><b>${projCount}</b> مشروع</span>
-         ${minDp ? `<span class="stat-pill">أقل مقدم: <b>${fmtM(minDp)}</b></span>` : ''}
-         ${minMonthly ? `<span class="stat-pill">أقل قسط شهري: <b>${fmtM(minMonthly)}</b></span>` : ''}`
-      : `<span class="stat-pill"><b>${filtered.length}</b> matching units</span>
-         <span class="stat-pill"><b>${projCount}</b> projects</span>
-         ${minDp ? `<span class="stat-pill">Min down payment: <b>${fmtM(minDp)}</b></span>` : ''}
-         ${minMonthly ? `<span class="stat-pill">Min monthly: <b>${fmtM(minMonthly)}</b></span>` : ''}`;
+    const statsEl = $('c-stats');
+    if (statsEl) {
+      statsEl.innerHTML = ar
+        ? `<span class="stat-pill"><b>${filtered.length}</b> وحدة مطابقة</span>
+           <span class="stat-pill"><b>${projCount}</b> مشروع</span>
+           ${minDp ? `<span class="stat-pill">أقل مقدم: <b>${formatMoney(minDp, true)}</b></span>` : ''}
+           ${minMonthly ? `<span class="stat-pill">أقل قسط شهري: <b>${formatMoney(minMonthly, true)}</b></span>` : ''}`
+        : `<span class="stat-pill"><b>${filtered.length}</b> matching units</span>
+           <span class="stat-pill"><b>${projCount}</b> projects</span>
+           ${minDp ? `<span class="stat-pill">Min down payment: <b>${formatMoney(minDp, false)}</b></span>` : ''}
+           ${minMonthly ? `<span class="stat-pill">Min monthly: <b>${formatMoney(minMonthly, false)}</b></span>` : ''}`;
+    }
+
+    const gridEl = $('c-grid');
+    const moreBtn = $('c-more');
+    if (!gridEl) return;
 
     const slice = filtered.slice(0, shownLimit);
     if (!slice.length) {
-      $('c-grid').innerHTML = `<p style="grid-column:1/-1;padding:40px 0;color:var(--muted)">${ar ? 'لا توجد وحدات تطابق هذه الميزانية حاليًا — جرّب زيادة المقدم أو القسط أو تفعيل المرونة +10%.' : 'No units match this budget yet — try adjusting down payment, installment, or enabling +10% stretch.'}</p>`;
-      $('c-more').style.display = 'none';
+      gridEl.innerHTML = `<p style="grid-column:1/-1;padding:40px 0;color:var(--muted)">${ar ? 'لا توجد وحدات تطابق هذه الميزانية حاليًا — جرّب زيادة المقدم أو القسط أو تفعيل المرونة +10%.' : 'No units match this budget yet — try adjusting down payment, installment, or enabling +10% stretch.'}</p>`;
+      if (moreBtn) moreBtn.style.display = 'none';
       return;
     }
 
-    $('c-grid').innerHTML = slice.map((u) => {
+    gridEl.innerHTML = slice.map((u) => {
       const pName = ar ? u.projectNameAr : u.projectNameEn;
       const aName = ar ? u.areaAr : u.areaEn;
       const tName = ar ? u.unitTypeAr : u.unitTypeEn;
@@ -408,9 +454,10 @@ const t = ar
       const instLbl = period === 'quarterly' ? (ar ? 'قسط ربع سنوي' : 'Quarterly') : (ar ? 'قسط شهري' : 'Monthly');
       const srcTag = u.source === 'live_stock' ? (ar ? 'مخزون حي' : 'Live Stock') : u.source === 'propertyfinder_unit' ? (ar ? 'وحدة موثّقة' : 'Verified Unit') : (ar ? 'سعر مبدئي' : 'Starting Price');
       const waMsg = ar
-        ? `مرحبًا، أريد تفاصيل وحدة (${tName}) في مشروع ${pName} (${aName}) — السعر ${fmtM(u.priceEgp)}، مقدم ${u.downPaymentPct}% (${fmtM(u.downPaymentEgp)})، قسط ${instLbl} ${fmtM(instVal)} على ${u.years} سنوات.`
-        : `Hi, I am interested in a ${tName} at ${pName} (${aName}) — Price ${fmtM(u.priceEgp)}, ${u.downPaymentPct}% down (${fmtM(u.downPaymentEgp)}), ${instLbl} ${fmtM(instVal)} over ${u.years} yrs.`;
-      const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}` : `${basePrefix}/projects/${u.projectSlug}/#request`;
+        ? `مرحبًا، أريد تفاصيل وحدة (${tName}) في مشروع ${pName} (${aName}) — السعر ${formatMoney(u.priceEgp, true)}، مقدم ${u.downPaymentPct}% (${formatMoney(u.downPaymentEgp, true)})، قسط ${instLbl} ${formatMoney(instVal, true)} على ${u.years} سنوات.`
+        : `Hi, I am interested in a ${tName} at ${pName} (${aName}) — Price ${formatMoney(u.priceEgp, false)}, ${u.downPaymentPct}% down (${formatMoney(u.downPaymentEgp, false)}), ${instLbl} ${formatMoney(instVal, false)} over ${u.years} yrs.`;
+      const waHref = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
+      const projHref = u.projectSlug ? `${basePrefix}/projects/${u.projectSlug}/` : `${basePrefix}/projects/`;
       const checked = selectedIds.has(u.unitId) ? 'checked' : '';
 
       return `<article class="ucard">
@@ -422,7 +469,7 @@ const t = ar
         </div>
         <div class="ucard-body">
           <div class="ucard-meta">${aName} · ${u.developer}</div>
-          <a class="ucard-title" href="${basePrefix}/projects/${u.projectSlug}/">${pName}</a>
+          <a class="ucard-title" href="${projHref}">${pName}</a>
           <div class="ucard-specs">
             ${u.bedrooms ? `<span>${u.bedrooms} ${ar ? 'غرف' : 'Beds'}</span>` : ''}
             ${u.areaSqm ? `<span>${u.areaSqm} ${ar ? 'م²' : 'm²'}</span>` : ''}
@@ -431,26 +478,26 @@ const t = ar
             ${u.deliveryYear ? `<span>${ar ? 'تسليم' : 'Delivery'} ${u.deliveryYear}</span>` : ''}
           </div>
           <div class="ucard-nums">
-            <div class="hi"><small>${ar ? 'السعر' : 'Total Price'}</small><strong>${fmtM(u.priceEgp)}</strong></div>
-            <div class="hi"><small>${instLbl}</small><strong>${fmtM(instVal)}</strong></div>
-            <div><small>${ar ? 'المقدم المطلوب' : 'Down Payment'}</small><strong>${fmtM(u.downPaymentEgp)}</strong></div>
+            <div class="hi"><small>${ar ? 'السعر' : 'Total Price'}</small><strong>${formatMoney(u.priceEgp, ar)}</strong></div>
+            <div class="hi"><small>${instLbl}</small><strong>${formatMoney(instVal, ar)}</strong></div>
+            <div><small>${ar ? 'المقدم المطلوب' : 'Down Payment'}</small><strong>${formatMoney(u.downPaymentEgp, ar)}</strong></div>
             <div><small>${ar ? 'مدة التقسيط' : 'Term'}</small><strong>${u.years} ${ar ? 'سنوات' : 'years'}</strong></div>
           </div>
           <div class="ucard-actions">
-            <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener">${ar ? 'واتساب' : 'WhatsApp'}</a>
-            <a class="btn btn-outline" href="${basePrefix}/projects/${u.projectSlug}/">${ar ? 'تفاصيل المشروع' : 'Project'}</a>
+            <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener" data-event="click_whatsapp">${ar ? 'واتساب' : 'WhatsApp'}</a>
+            ${u.floorPlanUrl ? `<a class="btn btn-outline" href="${u.floorPlanUrl}" target="_blank" rel="noopener">${ar ? 'المسقط' : 'Floor Plan'}</a>` : `<a class="btn btn-outline" href="${projHref}">${ar ? 'تفاصيل المشروع' : 'Project'}</a>`}
           </div>
         </div>
       </article>`;
     }).join('');
 
-    $('c-more').style.display = filtered.length > shownLimit ? 'inline-flex' : 'none';
+    if (moreBtn) moreBtn.style.display = filtered.length > shownLimit ? 'inline-flex' : 'none';
 
     if (advisor) {
-      $('c-grid').querySelectorAll('[data-pick]').forEach((cb) => {
-        cb.addEventListener('change', (e) => {
-          const id = e.target.dataset.pick;
-          if (e.target.checked) selectedIds.add(id);
+      gridEl.querySelectorAll<HTMLInputElement>('[data-pick]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.pick!;
+          if (cb.checked) selectedIds.add(id);
           else selectedIds.delete(id);
           updateQuoteBar();
         });
@@ -458,108 +505,150 @@ const t = ar
     }
   }
 
-  function buildQuoteText() {
-    const picks = getAllUnits().filter((u) => selectedIds.has(u.unitId));
-    const head = ar
-      ? `*عرض ترشيحات عقارية — D.U.E Diligence Real Estate*\n`
-      : `*Curated Property Shortlist — D.U.E Diligence Real Estate*\n`;
-    const lines = picks.map((u, i) =>
-      ar
-        ? `\n${i + 1}) *${u.projectNameAr}* (${u.areaAr} — ${u.developer})\n• الوحدة: ${u.unitTypeAr}${u.areaSqm ? ` — ${u.areaSqm} م²` : ''}${u.bedrooms ? ` — ${u.bedrooms} غرف` : ''}\n• السعر: ${fmtM(u.priceEgp)}\n• المقدم (${u.downPaymentPct}%): ${fmtM(u.downPaymentEgp)}\n• القسط الشهري: ${fmtM(u.monthlyEgp)} (أو ${fmtM(u.quarterlyEgp)} ربع سنوي) على ${u.years} سنوات`
-        : `\n${i + 1}) *${u.projectNameEn}* (${u.areaEn} — ${u.developer})\n• Unit: ${u.unitTypeEn}${u.areaSqm ? ` — ${u.areaSqm} m²` : ''}${u.bedrooms ? ` — ${u.bedrooms} Beds` : ''}\n• Price: ${fmtM(u.priceEgp)}\n• Down payment (${u.downPaymentPct}%): ${fmtM(u.downPaymentEgp)}\n• Monthly: ${fmtM(u.monthlyEgp)} (${fmtM(u.quarterlyEgp)} quarterly) over ${u.years} yrs`
-    );
-    return head + lines.join('\n');
+  function getSelectedPicks() {
+    return getAllUnits().filter((u) => selectedIds.has(u.unitId));
+  }
+
+  function currentQuoteText() {
+    return buildClientQuote(getSelectedPicks(), {
+      ar,
+      clientName: $<HTMLInputElement>('c-client-name')?.value.trim(),
+      advisorName: $<HTMLInputElement>('c-advisor-name')?.value.trim(),
+    });
   }
 
   function updateQuoteBar() {
     if (!advisor) return;
     const bar = $('q-bar');
-    $('q-count').textContent = String(selectedIds.size);
-    bar.classList.toggle('is-on', selectedIds.size > 0);
-    if (selectedIds.size > 0) {
-      $('q-wa').href = `https://wa.me/?text=${encodeURIComponent(buildQuoteText())}`;
-    }
+    const cnt = $('q-count');
+    const wa = $<HTMLAnchorElement>('q-wa');
+    if (cnt) cnt.textContent = String(selectedIds.size);
+    bar?.classList.toggle('is-on', selectedIds.size > 0);
+    if (wa && selectedIds.size > 0) wa.href = `https://wa.me/?text=${encodeURIComponent(currentQuoteText())}`;
   }
 
-  ['c-dp', 'c-inst', 'c-period', 'c-price', 'c-area', 'c-type', 'c-beds', 'c-del', 'c-stretch', 'c-sort', 'c-dev']
-    .map($)
-    .filter(Boolean)
-    .forEach((el) => el.addEventListener(el.tagName === 'INPUT' && el.type === 'number' ? 'input' : 'change', applyFilters));
+  function openProposalModal() {
+    const picks = getSelectedPicks();
+    if (!picks.length) return;
+    const modal = $('prop-modal');
+    const tbl = $('prop-tbl');
+    const meta = $('prop-meta');
+    const client = $<HTMLInputElement>('c-client-name')?.value.trim();
+    const adv = $<HTMLInputElement>('c-advisor-name')?.value.trim();
+    if (meta) {
+      meta.innerHTML = [
+        client ? `<div><b>${ar ? 'العميل:' : 'Client:'}</b> ${client}</div>` : '',
+        adv ? `<div><b>${ar ? 'المستشار:' : 'Advisor:'}</b> ${adv}</div>` : '',
+        `<div>${new Date().toISOString().slice(0, 10)}</div>`,
+      ].filter(Boolean).join('');
+    }
+    if (tbl) {
+      const headers = ar
+        ? ['المشروع', 'المنطقة', 'المطور', 'الوحدة / المساحة', 'السعر', 'المقدم', 'القسط الشهري', 'السنوات', 'التسليم']
+        : ['Project', 'Area', 'Developer', 'Unit / Size', 'Price', 'Down Payment', 'Monthly', 'Years', 'Delivery'];
+      tbl.innerHTML = `<thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${picks.map((u) => `<tr>
+        <td><b>${ar ? u.projectNameAr : u.projectNameEn}</b></td>
+        <td>${ar ? u.areaAr : u.areaEn}</td>
+        <td>${u.developer}</td>
+        <td>${ar ? u.unitTypeAr : u.unitTypeEn}${u.areaSqm ? ` · ${u.areaSqm}m²` : ''}${u.bedrooms ? ` · ${u.bedrooms}BR` : ''}</td>
+        <td><b>${formatMoney(u.priceEgp, ar)}</b></td>
+        <td>${u.downPaymentPct}% (${formatMoney(u.downPaymentEgp, ar)})</td>
+        <td><b>${formatMoney(u.monthlyEgp, ar)}</b></td>
+        <td>${u.years}</td>
+        <td>${u.deliveryYear ?? '—'}</td>
+      </tr>`).join('')}</tbody>`;
+    }
+    modal?.classList.add('is-open');
+  }
 
-  $('c-reset').addEventListener('click', () => {
-    ['c-dp', 'c-inst', 'c-price', 'c-area', 'c-type', 'c-beds', 'c-del', 'c-dev'].map($).filter(Boolean).forEach((el) => (el.value = ''));
-    $('c-period').value = 'monthly';
-    $('c-sort').value = 'best';
-    $('c-stretch').checked = true;
+  ['c-q', 'c-dp', 'c-inst', 'c-period', 'c-price', 'c-area', 'c-type', 'c-beds', 'c-del', 'c-stretch', 'c-sort', 'c-dev']
+    .map((id) => $(id))
+    .filter(Boolean)
+    .forEach((el) => el!.addEventListener(el!.tagName === 'INPUT' && ((el as HTMLInputElement).type === 'number' || (el as HTMLInputElement).type === 'search') ? 'input' : 'change', applyFilters));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-preset-dp]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('is-on'));
+      btn.classList.add('is-on');
+      const dp = $<HTMLInputElement>('c-dp');
+      const inst = $<HTMLInputElement>('c-inst');
+      const del = $<HTMLSelectElement>('c-del');
+      if (dp) dp.value = Number(btn.dataset.presetDp) ? btn.dataset.presetDp! : '';
+      if (inst) inst.value = Number(btn.dataset.presetInst) ? btn.dataset.presetInst! : '';
+      if (del) del.value = btn.dataset.presetDel || '';
+      applyFilters();
+    });
+  });
+
+  $('c-reset')?.addEventListener('click', () => {
+    ['c-q', 'c-dp', 'c-inst', 'c-price', 'c-area', 'c-type', 'c-beds', 'c-del', 'c-dev'].forEach((id) => {
+      const el = $<HTMLInputElement | HTMLSelectElement>(id);
+      if (el) el.value = '';
+    });
+    const per = $<HTMLSelectElement>('c-period'); if (per) per.value = 'monthly';
+    const srt = $<HTMLSelectElement>('c-sort'); if (srt) srt.value = 'best';
+    const str = $<HTMLInputElement>('c-stretch'); if (str) str.checked = true;
+    document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('is-on'));
     applyFilters();
   });
 
-  $('c-more').addEventListener('click', () => {
-    shownLimit += 24;
-    render();
+  $('c-share')?.addEventListener('click', async () => {
+    const c = currentCriteria();
+    const u = new URL(location.href);
+    u.search = '';
+    if (c.q) u.searchParams.set('q', c.q);
+    if (c.dpMax) u.searchParams.set('dp', String(c.dpMax));
+    if (c.instMax) u.searchParams.set('inst', String(c.instMax));
+    if (c.period !== 'monthly') u.searchParams.set('period', c.period);
+    if (c.priceMax) u.searchParams.set('price', String(c.priceMax));
+    if (c.area) u.searchParams.set('area', c.area);
+    if (c.type) u.searchParams.set('type', c.type);
+    if (c.beds) u.searchParams.set('beds', String(c.beds));
+    if (c.deliveryMax) u.searchParams.set('del', String(c.deliveryMax));
+    try {
+      await navigator.clipboard.writeText(u.href);
+      const b = $('c-share')!;
+      const orig = b.textContent;
+      b.textContent = ar ? 'تم نسخ الرابط ✓' : 'Link copied ✓';
+      setTimeout(() => (b.textContent = orig), 1800);
+    } catch {}
   });
 
+  $('c-more')?.addEventListener('click', () => { shownLimit += 24; render(); });
+
   if (advisor) {
-    $('q-copy').addEventListener('click', async () => {
+    $('q-copy')?.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(buildQuoteText());
-        $('q-copy').textContent = copiedLabel;
-        setTimeout(() => ($('q-copy').textContent = copyLabel), 1800);
+        await navigator.clipboard.writeText(currentQuoteText());
+        const b = $('q-copy')!;
+        const orig = b.textContent;
+        b.textContent = ar ? 'تم النسخ ✓' : 'Copied ✓';
+        setTimeout(() => (b.textContent = orig), 1800);
       } catch {}
     });
-    $('q-print').addEventListener('click', () => window.print());
-    $('q-clear').addEventListener('click', () => {
-      selectedIds.clear();
-      updateQuoteBar();
-      render();
+    $('q-preview')?.addEventListener('click', openProposalModal);
+    $('prop-print-btn')?.addEventListener('click', () => window.print());
+    $('prop-close-btn')?.addEventListener('click', () => $('prop-modal')?.classList.remove('is-open'));
+    $('q-clear')?.addEventListener('click', () => { selectedIds.clear(); updateQuoteBar(); render(); });
+    $('c-client-name')?.addEventListener('input', updateQuoteBar);
+    $('c-advisor-name')?.addEventListener('input', updateQuoteBar);
+
+    $('c-csv-tpl')?.addEventListener('click', () => {
+      const sample = 'project,developer,area,type,bedrooms,sqm,price,dp_pct,years,delivery\n"El Patio Town Side","La Vista Developments","New Cairo","Townhouse",3,225,"14,500,000",10,8,2029\n"Il Bosco New Capital","Misr Italia","New Capital City","Apartment",2,135,"7,200,000",5,9,2028\n';
+      const blob = new Blob([sample], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'due-diligence-stock-template.csv';
+      a.click();
     });
-    $('c-csv').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
+
+    $('c-csv')?.addEventListener('change', async (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
       if (!file) return;
-      const text = await file.text();
-      const rows = text.split(/\r?\n/).map((l) => l.split(',').map((c) => c.trim().replace(/^"|"$/g, ''))).filter((r) => r.length >= 4);
-      const hdr = rows[0].map((h) => h.toLowerCase());
-      const idx = (k) => hdr.findIndex((h) => h.includes(k));
-      const imported = [];
-      for (let i = 1; i < rows.length; i++) {
-        const r = rows[i];
-        const price = Number(String(r[idx('price')] || '').replace(/[^0-9.]/g, ''));
-        if (!price || price < 300000) continue;
-        const dpPct = Number(r[idx('dp')]) || 10;
-        const years = Number(r[idx('year')]) || 8;
-        const dpEgp = Math.round(price * (dpPct / 100));
-        const monthly = Math.round((price - dpEgp) / (years * 12));
-        const pName = r[idx('project')] || `Live Unit ${i}`;
-        imported.push({
-          unitId: `LIVE-${i}`,
-          projectId: `LIVE-${i}`,
-          projectSlug: '',
-          projectNameEn: pName,
-          projectNameAr: pName,
-          developer: r[idx('dev')] || 'Developer',
-          areaEn: r[idx('area')] || 'Egypt',
-          areaAr: r[idx('area')] || 'مصر',
-          unitTypeEn: r[idx('type')] || 'Unit',
-          unitTypeAr: r[idx('type')] || 'وحدة',
-          bedrooms: Number(r[idx('bed')]) || null,
-          bathrooms: null,
-          areaSqm: Number(r[idx('sqm')]) || null,
-          priceEgp: price,
-          downPaymentPct: dpPct,
-          downPaymentEgp: dpEgp,
-          years,
-          monthlyEgp: monthly,
-          quarterlyEgp: monthly * 3,
-          deliveryYear: Number(r[idx('deliv')]) || null,
-          statusCode: 'selling',
-          source: 'live_stock',
-          verifiedAt: new Date().toISOString().slice(0, 10),
-          floorPlanUrl: null,
-          img: null,
-        });
-      }
+      const imported = parseCsvStock(await file.text());
       liveUnits = imported;
-      $('c-csv-status').textContent = ar ? `تم استيراد ${imported.length} وحدة حية ✓` : `Imported ${imported.length} live units ✓`;
+      const st = $('c-csv-status');
+      if (st) st.textContent = ar ? `تم استيراد ${imported.length} وحدة حية ✓` : `Imported ${imported.length} live units ✓`;
       applyFilters();
     });
   }

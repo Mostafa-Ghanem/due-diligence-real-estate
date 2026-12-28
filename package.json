@@ -12,6 +12,7 @@
     "generate:redirects": "node scripts/generate-redirects.mjs",
     "sync:content": "node scripts/sync-content.mjs",
     "test:e2e": "playwright test",
+    "test:unit": "node --test tests/calculator.test.mjs",
     "budget": "node scripts/performance-budget.mjs",
     "audit:pilot": "node scripts/pilot-audit.mjs",
     "normalize:content": "node scripts/normalize-content.mjs",
