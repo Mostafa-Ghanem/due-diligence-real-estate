@@ -19,6 +19,7 @@
     "fetch:media": "node scripts/fetch-media.mjs",
     "catalog:auto": "node scripts/auto-catalog.mjs",
     "catalog:sync": "node scripts/sync-pf-nawy.mjs",
+    "inventory:sync": "node scripts/sync-inventory.mjs",
     "media:enrich": "node scripts/enrich-media.mjs"
   },
   "dependencies": {

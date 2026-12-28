@@ -1,0 +1,47 @@
+name: Daily Zero-Token Inventory & Price Sync
+
+on:
+  schedule:
+    # Runs daily at 04:00 UTC (06:00 Cairo time) — 0 LLM tokens
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Sync live Property Finder + Nawy catalog (0 tokens)
+        run: npm run catalog:sync -- --pages=32 --target=200 --max-gallery=6 --dl-concurrency=16
+
+      - name: Sync unit-level inventory & payment schedules (0 tokens)
+        run: npm run inventory:sync -- --concurrency=12
+
+      - name: Validate content
+        run: npm run validate:content
+
+      - name: Commit updated prices & inventory if changed
+        run: |
+          git config user.name "due-diligence-bot"
+          git config user.email "bot@duediligence-re.com"
+          git add src/data/projects.json src/data/inventory.json media/manifest.json data/media/curation.json data/pipeline/sync-report.json data/pipeline/inventory-report.json media/projects
+          if git diff --cached --quiet; then
+            echo "No catalog or inventory changes today."
+          else
+            git commit -m "Auto-sync live prices & unit inventory ($(date -u +%Y-%m-%d))"
+            git push
+          fi

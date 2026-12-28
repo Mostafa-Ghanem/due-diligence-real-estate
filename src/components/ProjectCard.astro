@@ -7,6 +7,8 @@ interface Props { project: Project; lang: 'en' | 'ar'; eager?: boolean }
 const { project: p, lang, eager = false } = Astro.props;
 const ar = lang === 'ar';
 const media = projectMedia(p.id);
+const imgs = media.gallery.slice(0, 8).map((m) => m.url);
+const hasMulti = imgs.length > 1;
 const price = formatPrice(p, lang);
 const pay = paymentSummary(p, lang);
 const delivery = deliveryLabel(p, lang);
@@ -14,14 +16,31 @@ const status = statusLabel(p, lang);
 const name = ar ? editorial(p.id, 'ar').name || p.name.ar || p.name.en : p.name.en;
 const href = `${ar ? '/ar' : ''}/projects/${p.slug}/`;
 ---
-<a class="card" href={href}>
-  <div class="card-media">
-    {media.cover ? <img src={media.cover.url} alt={name} loading={eager ? 'eager' : 'lazy'} width={media.cover.width ?? undefined} height={media.cover.height ?? undefined}/> : <div class="card-empty">{ar ? 'الصور قريبًا' : 'Photos coming soon'}</div>}
+<article class="card">
+  <div class="card-media" data-card-slider={hasMulti ? JSON.stringify(imgs) : undefined} data-idx="0">
+    <a class="card-media-link" href={href} aria-label={name}>
+      {media.cover
+        ? <img src={media.cover.url} alt={name} loading={eager ? 'eager' : 'lazy'} width={media.cover.width ?? undefined} height={media.cover.height ?? undefined}/>
+        : <div class="card-empty">{ar ? 'الصور قريبًا' : 'Photos coming soon'}</div>}
+    </a>
     {status && <span class={`card-tag${p.statusCode === 'new-launch' ? ' is-new' : ''}`}>{status}</span>}
-    {media.count > 1 && <span class="card-count">{media.count} {ar ? 'صورة' : 'photos'}</span>}
+    {hasMulti && (
+      <>
+        <button type="button" class="card-nav card-prev" data-card-dir="-1" aria-label={ar ? 'الصورة السابقة' : 'Previous photo'}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="card-nav card-next" data-card-dir="1" aria-label={ar ? 'الصورة التالية' : 'Next photo'}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <div class="card-dots" aria-hidden="true">{imgs.slice(0, 6).map((_, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>
+        <span class="card-count" dir="ltr"><b data-card-cur>1</b> / {imgs.length}</span>
+      </>
+    )}
   </div>
-  <div class="card-meta"><span>{ar ? p.area.ar || p.area.en : p.area.en}</span><span aria-hidden="true">·</span><span>{p.developer}</span></div>
-  <div class="card-title">{name}</div>
-  {price && <div class="card-price"><span>{ar ? 'يبدأ من' : 'From'}</span><span class="price">{price}</span></div>}
-  {(pay || delivery) && <div class="card-specs">{pay && <span class="spec">{pay}</span>}{delivery && <span class="spec">{delivery}</span>}</div>}
-</a>
+  <a class="card-body-link" href={href}>
+    <div class="card-meta"><span>{ar ? p.area.ar || p.area.en : p.area.en}</span><span aria-hidden="true">·</span><span>{p.developer}</span></div>
+    <div class="card-title">{name}</div>
+    {price && <div class="card-price"><span>{ar ? 'يبدأ من' : 'From'}</span><span class="price">{price}</span></div>}
+    {(pay || delivery) && <div class="card-specs">{pay && <span class="spec">{pay}</span>}{delivery && <span class="spec">{delivery}</span>}</div>}
+  </a>
+</article>

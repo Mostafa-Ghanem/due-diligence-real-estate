@@ -38,6 +38,7 @@ const t = ar
   <a href={`${p}/`} class="brand" aria-label={t.brand}><img class="brand-lockup" src="/brand/lockup-dark.svg" alt="D.U.E Diligence Real Estate" width="170" height="44"/></a>
   <nav class="nav" aria-label="Primary">
     <a href={`${p}/projects/`}>{t.projects}</a>
+    <a href={`${p}/calculator/`}>{ar ? 'حاسبة الميزانية' : 'Calculator'}</a>
     <a href={`${p}/projects/?status=new-launch`}>{t.launches}</a>
     <a href={`${p}/projects/?status=ready`}>{t.ready}</a>
     <div class="nav-mega"><button type="button" class="nav-mega-btn" aria-haspopup="true">{t.areas}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
@@ -87,7 +88,7 @@ const t = ar
 <footer class="site-footer"><div class="container">
   <div class="footer-grid">
     <div><a href={`${p}/`} class="brand" aria-label={t.brand}><img class="brand-lockup" src="/brand/lockup-dark.svg" alt="D.U.E Diligence Real Estate" width="185" height="48"/></a><p style="max-width:40ch">{t.tagline}</p></div>
-    <div><h4>{t.explore}</h4><ul><li><a href={`${p}/projects/`}>{t.projects}</a></li><li><a href={`${p}/projects/?status=new-launch`}>{t.launches}</a></li><li><a href={`${p}/projects/?status=ready`}>{t.ready}</a></li></ul></div>
+    <div><h4>{t.explore}</h4><ul><li><a href={`${p}/projects/`}>{t.projects}</a></li><li><a href={`${p}/calculator/`}>{ar ? 'حاسبة الميزانية والقسط' : 'Budget Calculator'}</a></li><li><a href={`${p}/advisor/`}>{ar ? 'لوحة المستشار العقاري' : 'Sales Advisor'}</a></li><li><a href={`${p}/projects/?status=new-launch`}>{t.launches}</a></li><li><a href={`${p}/projects/?status=ready`}>{t.ready}</a></li></ul></div>
     <div><h4>{t.areas}</h4><ul><li><a href={`${p}/areas/new-cairo/`}>{ar ? 'القاهرة الجديدة' : 'New Cairo'}</a></li><li><a href={`${p}/areas/new-capital/`}>{ar ? 'العاصمة الإدارية' : 'New Capital'}</a></li><li><a href={`${p}/areas/north-coast/`}>{ar ? 'الساحل الشمالي' : 'North Coast'}</a></li><li><a href={`${p}/areas/sheikh-zayed/`}>{ar ? 'الشيخ زايد' : 'Sheikh Zayed'}</a></li></ul></div>
     <div><h4>{t.company}</h4><ul><li><a href={`${p}/`}>{t.about}</a></li><li><a href={`${p}/`}>{t.method}</a></li><li><a href={`${p}/projects/`}>{t.contact}</a></li></ul></div>
   </div>
@@ -111,5 +112,43 @@ const t = ar
   const hdr = document.querySelector('.site-header')!;
   const onScroll = () => hdr.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Delegated project-card photo carousel (click arrows + mobile swipe) without opening the project page.
+  const stepCard = (box: HTMLElement, dir: number) => {
+    const raw = box.dataset.cardSlider;
+    if (!raw) return;
+    const imgs: string[] = JSON.parse(raw);
+    if (imgs.length < 2) return;
+    const cur = Number(box.dataset.idx || '0');
+    const next = (cur + dir + imgs.length) % imgs.length;
+    box.dataset.idx = String(next);
+    const img = box.querySelector('img');
+    if (img) img.src = imgs[next]!;
+    const counter = box.querySelector('[data-card-cur]');
+    if (counter) counter.textContent = String(next + 1);
+    const dots = box.querySelectorAll('.card-dots i');
+    const activeDot = next < dots.length ? next : dots.length - 1;
+    dots.forEach((d, i) => d.classList.toggle('on', i === activeDot));
+  };
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-card-dir]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const box = btn.closest<HTMLElement>('[data-card-slider]');
+    if (box) stepCard(box, Number(btn.dataset.cardDir || '1'));
+  });
+  let touchX = 0;
+  let touchBox: HTMLElement | null = null;
+  document.addEventListener('touchstart', (e) => {
+    const box = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-card-slider]');
+    if (box && e.touches[0]) { touchBox = box; touchX = e.touches[0].clientX; }
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!touchBox || !e.changedTouches[0]) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) stepCard(touchBox, dx < 0 ? 1 : -1);
+    touchBox = null;
+  }, { passive: true });
 </script>
 </body></html>
