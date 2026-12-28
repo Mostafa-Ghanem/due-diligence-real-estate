@@ -24,6 +24,9 @@ const href = `${ar ? '/ar' : ''}/projects/${p.slug}/`;
         : <div class="card-empty">{ar ? 'الصور قريبًا' : 'Photos coming soon'}</div>}
     </a>
     {status && <span class={`card-tag${p.statusCode === 'new-launch' ? ' is-new' : ''}`}>{status}</span>}
+    <button type="button" class="card-fav" data-fav-id={p.id} data-fav-name={name} data-fav-area={ar ? p.area.ar || p.area.en : p.area.en} data-fav-price={price || ''} aria-pressed="false" aria-label={ar ? 'حفظ في المفضلة' : 'Save to shortlist'}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
     {hasMulti && (
       <>
         <button type="button" class="card-nav card-prev" data-card-dir="-1" aria-label={ar ? 'الصورة السابقة' : 'Previous photo'}>

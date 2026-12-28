@@ -72,6 +72,10 @@ const t = ar
     <button type="button" class="burger" aria-label={t.menu} aria-controls="mm" aria-expanded="false" data-mm-open><span></span><span></span><span></span></button>
   </div>
 </div></header>
+<div class="dest-bar" aria-label={t.areas}><div class="container dest-bar-in">
+  {navData.areas.map((a) => <a href={`${p}/areas/${a.slug}/`}>{ar ? a.ar : a.en}</a>)}
+  <a class="dest-calc" href={`${p}/calculator/`}>{ar ? 'حاسبة الميزانية ←' : 'Budget Calculator →'}</a>
+</div></div>
 
 <div class="mm" id="mm" role="dialog" aria-modal="true" aria-label={t.menu} hidden>
   <div class="mm-backdrop" data-mm-close></div>
@@ -102,6 +106,13 @@ const t = ar
     </div>
   </div>
   <datalist id="mm-suggest">{navData.areas.map((a) => <option value={ar ? a.ar : a.en}/>)}{navData.developers.map((d) => <option value={d.name}/>)}</datalist>
+</div>
+<div class="shortlist-bar" id="sl-bar" hidden data-wa={site.whatsapp} data-ar={ar ? '1' : '0'}>
+  <span><b id="sl-count">0</b> {ar ? 'مشروع في مفضلاتك' : 'saved in shortlist'}</span>
+  <div class="sl-actions">
+    <a id="sl-wa" class="btn btn-wa btn-sm" target="_blank" rel="noopener">{ar ? 'ابعت اختياراتي على واتساب' : 'Send shortlist on WhatsApp'}</a>
+    <button type="button" id="sl-clear" class="btn btn-ghost-light btn-sm">{ar ? 'مسح' : 'Clear'}</button>
+  </div>
 </div>
 <main><slot/></main>
 <footer class="site-footer"><div class="container">
@@ -193,5 +204,50 @@ const t = ar
     if (Math.abs(dx) > 40) stepCard(touchBox, dx < 0 ? 1 : -1);
     touchBox = null;
   }, { passive: true });
+
+  // Visitor Shortlist (localStorage favorites -> 1-click WhatsApp send)
+  const SL_KEY = 'due_shortlist_v1';
+  const slBar = document.getElementById('sl-bar');
+  const slCount = document.getElementById('sl-count');
+  const slWa = document.getElementById('sl-wa') as HTMLAnchorElement | null;
+  const slClear = document.getElementById('sl-clear');
+  type FavItem = { id: string; name: string; area: string; price: string };
+  const readFavs = (): FavItem[] => { try { return JSON.parse(localStorage.getItem(SL_KEY) || '[]'); } catch { return []; } };
+  const writeFavs = (items: FavItem[]) => { try { localStorage.setItem(SL_KEY, JSON.stringify(items)); } catch {} };
+  const syncFavUI = () => {
+    const favs = readFavs();
+    const ids = new Set(favs.map((f) => f.id));
+    document.querySelectorAll<HTMLButtonElement>('[data-fav-id]').forEach((b) => {
+      const on = ids.has(b.dataset.favId!);
+      b.classList.toggle('is-fav', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if (slBar && slCount && slWa) {
+      slCount.textContent = String(favs.length);
+      slBar.hidden = favs.length === 0;
+      if (favs.length) {
+        const isAr = slBar.dataset.ar === '1';
+        const wa = slBar.dataset.wa || '';
+        const list = favs.map((f, i) => `${i + 1}) ${f.name} (${f.area}${f.price ? ' - ' + f.price : ''})`).join('\n');
+        const msg = isAr ? `مرحبًا، هذه المشروعات التي اخترتها على D.U.E Diligence وأريد تفاصيلها:\n${list}` : `Hi, here is my shortlisted projects on D.U.E Diligence:\n${list}`;
+        slWa.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+      }
+    }
+  };
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-fav-id]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const favs = readFavs();
+    const id = btn.dataset.favId!;
+    const idx = favs.findIndex((f) => f.id === id);
+    if (idx >= 0) favs.splice(idx, 1);
+    else favs.push({ id, name: btn.dataset.favName || id, area: btn.dataset.favArea || '', price: btn.dataset.favPrice || '' });
+    writeFavs(favs);
+    syncFavUI();
+  });
+  slClear?.addEventListener('click', () => { writeFavs([]); syncFavUI(); });
+  syncFavUI();
 </script>
 </body></html>

@@ -7,16 +7,21 @@ import { formatPrice, installmentYears } from '../lib/facts';
 import { areaHref, developerHref, developerLogo } from '../lib/taxonomy';
 import { site } from '../config/site';
 import pilot from '../../docs/pilot/pilot.json';
+import rawInventory from '../data/inventory.json';
 interface Props { lang: 'en' | 'ar' }
 const { lang } = Astro.props;
 const ar = lang === 'ar';
 const arrow = ar ? '←' : '→';
 const p = ar ? '/ar' : '';
 const all = contentRepository.all();
+const devTotalCount = new Set(all.map((x) => x.developer)).size;
+const unitTotalCount = (rawInventory as unknown[]).length;
 const visual = all.filter((x) => projectMedia(x.id).cover);
 const residential = visual.filter((x) => x.typeCategory !== 'commercial');
 const byId = (id: string) => all.find((x) => x.id === id)!;
 const featured = pilot.projects.map(byId).filter(Boolean).slice(0, 6);
+const spotlight = visual.find((x) => x.id.startsWith('DUE-') && formatPrice(x, lang)) ?? featured[0]!;
+const spotlightImg = projectMedia(spotlight.id).cover;
 const hero = { url: '/brand/hero-cover.jpg', width: 1600, height: 900 };
 const take = (list: typeof all, n: number, skip: string[] = []) => list.filter((x) => !skip.includes(x.id)).slice(0, n);
 const shown = new Set(featured.map((x) => x.id));
@@ -66,7 +71,15 @@ const t = ar ? {
   <div class="container hero-inner">
     <h1 class="display">{t.h1}</h1>
     <p class="lead">{t.lead}</p>
-    <form class="search" action={`${p}/projects/`} method="get" role="search">
+    <div class="hero-tabs" role="tablist" aria-label={ar ? 'تصفية سريعة' : 'Quick mode'}>
+      <button type="button" class="hero-tab is-on" data-htab-status="" data-htab-type="">{ar ? 'كل المشروعات' : 'All Projects'}</button>
+      <button type="button" class="hero-tab" data-htab-status="new-launch" data-htab-type="">{t.launchesH}</button>
+      <button type="button" class="hero-tab" data-htab-status="ready" data-htab-type="">{t.readyH}</button>
+      <button type="button" class="hero-tab" data-htab-status="" data-htab-type="vacation">{ar ? 'ساحلي' : 'Coastal'}</button>
+      <a class="hero-tab hero-tab-gold" href={`${p}/calculator/`}>{ar ? 'حاسبة الميزانية ←' : 'Budget Calculator →'}</a>
+    </div>
+    <form class="search" action={`${p}/projects/`} method="get" role="search" id="hero-search-form">
+      <input type="hidden" name="status" id="hs-status" value=""/>
       <div class="search-field"><label for="s-area">{t.area}</label><select id="s-area" name="area"><option value="">{t.anyArea}</option>{AREAS.map(([en, a]) => <option value={en}>{ar ? a : en}</option>)}</select></div>
       <div class="search-field"><label for="s-type">{t.type}</label><select id="s-type" name="type"><option value="">{t.anyType}</option>{t.types.map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
       <div class="search-field"><label for="s-budget">{t.budget}</label><select id="s-budget" name="budget"><option value="">{t.anyBudget}</option>{budgets.map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
@@ -77,12 +90,55 @@ const t = ar ? {
   </div>
 </section>
 
+<section class="stats-strip" aria-label={ar ? 'أرقام المنصة' : 'Platform highlights'}>
+  <div class="container stats-grid">
+    <div><strong>{all.length}+</strong><span>{ar ? 'مشروع عقاري موثّق' : 'Verified Projects'}</span></div>
+    <div><strong>{devTotalCount}</strong><span>{ar ? 'مطور عقاري في مصر' : 'Leading Developers'}</span></div>
+    <div><strong>{unitTotalCount}+</strong><span>{ar ? 'وحدة في حاسبة القسط' : 'Units in Budget Calculator'}</span></div>
+    <div><strong>100%</strong><span>{ar ? 'بيانات موثّقة بتاريخ التحقق' : 'Source-Dated Data'}</span></div>
+  </div>
+</section>
+
 <section class="section">
   <div class="container">
     <div class="section-head"><div><span class="label">{t.featuredL}</span><h2 class="h2">{t.featuredH}</h2></div><a class="link-arrow" href={`${p}/projects/`}>{t.all} ({all.length}) {arrow}</a></div>
     <div class="cards rail">{featured.map((x, i) => <ProjectCard project={x} lang={lang} eager={i < 3}/>)}</div>
   </div>
 </section>
+
+{spotlight && (
+<section class="section section-warm">
+  <div class="container spotlight">
+    <div class="spotlight-copy">
+      <span class="spot-badge">{ar ? 'مشروع الأسبوع — اختيار D.U.E Diligence' : 'Project of the Week — D.U.E Diligence Pick'}</span>
+      <h2 class="h2" style="margin-top:12px">{ar ? spotlight.name.ar || spotlight.name.en : spotlight.name.en}</h2>
+      <div class="card-meta" style="margin-top:8px"><span>{ar ? spotlight.area.ar : spotlight.area.en}</span><span>·</span><span>{spotlight.developer}</span></div>
+      <p class="lead" style="margin-top:14px">{(spotlight.content.intro[lang] || spotlight.content.intro.en).slice(0, 240)}</p>
+      <div class="spot-facts">
+        {formatPrice(spotlight, lang) && <div><small>{t.from}</small><strong class="price">{formatPrice(spotlight, lang)}</strong></div>}
+        {spotlight.paymentPlan && <div><small>{ar ? 'نظام السداد' : 'Payment plan'}</small><strong>{spotlight.paymentPlan}</strong></div>}
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+        <a class="btn btn-primary" href={`${p}/projects/${spotlight.slug}/`}>{ar ? 'استعرض المشروع' : 'Explore project'} {arrow}</a>
+        <a class="btn btn-outline" href={`${p}/calculator/`}>{ar ? 'احسب قسطك الآن' : 'Calculate installments'}</a>
+      </div>
+    </div>
+    {spotlightImg && <a class="spotlight-media" href={`${p}/projects/${spotlight.slug}/`}><img src={spotlightImg.url} alt={spotlight.name.en} loading="lazy"/></a>}
+  </div>
+</section>
+)}
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-htab-status]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.hero-tab').forEach((b) => b.classList.remove('is-on'));
+      btn.classList.add('is-on');
+      const st = document.getElementById('hs-status') as HTMLInputElement | null;
+      const ty = document.getElementById('s-type') as HTMLSelectElement | null;
+      if (st) st.value = btn.dataset.htabStatus || '';
+      if (ty) ty.value = btn.dataset.htabType || '';
+    });
+  });
+</script>
 
 {launches.length > 0 && <section class="section section-warm">
   <div class="container">
