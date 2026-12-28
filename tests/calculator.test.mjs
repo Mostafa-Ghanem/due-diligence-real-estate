@@ -4,6 +4,9 @@ import fs from 'node:fs';
 import {
   calcSchedule,
   filterAndSortUnits,
+  groupUnitsByProject,
+  isWithinBudget,
+  overBudgetDelta,
   parseCsvStock,
   parseCsvRows,
   formatMoney,
@@ -82,11 +85,28 @@ describe('Filtering, Ready-Only, and Sold-Out Exclusion', () => {
     assert.deepEqual(ready.map((u) => u.unitId), ['U-2']);
   });
 
-  it('respects strict vs +10% stretch budget matching', () => {
+  it('respects strict vs +10% stretch budget matching and sorts in-budget strictly before stretch', () => {
     const strict = filterAndSortUnits(SAMPLE_UNITS, { dpMax: 950_000, instMax: 90_000, stretch: false });
     assert.deepEqual(strict.map((u) => u.unitId), ['U-2']);
     const stretched = filterAndSortUnits(SAMPLE_UNITS, { dpMax: 950_000, instMax: 90_000, stretch: true });
-    assert.deepEqual(stretched.map((u) => u.unitId), ['U-1', 'U-2']);
+    // U-2 is strictly in-budget so it MUST appear before U-1 (which is +10% stretch)
+    assert.deepEqual(stretched.map((u) => u.unitId), ['U-2', 'U-1']);
+    assert.equal(isWithinBudget(SAMPLE_UNITS[1], { dpMax: 950_000, instMax: 90_000 }), true);
+    assert.equal(isWithinBudget(SAMPLE_UNITS[0], { dpMax: 950_000, instMax: 90_000 }), false);
+    assert.equal(overBudgetDelta(SAMPLE_UNITS[0], { dpMax: 950_000, instMax: 90_000 }).dpOver, 50_000);
+  });
+
+  it('groups by project preserving best unit first and never groups live_stock rows', () => {
+    const dupes = [
+      SAMPLE_UNITS[0],
+      { ...SAMPLE_UNITS[0], unitId: 'U-1B', priceEgp: 9_000_000 },
+      { ...SAMPLE_UNITS[1], unitId: 'LIVE-X', source: 'live_stock' },
+      { ...SAMPLE_UNITS[1], unitId: 'LIVE-Y', source: 'live_stock' },
+    ];
+    const grouped = groupUnitsByProject(dupes);
+    assert.equal(grouped.length, 3);
+    assert.equal(grouped[0].lead.unitId, 'U-1');
+    assert.equal(grouped[0].extras.length, 1);
   });
 });
 

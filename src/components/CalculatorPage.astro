@@ -44,52 +44,52 @@ const t = ar
         ? 'لوحة المستشار وحاسبة المخزون | D.U.E Diligence العقارية'
         : 'حاسبة الميزانية والقسط العقاري | D.U.E Diligence العقارية',
       desc: 'احسب ميزانيتك العقارية فورًا حسب المقدم المتاح والقسط الشهري أو الربع سنوي واكتشف الوحدات والمشروعات المناسبة في مصر.',
-      badge: advisor ? 'وضع المستشار العقاري — Advisor Mode' : 'حاسبة ذكية بالمخزون الحي',
-      h1: advisor ? 'حاسبة المخزون وتجهيز عروض العملاء' : 'اعرف الوحدات المناسبة لميزانيتك فورًا',
+      h1: advisor ? 'حاسبة المخزون وعروض العملاء' : 'ابحث بميزانيتك الفعلية',
       lead: advisor
-        ? `ابحث في ${units.length.toLocaleString('en-US')} وحدة متاحة عبر ${uniqueProjects} مشروعًا، ارفع شيت المطور اليومي (CSV)، وجهّز عرض واتساب أو PDF مقارن للعميل بضغطة زر.`
-        : `أدخل المقدم المتاح والقسط الشهري أو الربع سنوي المناسب لك، وسنعرض لك فورًا كل الوحدات المتاحة المتوافقة مع ميزانيتك من أصل ${units.length.toLocaleString('en-US')} وحدة محدثة بتاريخ ${latestDate}.`,
-      searchPh: 'ابحث باسم المشروع، المطور، المنطقة، أو نوع الوحدة...',
-      dpLabel: 'المقدم المتاح (جنيه)',
-      dpPh: 'مثال: 1000000',
-      instLabel: 'أقصى قسط متاح (جنيه)',
-      instPh: 'مثال: 60000',
-      periodLabel: 'دورية القسط',
+        ? `${units.length.toLocaleString('en-US')} وحدة متاحة عبر ${uniqueProjects} مشروعًا · محدثة ${latestDate}`
+        : `أدخل المقدم والقسط المناسب لتظهر لك الوحدات المتوافقة فورًا · ${uniqueProjects} مشروعًا محدثًا ${latestDate}`,
+      searchPh: 'ابحث باسم المشروع أو المطور...',
+      dpLabel: 'المقدم المتاح (ج.م)',
+      dpPh: '1,000,000',
+      instLabel: 'أقصى قسط (ج.م)',
+      instPh: '65,000',
       monthly: 'شهري',
       quarterly: 'ربع سنوي',
-      maxPriceLabel: 'أقصى سعر إجمالي (اختياري)',
-      maxPricePh: 'مثال: 12000000',
+      maxPriceLabel: 'أقصى سعر إجمالي (ج.م)',
+      maxPricePh: '12,000,000',
       areaLabel: 'المنطقة',
       allAreas: 'كل المناطق',
-      typeLabel: 'نوع الوحدة',
+      typeLabel: 'النوع',
       allTypes: 'كل الأنواع',
-      bedsLabel: 'عدد الغرف',
-      anyBeds: 'أي عدد',
+      bedsLabel: 'الغرف',
+      anyBeds: 'الكل',
       devLabel: 'المطور',
       allDevs: 'كل المطورين',
-      deliveryLabel: 'التسليم حتى',
+      deliveryLabel: 'التسليم',
       anyDelivery: 'أي موعد',
-      stretch: 'إظهار خيارات قريبة (+10% مرونة)',
+      stretch: 'إظهار خيارات حتى +10% أعلى من الميزانية',
+      groupLabel: 'أفضل وحدة لكل مشروع',
+      filtersBtn: 'فلاتر',
+      moreBtn: 'فلاتر إضافية',
       sortLabel: 'الترتيب',
-      sortBest: 'الأقرب لميزانيتك',
-      sortMonthly: 'الأقل قسطًا شهريًا',
+      sortBest: 'أفضل مطابقة',
+      sortMonthly: 'الأقل قسطًا',
       sortDp: 'الأقل مقدمًا',
       sortPrice: 'الأقل سعرًا',
       reset: 'إعادة ضبط',
       shareLink: 'نسخ رابط البحث',
-      switchMode: advisor ? 'التبديل لوضع العميل' : 'وضع المستشار العقاري',
-      switchHref: advisor ? `${p}/calculator/` : `${p}/advisor/`,
-      csvTitle: 'استيراد شيت توافر المطور (CSV / Excel)',
-      csvHelp: 'ارفع ملف CSV بأعمدة (project, developer, area, type, bedrooms, sqm, price, dp_pct, years, delivery) لدمج مخزون المطور الحي فورًا.',
-      csvSample: 'تحميل نموذج CSV',
+      clientView: 'وضع العميل',
+      advTools: 'بيانات العميل واستيراد CSV',
+      csvTitle: 'استيراد شيت توافر المطور (CSV)',
+      csvHelp: 'ارفع ملف CSV بأعمدة (project, developer, area, type, bedrooms, sqm, price, dp_pct, years, delivery).',
+      csvSample: 'نموذج CSV',
       csvInputLabel: 'اختيار ملف CSV للمخزون الحي',
-      clientPh: 'اسم العميل (للـ Quote / PDF)',
-      advisorPh: 'اسم المستشار العقاري',
-      quoteBarTitle: 'وحدات مختارة للعرض:',
+      clientPh: 'اسم العميل (للعرض)',
+      advisorPh: 'اسم المستشار',
       copyQuote: 'نسخ واتساب',
-      sendQuote: 'إرسال واتساب',
-      previewProposal: 'معاينة PDF',
-      clearQuote: 'مسح',
+      sendQuote: 'واتساب',
+      previewProposal: 'PDF / مقارنة',
+      clearQuote: 'مسح التحديد',
       proposalTitle: 'معاينة ومقارنة عرض العميل',
     }
   : {
@@ -97,140 +97,202 @@ const t = ar
         ? 'Advisor Inventory & Quote Builder | D.U.E Diligence Real Estate'
         : 'Real Estate Budget & Installment Calculator | D.U.E Diligence Real Estate',
       desc: 'Match Egyptian real-estate units and projects instantly by your down payment and monthly or quarterly installment budget.',
-      badge: advisor ? 'Sales Advisor Mode' : 'Live Inventory Budget Matcher',
-      h1: advisor ? 'Advisor Inventory & Client Quote Builder' : 'Find units that fit your exact budget',
+      h1: advisor ? 'Advisor Inventory & Client Quotes' : 'Find units that fit your budget',
       lead: advisor
-        ? `Search ${units.length.toLocaleString('en-US')} available units across ${uniqueProjects} projects, import live developer CSV stock sheets, and generate ready-to-send WhatsApp & PDF proposals.`
-        : `Enter your available down payment and preferred monthly or quarterly installment to instantly match verified available units across ${units.length.toLocaleString('en-US')} listings updated ${latestDate}.`,
-      searchPh: 'Search project, developer, area, or unit type...',
-      dpLabel: 'Available Down Payment (EGP)',
-      dpPh: 'e.g. 1000000',
+        ? `${units.length.toLocaleString('en-US')} available units across ${uniqueProjects} projects · updated ${latestDate}`
+        : `Enter your down payment and installment to match verified units · ${uniqueProjects} projects updated ${latestDate}`,
+      searchPh: 'Search project or developer...',
+      dpLabel: 'Down Payment (EGP)',
+      dpPh: '1,000,000',
       instLabel: 'Max Installment (EGP)',
-      instPh: 'e.g. 60000',
-      periodLabel: 'Installment Frequency',
+      instPh: '65,000',
       monthly: 'Monthly',
       quarterly: 'Quarterly',
-      maxPriceLabel: 'Max Total Price (optional)',
-      maxPricePh: 'e.g. 12000000',
+      maxPriceLabel: 'Max Total Price (EGP)',
+      maxPricePh: '12,000,000',
       areaLabel: 'Area',
       allAreas: 'All areas',
-      typeLabel: 'Unit Type',
+      typeLabel: 'Type',
       allTypes: 'All types',
-      bedsLabel: 'Bedrooms',
+      bedsLabel: 'Beds',
       anyBeds: 'Any',
       devLabel: 'Developer',
       allDevs: 'All developers',
-      deliveryLabel: 'Delivery by',
+      deliveryLabel: 'Delivery',
       anyDelivery: 'Any year',
-      stretch: 'Include stretch options (+10% flexibility)',
-      sortLabel: 'Sort by',
-      sortBest: 'Closest to budget',
-      sortMonthly: 'Lowest monthly installment',
+      stretch: 'Include options up to +10% over budget',
+      groupLabel: 'Best unit per project',
+      filtersBtn: 'Filters',
+      moreBtn: 'More filters',
+      sortLabel: 'Sort',
+      sortBest: 'Best match',
+      sortMonthly: 'Lowest installment',
       sortDp: 'Lowest down payment',
-      sortPrice: 'Lowest total price',
+      sortPrice: 'Lowest price',
       reset: 'Reset',
-      shareLink: 'Copy filter link',
-      switchMode: advisor ? 'Switch to Client View' : 'Sales Advisor Mode',
-      switchHref: advisor ? `${p}/calculator/` : `${p}/advisor/`,
-      csvTitle: 'Import Live Developer Stock Sheet (CSV)',
-      csvHelp: 'Upload a CSV with columns (project, developer, area, type, bedrooms, sqm, price, dp_pct, years, delivery) to merge live brokerage stock.',
-      csvSample: 'Download CSV Template',
+      shareLink: 'Share',
+      clientView: 'Client View',
+      advTools: 'Client & CSV Import',
+      csvTitle: 'Import Live Developer Stock (CSV)',
+      csvHelp: 'Upload a CSV with columns (project, developer, area, type, bedrooms, sqm, price, dp_pct, years, delivery).',
+      csvSample: 'CSV Template',
       csvInputLabel: 'Choose developer stock CSV file',
-      clientPh: 'Client name (for Quote / PDF)',
+      clientPh: 'Client name (for quote)',
       advisorPh: 'Advisor name',
-      quoteBarTitle: 'selected:',
       copyQuote: 'Copy Quote',
       sendQuote: 'WhatsApp',
       previewProposal: 'Compare / PDF',
-      clearQuote: 'Clear',
+      clearQuote: 'Clear selection',
       proposalTitle: 'Client Proposal Comparison',
     };
 ---
 <BaseLayout title={t.title} description={t.desc} lang={lang}>
 {advisor && <meta slot="head" name="robots" content="noindex,nofollow"/>}
 <style is:global>
-  .calc-hero{background:linear-gradient(135deg,rgba(15,15,16,.88) 0%,rgba(28,25,22,.82) 100%),url('/brand/hero-cover.jpg') center/cover no-repeat;color:#fff;padding:48px 0 40px;border-bottom:1px solid rgba(200,165,126,.28)}
-  .calc-badge{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(200,165,126,.16);border:1px solid rgba(200,165,126,.4);color:#E3CAA8;font-size:.8rem;font-weight:600;margin-bottom:12px}
-  .calc-hero h1{color:#fff;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;margin-bottom:10px}
-  .calc-hero p{color:rgba(255,255,255,.84);max-width:72ch}
-  .calc-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-  .calc-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:-22px;box-shadow:var(--shadow-card);position:relative;z-index:2}
-  .calc-search-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-  .calc-search-row input{flex:1 1 280px;height:44px;border:1px solid var(--line-strong);border-radius:10px;padding:0 14px;background:#FAF8F5;font-size:.95rem;color:var(--ink)}
-  .calc-search-row input:focus{outline:none;border-color:var(--gold-dark);background:#fff}
-  .calc-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-  .preset-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--warm);color:var(--ink);font-size:.8rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
-  .preset-btn:hover,.preset-btn.is-on{background:#0F0F10;color:#E3CAA8;border-color:#0F0F10}
-  .calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-  @media(max-width:960px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:560px){.calc-grid{grid-template-columns:1fr}}
-  .cf{display:flex;flex-direction:column;gap:6px}
-  .cf label{font-size:.8rem;font-weight:600;color:var(--muted)}
-  .cf input,.cf select{height:44px;border:1px solid var(--line-strong);border-radius:10px;padding:0 12px;background:#fff;font-size:.95rem;color:var(--ink)}
+  /* Compact Hero (<= 145px) so first cards sit above/near the fold */
+  .calc-hero{background:linear-gradient(135deg,rgba(15,15,16,.9) 0%,rgba(28,25,22,.84) 100%),url('/brand/hero-cover.jpg') center/cover no-repeat;color:#fff;padding:20px 0 32px;border-bottom:1px solid rgba(200,165,126,.28)}
+  .calc-top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .calc-hero h1{color:#fff;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.15;margin:0 0 4px}
+  .calc-hero p{color:rgba(255,255,255,.82);font-size:.88rem;margin:0}
+
+  /* Compact Filter Panel */
+  .calc-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:-18px;box-shadow:var(--shadow-card);position:relative;z-index:2;display:grid;gap:12px}
+  .budget-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:start}
+  @media(max-width:700px){.budget-row{grid-template-columns:1fr 1fr}}
+  .cf{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .cf label{font-size:.76rem;font-weight:600;color:var(--muted)}
+  .cf input,.cf select{height:44px;border:1px solid var(--line-strong);border-radius:10px;padding:0 12px;background:#fff;font-size:16px;color:var(--ink);width:100%;min-width:0}
   .cf input:focus,.cf select:focus{outline:none;border-color:var(--gold-dark)}
-  .calc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-  .calc-check{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500;cursor:pointer}
-  .calc-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 14px}
-  .calc-stats{display:flex;flex-wrap:wrap;gap:10px}
-  .stat-pill{background:var(--warm);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--ink)}
-  .stat-pill b{color:var(--gold-dark)}
-  .u-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:130px}
-  @media(max-width:1000px){.u-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:640px){.u-grid{grid-template-columns:1fr}}
-  .ucard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-  .ucard:hover{transform:translateY(-2px);box-shadow:var(--shadow-card)}
-  .ucard-media{position:relative;aspect-ratio:16/10;background:var(--warm-2)}
-  .ucard-media img{width:100%;height:100%;object-fit:cover}
-  .ucard-tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(15,15,16,.88);color:#E3CAA8;font-size:.73rem;font-weight:600;padding:4px 10px;border-radius:999px}
-  .ucard-src{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(255,255,255,.94);color:var(--ink);font-size:.7rem;font-weight:600;padding:3px 8px;border-radius:6px}
-  .ucard-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .ucard-meta{font-size:.8rem;color:var(--muted)}
-  .ucard-title{font-size:1.05rem;font-weight:700;color:var(--ink);line-height:1.3}
-  .ucard-title:hover{color:var(--gold-dark)}
-  .ucard-specs{display:flex;flex-wrap:wrap;gap:6px}
-  .ucard-specs span{font-size:.76rem;background:var(--warm);padding:3px 8px;border-radius:6px;font-weight:500;color:var(--ink)}
-  .ucard-specs .est-tag{background:#FEF3C7;color:#78350F}
-  .ucard-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--warm);border-radius:10px;padding:10px;margin-top:auto}
-  .ucard-nums div small{display:block;font-size:.72rem;color:var(--muted)}
-  .ucard-nums div strong{font-size:.92rem;color:var(--ink)}
-  .ucard-nums .hi strong{color:var(--gold-dark);font-size:1rem}
-  .ucard-actions{display:flex;gap:8px;margin-top:6px}
-  .ucard-actions .btn{flex:1;height:40px;font-size:.84rem;padding:0 12px}
-  .advisor-box{margin-top:16px;padding:16px;border-radius:12px;background:#FAF7F2;border:1px dashed var(--gold-dark);display:grid;gap:12px}
-  .advisor-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-  .advisor-meta-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cf-hint{font-size:.74rem;color:var(--gold-dark);font-weight:600;min-height:1.1em}
+
+  /* Monthly / Quarterly Segmented Pills */
+  .seg-pills{display:inline-flex;background:var(--warm);border:1px solid var(--line-strong);border-radius:10px;padding:3px;height:44px;align-self:end}
+  @media(max-width:700px){.seg-pills{grid-column:1/-1;width:100%}}
+  .seg-pill{flex:1;border:0;background:transparent;border-radius:7px;padding:0 12px;font-size:.84rem;font-weight:600;color:var(--muted);cursor:pointer;min-height:36px;white-space:nowrap}
+  .seg-pill.is-on{background:#0F0F10;color:#E3CAA8}
+
+  /* Primary Controls Row (Area + Search + Desktop Filters + More/Filters btn) */
+  .primary-row{display:grid;grid-template-columns:1.2fr 1fr repeat(3,minmax(0,.85fr)) auto;gap:8px;align-items:center}
+  @media(max-width:960px){
+    .primary-row{grid-template-columns:1fr 1fr auto}
+    .desk-only-f{display:none!important}
+  }
+  .primary-row input,.primary-row select{height:44px;border:1px solid var(--line-strong);border-radius:10px;padding:0 12px;background:#FAF8F5;font-size:16px;color:var(--ink);width:100%;min-width:0}
+  .primary-row input:focus,.primary-row select:focus{outline:none;border-color:var(--gold-dark);background:#fff}
+  .filter-trigger{height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-weight:600;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .filter-trigger:hover{border-color:var(--ink)}
+  .f-badge{background:#0F0F10;color:#E3CAA8;border-radius:999px;padding:1px 7px;font-size:.74rem}
+
+  /* Single Horizontally Scrolling Presets Row */
+  .calc-presets{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .calc-presets::-webkit-scrollbar{display:none}
+  .preset-btn{flex:none;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--warm);color:var(--ink);font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .preset-btn:hover,.preset-btn.is-on{background:#0F0F10;color:#E3CAA8;border-color:#0F0F10}
+
+  /* Advisor Collapsed Bar */
+  .adv-acc{border:1px dashed var(--gold-dark);border-radius:10px;background:#FAF7F2;overflow:hidden}
+  .adv-acc-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:transparent;border:0;cursor:pointer;font-weight:600;font-size:.86rem;color:var(--ink);min-height:44px;text-align:start}
+  .adv-acc-body{padding:0 14px 14px;display:grid;gap:10px}
+  .adv-acc-body[hidden]{display:none}
+  .advisor-meta-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   @media(max-width:600px){.advisor-meta-inputs{grid-template-columns:1fr}}
-  .advisor-meta-inputs input{height:40px;border:1px solid var(--line-strong);border-radius:8px;padding:0 12px;background:#fff;font-size:.88rem}
+  .advisor-meta-inputs input{height:44px;border:1px solid var(--line-strong);border-radius:8px;padding:0 12px;background:#fff;font-size:16px}
+  .advisor-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
   .csv-status-ok{font-size:.82rem;font-weight:600;color:var(--ok)}
   .csv-status-err{font-size:.82rem;font-weight:600;color:#B42318}
-  /* Hide visitor shortlist bar on advisor page so quote bar is never obscured */
+
+  /* Sticky 48px Result Summary Bar */
+  .sticky-summary{position:sticky;top:var(--header-h);z-index:25;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:12px}
+  .sticky-summary-in{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:6px;flex-wrap:wrap}
+  .sum-fact{font-size:.86rem;color:var(--ink);font-weight:600}
+  .sum-fact small{color:var(--muted);font-weight:500}
+  .sum-controls{display:flex;align-items:center;gap:8px}
+  .sum-controls select{height:38px;border:1px solid var(--line-strong);border-radius:8px;padding:0 10px;background:#fff;font-size:.84rem;color:var(--ink)}
+
+  /* Active Filter Chips (scrolls with page, 44px touch targets) */
+  .chips-row{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px}
+  .chips-row:empty{display:none}
+  .f-chip{display:inline-flex;align-items:center;gap:4px;background:var(--warm);border:1px solid var(--line-strong);border-radius:999px;padding-inline-start:12px;padding-inline-end:4px;font-size:.8rem;font-weight:600;color:var(--ink);min-height:44px}
+  .f-chip button{width:36px;height:36px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:1rem;color:var(--muted);display:grid;place-items:center}
+  .f-chip button:hover{background:rgba(0,0,0,.07);color:var(--ink)}
+  .f-chip-clear{background:transparent;border:0;color:var(--gold-dark);font-weight:700;font-size:.82rem;cursor:pointer;padding:0 10px;min-height:44px}
+
+  /* Stretch Divider */
+  .stretch-div{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:8px 0 2px;font-size:.84rem;font-weight:700;color:#78350F}
+  .stretch-div::before,.stretch-div::after{content:"";flex:1;height:1px;background:#FCD34D}
+
+  /* Compact Unit Cards (<= 420px tall on 390px mobile) */
+  .u-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:12px 0 120px}
+  @media(max-width:1000px){.u-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.u-grid{grid-template-columns:1fr;gap:14px}}
+  .ucard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .ucard-media{position:relative;aspect-ratio:16/9;background:var(--warm-2)}
+  .ucard-media img{width:100%;height:100%;object-fit:cover}
+  .ucard-tag{position:absolute;top:8px;inset-inline-start:8px;background:rgba(15,15,16,.88);color:#E3CAA8;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px}
+  .ucard-over{position:absolute;bottom:8px;inset-inline-start:8px;background:#FEF3C7;color:#78350F;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:6px;border:1px solid #F59E0B}
+  .ucard-src{position:absolute;bottom:8px;inset-inline-end:8px;background:rgba(255,255,255,.94);color:var(--ink);font-size:.68rem;font-weight:600;padding:2px 7px;border-radius:6px}
+  .ucard-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .ucard-meta{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ucard-title{font-size:1rem;font-weight:700;color:var(--ink);line-height:1.25}
+  .ucard-title:hover{color:var(--gold-dark)}
+  .ucard-spec-line{font-size:.78rem;color:var(--text);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .est-pill{background:#FEF3C7;color:#78350F;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:5px}
+  .ucard-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--warm);border-radius:10px;padding:8px 10px;margin-top:auto}
+  .ucard-nums div small{display:block;font-size:.7rem;color:var(--muted)}
+  .ucard-nums div strong{font-size:.96rem;color:var(--gold-dark)}
+  .ucard-total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:6px;font-size:.8rem;color:var(--muted)}
+  .ucard-total b{color:var(--ink);font-size:.88rem}
+  .ucard-actions{display:flex;gap:8px;margin-top:4px}
+  .ucard-actions .btn{flex:1;height:44px;font-size:.84rem;padding:0 10px}
+  .group-expand{width:100%;height:38px;border:1px solid var(--line-strong);border-radius:8px;background:#FAF8F5;color:var(--ink);font-size:.8rem;font-weight:600;cursor:pointer;margin-top:4px}
+  .group-expand:hover{border-color:var(--gold-dark);color:var(--gold-dark)}
+  .group-extras{display:grid;gap:6px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line-strong)}
+  .extra-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;background:var(--warm);padding:6px 8px;border-radius:8px}
+  .u-select{position:absolute;top:8px;inset-inline-end:8px;background:#fff;color:var(--ink);border-radius:8px;padding:0 10px;min-height:36px;display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+
+  /* Bottom Sheet / Advanced Filters Drawer */
+  .f-sheet-backdrop{position:fixed;inset:0;z-index:180;background:rgba(10,10,12,.6);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+  .f-sheet-backdrop.is-open{display:flex}
+  .f-sheet{background:#fff;color:var(--ink);width:100%;max-width:560px;max-height:85vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-float)}
+  @media(min-width:961px){.f-sheet-backdrop{align-items:center;padding:20px}.f-sheet{border-radius:18px}}
+  .f-sheet-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .f-sheet-head h2{font-size:1.05rem;margin:0}
+  .f-sheet-body{padding:16px 18px;overflow-y:auto;display:grid;gap:14px}
+  .f-sheet-foot{display:flex;gap:10px;padding:12px 18px;border-top:1px solid var(--line);background:#fff}
+  .f-sheet-foot .btn{height:44px}
+  .f-check-row{display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:500;min-height:44px;cursor:pointer}
+
+  /* Advisor Quote Bar (56px compact single-row on mobile, hides tabbar while active!) */
   body.is-advisor #sl-bar{display:none!important}
-  .quote-bar{position:fixed;bottom:16px;inset-inline:16px;max-width:980px;margin-inline:auto;z-index:92;background:#0F0F10;color:#fff;border:1px solid rgba(200,165,126,.5);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-float);display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  body.has-quote-picks .tabbar{display:none!important}
+  .quote-bar{position:fixed;bottom:14px;inset-inline:14px;max-width:920px;margin-inline:auto;z-index:95;background:#0F0F10;color:#fff;border:1px solid rgba(200,165,126,.5);border-radius:14px;padding:8px 14px;min-height:56px;box-shadow:var(--shadow-float);display:none;align-items:center;justify-content:space-between;gap:8px}
   .quote-bar.is-on{display:flex}
-  @media(max-width:900px){
-    .quote-bar{bottom:calc(82px + env(safe-area-inset-bottom));padding:10px 12px;gap:8px;inset-inline:10px}
-    .quote-bar .btn-sm{height:34px;padding:0 10px;font-size:.78rem}
-    body.is-advisor{padding-bottom:calc(168px + env(safe-area-inset-bottom))!important}
-  }
-  .u-select{position:absolute;top:10px;inset-inline-end:10px;background:#fff;color:var(--ink);border-radius:8px;padding:4px 8px;display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-  .load-more-wrap{text-align:center;padding-bottom:70px}
+  .q-btns{display:flex;gap:6px;align-items:center}
+  .quote-bar .btn-sm{height:40px;padding:0 12px;font-size:.82rem}
+  .q-more-wrap{position:relative}
+  .q-menu{position:absolute;bottom:calc(100% + 8px);inset-inline-end:0;background:#1A1A1C;border:1px solid rgba(200,165,126,.4);border-radius:10px;padding:6px;min-width:150px;display:none;flex-direction:column;gap:4px;box-shadow:var(--shadow-float)}
+  .q-menu.is-open{display:flex}
+  .q-menu button{width:100%;text-align:start;background:transparent;border:0;color:#fff;padding:10px 12px;border-radius:7px;font-size:.84rem;cursor:pointer;min-height:44px}
+  .q-menu button:hover{background:rgba(200,165,126,.2)}
+  .load-more-wrap{text-align:center;padding-bottom:80px}
+
   /* Branded Proposal Comparison Modal */
   .prop-modal{position:fixed;inset:0;z-index:220;background:rgba(10,10,12,.82);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px;overflow:auto}
   .prop-modal.is-open{display:grid}
-  .prop-sheet{background:#fff;color:var(--ink);border-radius:18px;max-width:960px;width:100%;padding:28px;box-shadow:var(--shadow-float)}
-  .prop-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:16px;border-bottom:2px solid #0F0F10;margin-bottom:20px;flex-wrap:wrap}
-  .prop-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
-  .prop-tbl th,.prop-tbl td{padding:10px 12px;border:1px solid var(--line);text-align:start}
+  .prop-sheet{background:#fff;color:var(--ink);border-radius:18px;max-width:960px;width:100%;padding:24px;box-shadow:var(--shadow-float)}
+  .prop-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:14px;border-bottom:2px solid #0F0F10;margin-bottom:18px;flex-wrap:wrap}
+  .prop-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .prop-tbl th,.prop-tbl td{padding:9px 10px;border:1px solid var(--line);text-align:start}
   .prop-tbl th{background:var(--warm);font-weight:700}
-  .prop-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
-  /* Scoped print rules: only hide chrome when printing the proposal modal */
+  .prop-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
   @media print{
     body.is-printing-proposal .site-header,
     body.is-printing-proposal .dest-bar,
     body.is-printing-proposal .site-footer,
     body.is-printing-proposal .calc-hero,
     body.is-printing-proposal .calc-panel,
-    body.is-printing-proposal .calc-summary,
+    body.is-printing-proposal .sticky-summary,
+    body.is-printing-proposal .chips-row,
     body.is-printing-proposal .u-grid,
     body.is-printing-proposal .load-more-wrap,
     body.is-printing-proposal .quote-bar,
@@ -246,53 +308,130 @@ const t = ar
   <div class="container">
     <div class="calc-top-row">
       <div>
-        <span class="calc-badge">{t.badge}</span>
         <h1>{t.h1}</h1>
         <p>{t.lead}</p>
       </div>
-      <a class="btn btn-ghost-light btn-sm" href={t.switchHref}>{t.switchMode}</a>
+      {advisor && <a class="btn btn-ghost-light btn-sm" href={`${p}/calculator/`}>{t.clientView}</a>}
     </div>
   </div>
 </section>
 
 <div class="container">
   <div class="calc-panel">
-    <div class="calc-search-row">
-      <label class="visually-hidden" for="c-q">{t.searchPh}</label>
-      <input id="c-q" type="search" placeholder={t.searchPh} autocomplete="off"/>
-      <button type="button" id="c-share" class="btn btn-outline btn-sm">{t.shareLink}</button>
+    <!-- Row 1: Core Budget Inputs (always visible, 16px numeric, live EGP hints) -->
+    <div class="budget-row">
+      <div class="cf">
+        <label for="c-dp">{t.dpLabel}</label>
+        <input id="c-dp" type="text" inputmode="numeric" placeholder={t.dpPh} dir="ltr" autocomplete="off"/>
+        <span class="cf-hint" id="h-dp"></span>
+      </div>
+      <div class="cf">
+        <label for="c-inst">{t.instLabel}</label>
+        <input id="c-inst" type="text" inputmode="numeric" placeholder={t.instPh} dir="ltr" autocomplete="off"/>
+        <span class="cf-hint" id="h-inst"></span>
+      </div>
+      <div class="seg-pills" role="group" aria-label={ar ? 'دورية القسط' : 'Installment frequency'}>
+        <button type="button" class="seg-pill is-on" data-period="monthly">{t.monthly}</button>
+        <button type="button" class="seg-pill" data-period="quarterly">{t.quarterly}</button>
+      </div>
     </div>
+
+    <!-- Row 2: Area + Search + Desktop Quick Filters + Bottom Sheet Trigger -->
+    <div class="primary-row">
+      <input id="c-q" type="search" placeholder={t.searchPh} aria-label={t.searchPh} autocomplete="off"/>
+      <select id="c-area" aria-label={t.areaLabel}>
+        <option value="">{t.allAreas}</option>
+        {areas.map(([val, label]) => <option value={val}>{label}</option>)}
+      </select>
+      <select id="c-type-desk" class="desk-only-f" aria-label={t.typeLabel}>
+        <option value="">{t.allTypes}</option>
+        {types.map(([val, label]) => <option value={val}>{label}</option>)}
+      </select>
+      <select id="c-beds-desk" class="desk-only-f" aria-label={t.bedsLabel}>
+        <option value="">{t.anyBeds}</option>
+        <option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option>
+      </select>
+      <select id="c-del-desk" class="desk-only-f" aria-label={t.deliveryLabel}>
+        <option value="">{t.anyDelivery}</option>
+        <option value="ready">{ar ? 'جاهز للاستلام' : 'Ready to move'}</option>
+        <option value="2026">{ar ? 'حتى 2026' : 'By 2026'}</option>
+        <option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option>
+      </select>
+      <button type="button" id="open-sheet" class="filter-trigger">
+        <span>{t.filtersBtn}</span>
+        <span class="f-badge" id="f-count" hidden>0</span>
+      </button>
+    </div>
+
+    <!-- Row 3: Single Horizontal Scrolling Preset Strip -->
     <div class="calc-presets">
       {presets.map((pr) => (
         <button type="button" class="preset-btn" data-preset-dp={pr.dp} data-preset-inst={pr.inst} data-preset-ready={pr.ready ? '1' : '0'}>{pr.label}</button>
       ))}
     </div>
-    <div class="calc-grid">
-      <div class="cf">
-        <label for="c-dp">{t.dpLabel}</label>
-        <input id="c-dp" type="number" min="0" step="50000" placeholder={t.dpPh} dir="ltr"/>
+
+    {advisor && (
+      <div class="adv-acc">
+        <button type="button" class="adv-acc-head" id="adv-acc-btn" aria-expanded="false" aria-controls="adv-acc-body">
+          <span id="adv-acc-summary">{t.advTools}</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="adv-acc-body" id="adv-acc-body" hidden>
+          <div class="advisor-meta-inputs">
+            <input id="c-client-name" type="text" placeholder={t.clientPh} aria-label={t.clientPh}/>
+            <input id="c-advisor-name" type="text" placeholder={t.advisorPh} aria-label={t.advisorPh}/>
+          </div>
+          <div class="advisor-row">
+            <div>
+              <strong style="display:block;font-size:.84rem;color:var(--ink)">{t.csvTitle}</strong>
+              <small style="color:var(--muted)">{t.csvHelp}</small>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <button type="button" id="c-csv-tpl" class="btn btn-outline btn-sm">{t.csvSample}</button>
+              <label class="visually-hidden" for="c-csv">{t.csvInputLabel}</label>
+              <input id="c-csv" type="file" accept=".csv,.txt" style="font-size:.82rem"/>
+              <span id="c-csv-status" role="status"></span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="cf">
-        <label for="c-inst">{t.instLabel}</label>
-        <input id="c-inst" type="number" min="0" step="5000" placeholder={t.instPh} dir="ltr"/>
-      </div>
-      <div class="cf">
-        <label for="c-period">{t.periodLabel}</label>
-        <select id="c-period">
-          <option value="monthly">{t.monthly}</option>
-          <option value="quarterly">{t.quarterly}</option>
-        </select>
-      </div>
+    )}
+  </div>
+</div>
+
+<!-- Sticky 48px Summary Bar -->
+<div class="sticky-summary">
+  <div class="container sticky-summary-in">
+    <div class="sum-fact" id="c-summary"></div>
+    <div class="sum-controls">
+      <select id="c-sort" aria-label={t.sortLabel}>
+        <option value="best">{t.sortBest}</option>
+        <option value="monthly">{t.sortMonthly}</option>
+        <option value="dp">{t.sortDp}</option>
+        <option value="price">{t.sortPrice}</option>
+      </select>
+      <button type="button" id="c-share" class="btn btn-outline btn-sm" style="height:38px;padding:0 10px">{t.shareLink}</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="chips-row" id="c-chips"></div>
+  <div class="u-grid" id="c-grid"></div>
+  <div class="load-more-wrap"><button type="button" id="c-more" class="btn btn-outline" style="display:none">{ar ? 'عرض المزيد' : 'Load more'}</button></div>
+</div>
+
+<!-- Bottom Sheet / Advanced Filters Modal -->
+<div class="f-sheet-backdrop" id="f-sheet" role="dialog" aria-modal="true" aria-label={t.moreBtn}>
+  <div class="f-sheet">
+    <div class="f-sheet-head">
+      <h2>{t.moreBtn}</h2>
+      <button type="button" id="close-sheet" class="btn btn-outline btn-sm" style="height:38px">{ar ? 'إغلاق' : 'Close'}</button>
+    </div>
+    <div class="f-sheet-body">
       <div class="cf">
         <label for="c-price">{t.maxPriceLabel}</label>
-        <input id="c-price" type="number" min="0" step="500000" placeholder={t.maxPricePh} dir="ltr"/>
-      </div>
-      <div class="cf">
-        <label for="c-area">{t.areaLabel}</label>
-        <select id="c-area">
-          <option value="">{t.allAreas}</option>
-          {areas.map(([val, label]) => <option value={val}>{label}</option>)}
-        </select>
+        <input id="c-price" type="text" inputmode="numeric" placeholder={t.maxPricePh} dir="ltr"/>
       </div>
       <div class="cf">
         <label for="c-type">{t.typeLabel}</label>
@@ -317,65 +456,37 @@ const t = ar
           <option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option>
         </select>
       </div>
-    </div>
-
-    <div class="calc-bar">
-      <label class="calc-check"><input id="c-stretch" type="checkbox" checked/> {t.stretch}</label>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        {advisor && (
-          <select id="c-dev" aria-label={t.devLabel} style="height:38px;border:1px solid var(--line-strong);border-radius:8px;padding:0 10px">
-            <option value="">{t.allDevs}</option>
-            {devs.map((d) => <option value={d}>{d}</option>)}
-          </select>
-        )}
-        <select id="c-sort" aria-label={t.sortLabel} style="height:38px;border:1px solid var(--line-strong);border-radius:8px;padding:0 10px">
-          <option value="best">{t.sortBest}</option>
-          <option value="monthly">{t.sortMonthly}</option>
-          <option value="dp">{t.sortDp}</option>
-          <option value="price">{t.sortPrice}</option>
+      <div class="cf">
+        <label for="c-dev">{t.devLabel}</label>
+        <select id="c-dev">
+          <option value="">{t.allDevs}</option>
+          {devs.map((d) => <option value={d}>{d}</option>)}
         </select>
-        <button type="button" id="c-reset" class="btn btn-outline btn-sm">{t.reset}</button>
       </div>
+      <label class="f-check-row"><input id="c-stretch" type="checkbox"/> {t.stretch}</label>
+      <label class="f-check-row"><input id="c-group" type="checkbox" checked={!advisor}/> {t.groupLabel}</label>
     </div>
-
-    {advisor && (
-      <div class="advisor-box">
-        <div class="advisor-meta-inputs">
-          <input id="c-client-name" type="text" placeholder={t.clientPh} aria-label={t.clientPh}/>
-          <input id="c-advisor-name" type="text" placeholder={t.advisorPh} aria-label={t.advisorPh}/>
-        </div>
-        <div class="advisor-row">
-          <div>
-            <strong style="display:block;color:var(--ink)">{t.csvTitle}</strong>
-            <small style="color:var(--muted)">{t.csvHelp}</small>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <button type="button" id="c-csv-tpl" class="btn btn-outline btn-sm">{t.csvSample}</button>
-            <label class="visually-hidden" for="c-csv">{t.csvInputLabel}</label>
-            <input id="c-csv" type="file" accept=".csv,.txt" style="font-size:.82rem"/>
-            <span id="c-csv-status" role="status"></span>
-          </div>
-        </div>
-      </div>
-    )}
+    <div class="f-sheet-foot">
+      <button type="button" id="c-reset" class="btn btn-outline" style="flex:1">{t.reset}</button>
+      <button type="button" id="apply-sheet" class="btn btn-primary" style="flex:2"></button>
+    </div>
   </div>
-
-  <div class="calc-summary">
-    <div class="calc-stats" id="c-stats"></div>
-  </div>
-  <div class="u-grid" id="c-grid"></div>
-  <div class="load-more-wrap"><button type="button" id="c-more" class="btn btn-outline" style="display:none">{ar ? 'عرض المزيد' : 'Load more'}</button></div>
 </div>
 
 {advisor && (
   <>
     <div class="quote-bar" id="q-bar">
-      <span><b id="q-count">0</b> {t.quoteBarTitle}</span>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" id="q-copy" class="btn btn-primary btn-sm">{t.copyQuote}</button>
+      <span style="font-size:.86rem;white-space:nowrap"><b id="q-count">0</b> {ar ? 'مختارة' : 'selected'}</span>
+      <div class="q-btns">
         <a id="q-wa" class="btn btn-wa btn-sm" target="_blank" rel="noopener">{t.sendQuote}</a>
-        <button type="button" id="q-preview" class="btn btn-ghost-light btn-sm">{t.previewProposal}</button>
-        <button type="button" id="q-clear" class="btn btn-ghost-light btn-sm">{t.clearQuote}</button>
+        <button type="button" id="q-preview" class="btn btn-primary btn-sm">{t.previewProposal}</button>
+        <div class="q-more-wrap">
+          <button type="button" id="q-more-btn" class="btn btn-ghost-light btn-sm" aria-label={ar ? 'المزيد' : 'More'} aria-expanded="false">⋯</button>
+          <div class="q-menu" id="q-menu">
+            <button type="button" id="q-copy">{t.copyQuote}</button>
+            <button type="button" id="q-clear">{t.clearQuote}</button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="prop-modal" id="prop-modal" role="dialog" aria-modal="true" aria-label={t.proposalTitle}>
@@ -399,7 +510,19 @@ const t = ar
 
 <script id="inv-data" type="application/json" set:html={JSON.stringify(units)}></script>
 <script>
-  import { filterAndSortUnits, parseCsvStock, formatMoney, buildClientQuote, escapeHtml, safeUrl, type InventoryUnit } from '../lib/calculator';
+  import {
+    filterAndSortUnits,
+    groupUnitsByProject,
+    isWithinBudget,
+    overBudgetDelta,
+    parseCsvStock,
+    parseNumericValue,
+    formatMoney,
+    buildClientQuote,
+    escapeHtml,
+    safeUrl,
+    type InventoryUnit,
+  } from '../lib/calculator';
 
   const ar = document.documentElement.lang === 'ar';
   const advisor = location.pathname.includes('/advisor');
@@ -410,38 +533,71 @@ const t = ar
   const baseUnits: InventoryUnit[] = JSON.parse(document.getElementById('inv-data')?.textContent || '[]');
   let liveUnits: InventoryUnit[] = [];
   let filtered: InventoryUnit[] = [];
+  let period: 'monthly' | 'quarterly' = 'monthly';
   let shownLimit = 24;
   const selectedIds = new Set<string>();
+  const expandedGroups = new Set<string>();
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
   const getAllUnits = () => [...liveUnits, ...baseUnits];
+  const parseInputMoney = (id: string) => {
+    const raw = $<HTMLInputElement>(id)?.value || '';
+    const v = parseNumericValue(raw, true);
+    return v != null && v > 0 ? Math.round(v) : 0;
+  };
+
+  // Sync desktop quick selects with bottom-sheet selects
+  const mirrorPairs: [string, string][] = [['c-type', 'c-type-desk'], ['c-beds', 'c-beds-desk'], ['c-del', 'c-del-desk']];
+  for (const [a, b] of mirrorPairs) {
+    const elA = $<HTMLSelectElement>(a);
+    const elB = $<HTMLSelectElement>(b);
+    elA?.addEventListener('change', () => { if (elB) elB.value = elA.value; clearPresetActive(); applyFilters(); });
+    elB?.addEventListener('change', () => { if (elA) elA.value = elB.value; clearPresetActive(); applyFilters(); });
+  }
 
   // Hydrate ALL filters from URL query parameters
   const qs = new URLSearchParams(location.search);
   const hydrate = (id: string, key: string) => { const v = qs.get(key); const el = $<HTMLInputElement | HTMLSelectElement>(id); if (v != null && el) el.value = v; };
-  hydrate('c-q', 'q'); hydrate('c-dp', 'dp'); hydrate('c-inst', 'inst'); hydrate('c-period', 'period');
+  hydrate('c-q', 'q'); hydrate('c-dp', 'dp'); hydrate('c-inst', 'inst');
   hydrate('c-price', 'price'); hydrate('c-area', 'area'); hydrate('c-type', 'type'); hydrate('c-beds', 'beds');
   hydrate('c-del', 'del'); hydrate('c-sort', 'sort'); hydrate('c-dev', 'dev');
-  if (qs.has('stretch')) {
-    const strEl = $<HTMLInputElement>('c-stretch');
-    if (strEl) strEl.checked = qs.get('stretch') !== '0';
+  for (const [a, b] of mirrorPairs) { const elA = $<HTMLSelectElement>(a); const elB = $<HTMLSelectElement>(b); if (elA && elB) elB.value = elA.value; }
+  if (qs.get('period') === 'quarterly') {
+    period = 'quarterly';
+    document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((b) => b.classList.toggle('is-on', b.dataset.period === 'quarterly'));
+  }
+  const strEl = $<HTMLInputElement>('c-stretch');
+  if (strEl) {
+    if (qs.has('stretch')) strEl.checked = qs.get('stretch') === '1';
+    else strEl.checked = false; // OFF by default per Round 1 UX decision
+  }
+  const grpEl = $<HTMLInputElement>('c-group');
+  if (grpEl && qs.has('group')) grpEl.checked = qs.get('group') === '1';
+
+  function updateInputHints() {
+    const dp = parseInputMoney('c-dp');
+    const inst = parseInputMoney('c-inst');
+    const hDp = $('h-dp');
+    const hInst = $('h-inst');
+    if (hDp) hDp.textContent = dp ? `= ${formatMoney(dp, ar)}` : '';
+    if (hInst) hInst.textContent = inst ? `= ${formatMoney(inst, ar)} / ${period === 'quarterly' ? (ar ? 'ربع سنة' : 'qtr') : (ar ? 'شهر' : 'mo')}` : '';
   }
 
   function currentCriteria() {
     const delVal = $<HTMLSelectElement>('c-del')?.value || '';
     return {
       q: $<HTMLInputElement>('c-q')?.value || '',
-      dpMax: Number($<HTMLInputElement>('c-dp')?.value) || 0,
-      instMax: Number($<HTMLInputElement>('c-inst')?.value) || 0,
-      period: ($<HTMLSelectElement>('c-period')?.value === 'quarterly' ? 'quarterly' : 'monthly') as 'monthly' | 'quarterly',
-      priceMax: Number($<HTMLInputElement>('c-price')?.value) || 0,
+      dpMax: parseInputMoney('c-dp'),
+      instMax: parseInputMoney('c-inst'),
+      period,
+      priceMax: parseInputMoney('c-price'),
       area: $<HTMLSelectElement>('c-area')?.value || '',
       type: $<HTMLSelectElement>('c-type')?.value || '',
       beds: Number($<HTMLSelectElement>('c-beds')?.value) || 0,
       readyOnly: delVal === 'ready',
       deliveryMax: delVal && delVal !== 'ready' ? Number(delVal) : 0,
       developer: $<HTMLSelectElement>('c-dev')?.value || '',
-      stretch: $<HTMLInputElement>('c-stretch')?.checked ?? true,
+      stretch: $<HTMLInputElement>('c-stretch')?.checked ?? false,
       sort: ($<HTMLSelectElement>('c-sort')?.value || 'best') as 'best' | 'monthly' | 'dp' | 'price',
     };
   }
@@ -451,116 +607,178 @@ const t = ar
     const areaSel = $<HTMLSelectElement>('c-area');
     if (areaSel) {
       const existing = new Set(Array.from(areaSel.options).map((o) => o.value));
-      for (const u of all) {
-        if (u.areaEn && !existing.has(u.areaEn)) {
-          existing.add(u.areaEn);
-          areaSel.add(new Option(ar ? u.areaAr : u.areaEn, u.areaEn));
-        }
-      }
+      for (const u of all) if (u.areaEn && !existing.has(u.areaEn)) { existing.add(u.areaEn); areaSel.add(new Option(ar ? u.areaAr : u.areaEn, u.areaEn)); }
     }
     const devSel = $<HTMLSelectElement>('c-dev');
     if (devSel) {
       const existing = new Set(Array.from(devSel.options).map((o) => o.value));
-      for (const u of all) {
-        if (u.developer && !existing.has(u.developer)) {
-          existing.add(u.developer);
-          devSel.add(new Option(u.developer, u.developer));
-        }
-      }
+      for (const u of all) if (u.developer && !existing.has(u.developer)) { existing.add(u.developer); devSel.add(new Option(u.developer, u.developer)); }
     }
+  }
+
+  function updateFilterBadge(c: ReturnType<typeof currentCriteria>) {
+    const count = [c.priceMax > 0, !!c.type, c.beds > 0, c.readyOnly || c.deliveryMax > 0, !!c.developer, c.stretch].filter(Boolean).length;
+    const badge = $('f-count');
+    if (badge) { badge.textContent = String(count); badge.hidden = count === 0; }
+  }
+
+  function renderChips(c: ReturnType<typeof currentCriteria>) {
+    const chips: { label: string; clear: () => void }[] = [];
+    if (c.dpMax) chips.push({ label: `${ar ? 'مقدم حتى' : 'Down ≤'} ${formatMoney(c.dpMax, ar)}`, clear: () => { const e = $<HTMLInputElement>('c-dp'); if (e) e.value = ''; } });
+    if (c.instMax) chips.push({ label: `${period === 'quarterly' ? (ar ? 'قسط ربع سنوي' : 'Qtr') : (ar ? 'قسط شهري' : 'Mo')} ≤ ${formatMoney(c.instMax, ar)}`, clear: () => { const e = $<HTMLInputElement>('c-inst'); if (e) e.value = ''; } });
+    if (c.priceMax) chips.push({ label: `${ar ? 'سعر ≤' : 'Price ≤'} ${formatMoney(c.priceMax, ar)}`, clear: () => { const e = $<HTMLInputElement>('c-price'); if (e) e.value = ''; } });
+    if (c.area) chips.push({ label: $<HTMLSelectElement>('c-area')?.selectedOptions[0]?.text || c.area, clear: () => { const e = $<HTMLSelectElement>('c-area'); if (e) e.value = ''; } });
+    if (c.type) chips.push({ label: $<HTMLSelectElement>('c-type')?.selectedOptions[0]?.text || c.type, clear: () => { for (const id of ['c-type', 'c-type-desk']) { const e = $<HTMLSelectElement>(id); if (e) e.value = ''; } } });
+    if (c.beds) chips.push({ label: `${c.beds}+ ${ar ? 'غرف' : 'Beds'}`, clear: () => { for (const id of ['c-beds', 'c-beds-desk']) { const e = $<HTMLSelectElement>(id); if (e) e.value = ''; } } });
+    if (c.readyOnly || c.deliveryMax) chips.push({ label: c.readyOnly ? (ar ? 'جاهز للاستلام' : 'Ready to move') : `${ar ? 'تسليم حتى' : 'By'} ${c.deliveryMax}`, clear: () => { for (const id of ['c-del', 'c-del-desk']) { const e = $<HTMLSelectElement>(id); if (e) e.value = ''; } } });
+    if (c.developer) chips.push({ label: c.developer, clear: () => { const e = $<HTMLSelectElement>('c-dev'); if (e) e.value = ''; } });
+    if (c.stretch) chips.push({ label: ar ? 'مرونة +10%' : '+10% stretch', clear: () => { const e = $<HTMLInputElement>('c-stretch'); if (e) e.checked = false; } });
+
+    const el = $('c-chips');
+    if (!el) return;
+    if (!chips.length) { el.innerHTML = ''; return; }
+    el.innerHTML = chips.map((ch, i) => `<span class="f-chip">${escapeHtml(ch.label)}<button type="button" data-chip-i="${i}" aria-label="${ar ? 'إزالة الفلتر' : 'Remove filter'}">×</button></span>`).join('') +
+      `<button type="button" class="f-chip-clear" id="chips-clear-all">${ar ? 'مسح الكل' : 'Clear all'}</button>`;
+    el.querySelectorAll<HTMLButtonElement>('[data-chip-i]').forEach((b) => {
+      b.addEventListener('click', () => { chips[Number(b.dataset.chipI)]?.clear(); clearPresetActive(); applyFilters(); });
+    });
+    $('chips-clear-all')?.addEventListener('click', resetAll);
   }
 
   function applyFilters() {
-    filtered = filterAndSortUnits(getAllUnits(), currentCriteria());
+    updateInputHints();
+    const c = currentCriteria();
+    updateFilterBadge(c);
+    filtered = filterAndSortUnits(getAllUnits(), c);
     shownLimit = 24;
-    render();
+    renderChips(c);
+    render(c);
   }
 
-  function render() {
-    const period = $<HTMLSelectElement>('c-period')?.value === 'quarterly' ? 'quarterly' : 'monthly';
-    const projCount = new Set(filtered.map((u) => u.projectId)).size;
-    const minMonthly = filtered.length ? Math.min(...filtered.map((u) => u.monthlyEgp)) : null;
-    const minDp = filtered.length ? Math.min(...filtered.map((u) => u.downPaymentEgp)) : null;
+  function cardHtml(u: InventoryUnit, c: ReturnType<typeof currentCriteria>, extras: InventoryUnit[] = []) {
+    const pName = escapeHtml(ar ? u.projectNameAr : u.projectNameEn);
+    const aName = escapeHtml(ar ? u.areaAr : u.areaEn);
+    const tName = escapeHtml(ar ? u.unitTypeAr : u.unitTypeEn);
+    const devName = escapeHtml(u.developer);
+    const uidSafe = escapeHtml(u.unitId);
+    const imgSafe = safeUrl(u.img);
+    const fpSafe = safeUrl(u.floorPlanUrl);
+    const instVal = period === 'quarterly' ? u.quarterlyEgp : u.monthlyEgp;
+    const instLbl = period === 'quarterly' ? (ar ? 'قسط ربع سنوي' : 'Quarterly') : (ar ? 'قسط شهري' : 'Monthly');
+    const srcTag = u.source === 'live_stock' ? (ar ? 'مخزون حي' : 'Live Stock') : u.source === 'propertyfinder_unit' ? (ar ? 'وحدة موثّقة' : 'Verified') : (ar ? 'سعر مبدئي' : 'Starting');
 
-    const statsEl = $('c-stats');
-    if (statsEl) {
-      statsEl.innerHTML = ar
-        ? `<span class="stat-pill"><b>${filtered.length}</b> وحدة مطابقة</span>
-           <span class="stat-pill"><b>${projCount}</b> مشروع</span>
-           ${minDp != null ? `<span class="stat-pill">أقل مقدم: <b>${formatMoney(minDp, true)}</b></span>` : ''}
-           ${minMonthly != null ? `<span class="stat-pill">أقل قسط شهري: <b>${formatMoney(minMonthly, true)}</b></span>` : ''}`
-        : `<span class="stat-pill"><b>${filtered.length}</b> matching units</span>
-           <span class="stat-pill"><b>${projCount}</b> projects</span>
-           ${minDp != null ? `<span class="stat-pill">Min down payment: <b>${formatMoney(minDp, false)}</b></span>` : ''}
-           ${minMonthly != null ? `<span class="stat-pill">Min monthly: <b>${formatMoney(minMonthly, false)}</b></span>` : ''}`;
+    const over = overBudgetDelta(u, c);
+    const overParts = [
+      over.dpOver ? `+${formatMoney(over.dpOver, ar)} ${ar ? 'مقدم' : 'down'}` : '',
+      over.instOver ? `+${formatMoney(over.instOver, ar)} ${ar ? 'قسط' : 'inst.'}` : '',
+      over.priceOver ? `+${formatMoney(over.priceOver, ar)}` : '',
+    ].filter(Boolean);
+
+    const specLine = [
+      u.bedrooms ? `${u.bedrooms} ${ar ? 'غرف' : 'BR'}` : '',
+      u.areaSqm ? `${u.areaSqm} ${ar ? 'م²' : 'm²'}` : '',
+      u.deliveryYear ? `${ar ? 'تسليم' : 'Del.'} ${u.deliveryYear}` : '',
+    ].filter(Boolean).join(' · ');
+
+    const rawPName = ar ? u.projectNameAr : u.projectNameEn;
+    const rawAName = ar ? u.areaAr : u.areaEn;
+    const rawTName = ar ? u.unitTypeAr : u.unitTypeEn;
+    const estNote = u.assumedTerms ? (ar ? ' (خطة تقديرية)' : ' (est. plan)') : '';
+    const waMsg = ar
+      ? `مرحبًا، أريد تفاصيل وحدة (${rawTName}) في مشروع ${rawPName} (${rawAName}) — السعر ${formatMoney(u.priceEgp, true)}، مقدم ${u.downPaymentPct}% (${formatMoney(u.downPaymentEgp, true)})، ${instLbl} ${formatMoney(instVal, true)} على ${u.years} سنوات${estNote}.`
+      : `Hi, I am interested in a ${rawTName} at ${rawPName} (${rawAName}) — Price ${formatMoney(u.priceEgp, false)}, ${u.downPaymentPct}% down (${formatMoney(u.downPaymentEgp, false)}), ${instLbl} ${formatMoney(instVal, false)} over ${u.years} yrs${estNote}.`;
+    const waHref = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
+    const projHref = u.projectSlug ? `${basePrefix}/projects/${encodeURIComponent(u.projectSlug)}/` : `${basePrefix}/projects/`;
+    const checked = selectedIds.has(u.unitId) ? 'checked' : '';
+    const isExp = expandedGroups.has(u.projectId);
+
+    const extrasHtml = extras.length && isExp
+      ? `<div class="group-extras">${extras.slice(0, 6).map((ex) => {
+          const exInst = period === 'quarterly' ? ex.quarterlyEgp : ex.monthlyEgp;
+          return `<div class="extra-row"><span>${escapeHtml(ar ? ex.unitTypeAr : ex.unitTypeEn)}${ex.bedrooms ? ` · ${ex.bedrooms}BR` : ''}${ex.areaSqm ? ` · ${ex.areaSqm}m²` : ''}</span><b>${formatMoney(ex.priceEgp, ar)} (${formatMoney(exInst, ar)})</b></div>`;
+        }).join('')}</div>`
+      : '';
+
+    return `<article class="ucard">
+      <div class="ucard-media">
+        ${imgSafe ? `<img src="${escapeHtml(imgSafe)}" alt="${pName}" loading="lazy"/>` : ''}
+        <span class="ucard-tag">${tName}</span>
+        ${overParts.length ? `<span class="ucard-over">${escapeHtml(overParts.join(' · '))}</span>` : ''}
+        <span class="ucard-src">${srcTag}</span>
+        ${advisor ? `<label class="u-select"><input type="checkbox" data-pick="${uidSafe}" ${checked}/> ${ar ? 'اختر' : 'Pick'}</label>` : ''}
+      </div>
+      <div class="ucard-body">
+        <div class="ucard-meta">${aName} · ${devName}</div>
+        <a class="ucard-title" href="${projHref}">${pName}</a>
+        <div class="ucard-spec-line">
+          <span>${escapeHtml(specLine || (ar ? `${u.downPaymentPct}% مقدم · ${u.years} سنوات` : `${u.downPaymentPct}% down · ${u.years} yrs`))}</span>
+          ${u.assumedTerms ? `<span class="est-pill">${ar ? 'تقديري' : 'Est.'}</span>` : ''}
+        </div>
+        <div class="ucard-nums">
+          <div><small>${instLbl}</small><strong>${formatMoney(instVal, ar)}</strong></div>
+          <div><small>${ar ? `المقدم (${u.downPaymentPct}%)` : `Down (${u.downPaymentPct}%)`}</small><strong>${formatMoney(u.downPaymentEgp, ar)}</strong></div>
+          <div class="ucard-total"><span>${ar ? 'الإجمالي' : 'Total'} · ${u.years} ${ar ? 'سنوات' : 'yrs'}</span><b>${formatMoney(u.priceEgp, ar)}</b></div>
+        </div>
+        <div class="ucard-actions">
+          <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener" data-event="click_whatsapp">${ar ? 'واتساب' : 'WhatsApp'}</a>
+          ${fpSafe ? `<a class="btn btn-outline" href="${escapeHtml(fpSafe)}" target="_blank" rel="noopener">${ar ? 'المسقط' : 'Floor Plan'}</a>` : `<a class="btn btn-outline" href="${projHref}">${ar ? 'المشروع' : 'Project'}</a>`}
+        </div>
+        ${extras.length ? `<button type="button" class="group-expand" data-expand-proj="${escapeHtml(u.projectId)}">${isExp ? (ar ? 'إخفاء الوحدات الأخرى' : 'Hide other units') : (ar ? `+${extras.length} وحدات أخرى مطابقة في المشروع` : `+${extras.length} more matching units`)}</button>` : ''}
+        ${extrasHtml}
+      </div>
+    </article>`;
+  }
+
+  function render(c: ReturnType<typeof currentCriteria>) {
+    const groupOn = $<HTMLInputElement>('c-group')?.checked ?? !advisor;
+    const inBudgetList = filtered.filter((u) => isWithinBudget(u, c));
+    const overBudgetList = filtered.filter((u) => !isWithinBudget(u, c));
+    const inProjCount = new Set(inBudgetList.map((u) => u.projectId)).size;
+    const maxInPrice = inBudgetList.length ? Math.max(...inBudgetList.map((u) => u.priceEgp)) : 0;
+
+    const sumEl = $('c-summary');
+    if (sumEl) {
+      sumEl.innerHTML = ar
+        ? `${inProjCount} مشروع <small>(${filtered.length} وحدة${maxInPrice && (c.dpMax || c.instMax) ? ` · حتى ${formatMoney(maxInPrice, true)}` : ''})</small>`
+        : `${inProjCount} projects <small>(${filtered.length} units${maxInPrice && (c.dpMax || c.instMax) ? ` · up to ${formatMoney(maxInPrice, false)}` : ''})</small>`;
     }
+    const applyBtn = $('apply-sheet');
+    if (applyBtn) applyBtn.textContent = ar ? `عرض ${filtered.length} نتيجة` : `Show ${filtered.length} results`;
 
     const gridEl = $('c-grid');
     const moreBtn = $('c-more');
     if (!gridEl) return;
 
-    const slice = filtered.slice(0, shownLimit);
-    if (!slice.length) {
-      gridEl.innerHTML = `<p style="grid-column:1/-1;padding:40px 0;color:var(--muted)">${ar ? 'لا توجد وحدات تطابق هذه الميزانية حاليًا — جرّب زيادة المقدم أو القسط أو تفعيل المرونة +10%.' : 'No units match this budget yet — try adjusting down payment, installment, or enabling +10% stretch.'}</p>`;
+    const inEntries = groupOn ? groupUnitsByProject(inBudgetList) : inBudgetList.map((u) => ({ lead: u, extras: [] as InventoryUnit[] }));
+    const overEntries = groupOn ? groupUnitsByProject(overBudgetList) : overBudgetList.map((u) => ({ lead: u, extras: [] as InventoryUnit[] }));
+    const totalCards = inEntries.length + overEntries.length;
+
+    if (!totalCards) {
+      gridEl.innerHTML = `<p style="grid-column:1/-1;padding:36px 0;color:var(--muted)">${ar ? 'لا توجد وحدات مطابقة لهذه الميزانية حاليًا — جرّب تعديل المقدم/القسط أو تفعيل خيار «حتى +10% أعلى من الميزانية» من الفلاتر.' : 'No units match this budget — try adjusting down payment/installment or enabling +10% stretch in Filters.'}</p>`;
       if (moreBtn) moreBtn.style.display = 'none';
       return;
     }
 
-    gridEl.innerHTML = slice.map((u) => {
-      const pName = escapeHtml(ar ? u.projectNameAr : u.projectNameEn);
-      const aName = escapeHtml(ar ? u.areaAr : u.areaEn);
-      const tName = escapeHtml(ar ? u.unitTypeAr : u.unitTypeEn);
-      const devName = escapeHtml(u.developer);
-      const uidSafe = escapeHtml(u.unitId);
-      const imgSafe = safeUrl(u.img);
-      const fpSafe = safeUrl(u.floorPlanUrl);
-      const instVal = period === 'quarterly' ? u.quarterlyEgp : u.monthlyEgp;
-      const instLbl = period === 'quarterly' ? (ar ? 'قسط ربع سنوي' : 'Quarterly') : (ar ? 'قسط شهري' : 'Monthly');
-      const srcTag = u.source === 'live_stock' ? (ar ? 'مخزون حي' : 'Live Stock') : u.source === 'propertyfinder_unit' ? (ar ? 'وحدة موثّقة' : 'Verified Unit') : (ar ? 'سعر مبدئي' : 'Starting Price');
-      const estTag = u.assumedTerms ? `<span class="est-tag">${ar ? 'خطة تقديرية' : 'Est. plan'}</span>` : '';
-      const rawPName = ar ? u.projectNameAr : u.projectNameEn;
-      const rawAName = ar ? u.areaAr : u.areaEn;
-      const rawTName = ar ? u.unitTypeAr : u.unitTypeEn;
-      const waMsg = ar
-        ? `مرحبًا، أريد تفاصيل وحدة (${rawTName}) في مشروع ${rawPName} (${rawAName}) — السعر ${formatMoney(u.priceEgp, true)}، مقدم ${u.downPaymentPct}% (${formatMoney(u.downPaymentEgp, true)})، ${instLbl} ${formatMoney(instVal, true)} على ${u.years} سنوات.`
-        : `Hi, I am interested in a ${rawTName} at ${rawPName} (${rawAName}) — Price ${formatMoney(u.priceEgp, false)}, ${u.downPaymentPct}% down (${formatMoney(u.downPaymentEgp, false)}), ${instLbl} ${formatMoney(instVal, false)} over ${u.years} yrs.`;
-      const waHref = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
-      const projHref = u.projectSlug ? `${basePrefix}/projects/${encodeURIComponent(u.projectSlug)}/` : `${basePrefix}/projects/`;
-      const checked = selectedIds.has(u.unitId) ? 'checked' : '';
+    const inSlice = inEntries.slice(0, shownLimit);
+    const rem = Math.max(0, shownLimit - inSlice.length);
+    const overSlice = rem > 0 ? overEntries.slice(0, rem) : [];
 
-      return `<article class="ucard">
-        <div class="ucard-media">
-          ${imgSafe ? `<img src="${escapeHtml(imgSafe)}" alt="${pName}" loading="lazy"/>` : ''}
-          <span class="ucard-tag">${tName}</span>
-          <span class="ucard-src">${srcTag} · ${escapeHtml(u.verifiedAt)}</span>
-          ${advisor ? `<label class="u-select"><input type="checkbox" data-pick="${uidSafe}" ${checked}/> ${ar ? 'اختر للعرض' : 'Quote'}</label>` : ''}
-        </div>
-        <div class="ucard-body">
-          <div class="ucard-meta">${aName} · ${devName}</div>
-          <a class="ucard-title" href="${projHref}">${pName}</a>
-          <div class="ucard-specs">
-            ${u.bedrooms ? `<span>${u.bedrooms} ${ar ? 'غرف' : 'Beds'}</span>` : ''}
-            ${u.areaSqm ? `<span>${u.areaSqm} ${ar ? 'م²' : 'm²'}</span>` : ''}
-            <span>${u.downPaymentPct}% ${ar ? 'مقدم' : 'Down'}</span>
-            <span>${u.years} ${ar ? 'سنوات' : 'yrs'}</span>
-            ${u.deliveryYear ? `<span>${ar ? 'تسليم' : 'Delivery'} ${u.deliveryYear}</span>` : ''}
-            ${estTag}
-          </div>
-          <div class="ucard-nums">
-            <div class="hi"><small>${ar ? 'السعر' : 'Total Price'}</small><strong>${formatMoney(u.priceEgp, ar)}</strong></div>
-            <div class="hi"><small>${instLbl}</small><strong>${formatMoney(instVal, ar)}</strong></div>
-            <div><small>${ar ? 'المقدم المطلوب' : 'Down Payment'}</small><strong>${formatMoney(u.downPaymentEgp, ar)}</strong></div>
-            <div><small>${ar ? 'مدة التقسيط' : 'Term'}</small><strong>${u.years} ${ar ? 'سنوات' : 'years'}</strong></div>
-          </div>
-          <div class="ucard-actions">
-            <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener" data-event="click_whatsapp">${ar ? 'واتساب' : 'WhatsApp'}</a>
-            ${fpSafe ? `<a class="btn btn-outline" href="${escapeHtml(fpSafe)}" target="_blank" rel="noopener">${ar ? 'المسقط' : 'Floor Plan'}</a>` : `<a class="btn btn-outline" href="${projHref}">${ar ? 'تفاصيل المشروع' : 'Project'}</a>`}
-          </div>
-        </div>
-      </article>`;
-    }).join('');
+    let html = inSlice.map((g) => cardHtml(g.lead, c, g.extras)).join('');
+    if (overSlice.length) {
+      html += `<div class="stretch-div">${ar ? `خيارات قريبة (أعلى حتى 10% من الميزانية — ${overEntries.length})` : `Up to 10% over budget (${overEntries.length})`}</div>`;
+      html += overSlice.map((g) => cardHtml(g.lead, c, g.extras)).join('');
+    }
+    gridEl.innerHTML = html;
+    if (moreBtn) moreBtn.style.display = totalCards > shownLimit ? 'inline-flex' : 'none';
 
-    if (moreBtn) moreBtn.style.display = filtered.length > shownLimit ? 'inline-flex' : 'none';
+    gridEl.querySelectorAll<HTMLButtonElement>('[data-expand-proj]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const pid = b.dataset.expandProj!;
+        if (expandedGroups.has(pid)) expandedGroups.delete(pid);
+        else expandedGroups.add(pid);
+        render(c);
+      });
+    });
 
     if (advisor) {
       gridEl.querySelectorAll<HTMLInputElement>('[data-pick]').forEach((cb) => {
@@ -576,9 +794,7 @@ const t = ar
 
   function getSelectedPicks() {
     const validIds = new Set(getAllUnits().map((u) => u.unitId));
-    for (const id of [...selectedIds]) {
-      if (!validIds.has(id)) selectedIds.delete(id);
-    }
+    for (const id of [...selectedIds]) if (!validIds.has(id)) selectedIds.delete(id);
     return getAllUnits().filter((u) => selectedIds.has(u.unitId));
   }
 
@@ -590,6 +806,16 @@ const t = ar
     });
   }
 
+  function updateAdvisorAccSummary() {
+    const sum = $('adv-acc-summary');
+    if (!sum) return;
+    const cn = $<HTMLInputElement>('c-client-name')?.value.trim();
+    const parts = [ar ? 'بيانات العميل واستيراد CSV' : 'Client & CSV Import'];
+    if (cn) parts.push(cn);
+    if (liveUnits.length) parts.push(ar ? `${liveUnits.length} وحدة حية` : `${liveUnits.length} live`);
+    sum.textContent = parts.join(' · ');
+  }
+
   function updateQuoteBar() {
     if (!advisor) return;
     const picks = getSelectedPicks();
@@ -598,17 +824,21 @@ const t = ar
     const wa = $<HTMLAnchorElement>('q-wa');
     if (cnt) cnt.textContent = String(picks.length);
     bar?.classList.toggle('is-on', picks.length > 0);
+    document.body.classList.toggle('has-quote-picks', picks.length > 0);
     if (wa && picks.length > 0) wa.href = `https://wa.me/?text=${encodeURIComponent(currentQuoteText())}`;
   }
 
+  let lastTrigger: HTMLElement | null = null;
   function closeProposalModal() {
     $('prop-modal')?.classList.remove('is-open');
     document.body.classList.remove('is-printing-proposal');
+    lastTrigger?.focus();
   }
 
   function openProposalModal() {
     const picks = getSelectedPicks();
     if (!picks.length) return;
+    lastTrigger = document.activeElement as HTMLElement | null;
     const modal = $('prop-modal');
     const tbl = $('prop-tbl');
     const meta = $('prop-meta');
@@ -644,10 +874,33 @@ const t = ar
 
   const clearPresetActive = () => document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('is-on'));
 
-  ['c-q', 'c-dp', 'c-inst', 'c-period', 'c-price', 'c-area', 'c-type', 'c-beds', 'c-del', 'c-stretch', 'c-sort', 'c-dev']
+  function resetAll() {
+    ['c-q', 'c-dp', 'c-inst', 'c-price', 'c-area', 'c-type', 'c-type-desk', 'c-beds', 'c-beds-desk', 'c-del', 'c-del-desk', 'c-dev'].forEach((id) => {
+      const el = $<HTMLInputElement | HTMLSelectElement>(id);
+      if (el) el.value = '';
+    });
+    period = 'monthly';
+    document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((b) => b.classList.toggle('is-on', b.dataset.period === 'monthly'));
+    const srt = $<HTMLSelectElement>('c-sort'); if (srt) srt.value = 'best';
+    const str = $<HTMLInputElement>('c-stretch'); if (str) str.checked = false;
+    const grp = $<HTMLInputElement>('c-group'); if (grp) grp.checked = !advisor;
+    clearPresetActive();
+    applyFilters();
+  }
+
+  // Event wiring
+  document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      period = btn.dataset.period === 'quarterly' ? 'quarterly' : 'monthly';
+      document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((b) => b.classList.toggle('is-on', b === btn));
+      applyFilters();
+    });
+  });
+
+  ['c-q', 'c-dp', 'c-inst', 'c-price', 'c-area', 'c-dev', 'c-stretch', 'c-group', 'c-sort']
     .map((id) => $(id))
     .filter(Boolean)
-    .forEach((el) => el!.addEventListener(el!.tagName === 'INPUT' && ((el as HTMLInputElement).type === 'number' || (el as HTMLInputElement).type === 'search') ? 'input' : 'change', () => {
+    .forEach((el) => el!.addEventListener(el!.tagName === 'INPUT' && (el as HTMLInputElement).type !== 'checkbox' ? 'input' : 'change', () => {
       clearPresetActive();
       applyFilters();
     }));
@@ -659,24 +912,24 @@ const t = ar
       const dp = $<HTMLInputElement>('c-dp');
       const inst = $<HTMLInputElement>('c-inst');
       const del = $<HTMLSelectElement>('c-del');
-      if (dp) dp.value = Number(btn.dataset.presetDp) ? btn.dataset.presetDp! : '';
-      if (inst) inst.value = Number(btn.dataset.presetInst) ? btn.dataset.presetInst! : '';
-      if (del) del.value = btn.dataset.presetReady === '1' ? 'ready' : '';
+      const delD = $<HTMLSelectElement>('c-del-desk');
+      if (dp) dp.value = Number(btn.dataset.presetDp) ? Number(btn.dataset.presetDp).toLocaleString('en-US') : '';
+      if (inst) inst.value = Number(btn.dataset.presetInst) ? Number(btn.dataset.presetInst).toLocaleString('en-US') : '';
+      const v = btn.dataset.presetReady === '1' ? 'ready' : '';
+      if (del) del.value = v;
+      if (delD) delD.value = v;
       applyFilters();
     });
   });
 
-  $('c-reset')?.addEventListener('click', () => {
-    ['c-q', 'c-dp', 'c-inst', 'c-price', 'c-area', 'c-type', 'c-beds', 'c-del', 'c-dev'].forEach((id) => {
-      const el = $<HTMLInputElement | HTMLSelectElement>(id);
-      if (el) el.value = '';
-    });
-    const per = $<HTMLSelectElement>('c-period'); if (per) per.value = 'monthly';
-    const srt = $<HTMLSelectElement>('c-sort'); if (srt) srt.value = 'best';
-    const str = $<HTMLInputElement>('c-stretch'); if (str) str.checked = true;
-    clearPresetActive();
-    applyFilters();
-  });
+  // Bottom sheet controls
+  const openSheet = () => { lastTrigger = document.activeElement as HTMLElement | null; $('f-sheet')?.classList.add('is-open'); $('close-sheet')?.focus(); };
+  const closeSheet = () => { $('f-sheet')?.classList.remove('is-open'); lastTrigger?.focus(); };
+  $('open-sheet')?.addEventListener('click', openSheet);
+  $('close-sheet')?.addEventListener('click', closeSheet);
+  $('apply-sheet')?.addEventListener('click', closeSheet);
+  $('f-sheet')?.addEventListener('click', (e) => { if (e.target === $('f-sheet')) closeSheet(); });
+  $('c-reset')?.addEventListener('click', resetAll);
 
   $('c-share')?.addEventListener('click', async () => {
     const c = currentCriteria();
@@ -693,37 +946,43 @@ const t = ar
     if (c.readyOnly) u.searchParams.set('del', 'ready');
     else if (c.deliveryMax) u.searchParams.set('del', String(c.deliveryMax));
     if (c.developer) u.searchParams.set('dev', c.developer);
-    if (!c.stretch) u.searchParams.set('stretch', '0');
+    u.searchParams.set('stretch', c.stretch ? '1' : '0');
+    u.searchParams.set('group', ($<HTMLInputElement>('c-group')?.checked ?? !advisor) ? '1' : '0');
     if (c.sort !== 'best') u.searchParams.set('sort', c.sort);
     try {
       await navigator.clipboard.writeText(u.href);
       const b = $('c-share')!;
       const orig = b.textContent;
-      b.textContent = ar ? 'تم نسخ الرابط ✓' : 'Link copied ✓';
+      b.textContent = ar ? 'تم النسخ ✓' : 'Copied ✓';
       setTimeout(() => (b.textContent = orig), 1800);
     } catch {}
   });
 
-  $('c-more')?.addEventListener('click', () => { shownLimit += 24; render(); });
+  $('c-more')?.addEventListener('click', () => { shownLimit += 24; render(currentCriteria()); });
 
   if (advisor) {
+    const accBtn = $('adv-acc-btn');
+    const accBody = $('adv-acc-body');
+    const setAcc = (open: boolean) => { if (accBody && accBtn) { accBody.hidden = !open; accBtn.setAttribute('aria-expanded', String(open)); } };
+    accBtn?.addEventListener('click', () => setAcc(Boolean(accBody?.hidden)));
+
+    $('q-more-btn')?.addEventListener('click', () => {
+      const m = $('q-menu');
+      const open = !m?.classList.contains('is-open');
+      m?.classList.toggle('is-open', open);
+      $('q-more-btn')?.setAttribute('aria-expanded', String(open));
+    });
     $('q-copy')?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(currentQuoteText());
-        const b = $('q-copy')!;
-        const orig = b.textContent;
-        b.textContent = ar ? 'تم النسخ ✓' : 'Copied ✓';
-        setTimeout(() => (b.textContent = orig), 1800);
+        $('q-menu')?.classList.remove('is-open');
       } catch {}
     });
     $('q-preview')?.addEventListener('click', openProposalModal);
     $('prop-print-btn')?.addEventListener('click', () => { document.body.classList.add('is-printing-proposal'); window.print(); });
     $('prop-close-btn')?.addEventListener('click', closeProposalModal);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && $('prop-modal')?.classList.contains('is-open')) closeProposalModal();
-    });
-    $('q-clear')?.addEventListener('click', () => { selectedIds.clear(); updateQuoteBar(); render(); });
-    $('c-client-name')?.addEventListener('input', updateQuoteBar);
+    $('q-clear')?.addEventListener('click', () => { selectedIds.clear(); $('q-menu')?.classList.remove('is-open'); updateQuoteBar(); render(currentCriteria()); });
+    $('c-client-name')?.addEventListener('input', () => { updateQuoteBar(); updateAdvisorAccSummary(); });
     $('c-advisor-name')?.addEventListener('input', updateQuoteBar);
 
     $('c-csv-tpl')?.addEventListener('click', () => {
@@ -742,20 +1001,30 @@ const t = ar
       const st = $('c-csv-status');
       liveUnits = res.units;
       syncDynamicDropdowns();
+      updateAdvisorAccSummary();
       updateQuoteBar();
       applyFilters();
       if (st) {
         if (res.error) {
+          setAcc(true);
           st.className = 'csv-status-err';
-          st.textContent = ar ? `فشل الاستيراد: ${res.error}` : `Import error: ${res.error}`;
+          st.textContent = ar ? `تعذّر الاستيراد: تأكد من وجود عمود السعر وبقيم ≥ 300,000 ج.م` : `Import error: ${res.error}`;
         } else {
           st.className = 'csv-status-ok';
-          const skipNote = res.skipped ? (ar ? ` (تم تجاهل ${res.skipped} صفوف غير صالحة)` : ` (${res.skipped} invalid skipped)`) : '';
+          const skipNote = res.skipped ? (ar ? ` (تم تجاهل ${res.skipped} صفوف)` : ` (${res.skipped} skipped)`) : '';
           st.textContent = ar ? `تم استيراد ${res.units.length} وحدة حية ✓${skipNote}` : `Imported ${res.units.length} live units ✓${skipNote}`;
         }
       }
     });
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if ($('prop-modal')?.classList.contains('is-open')) closeProposalModal();
+      else if ($('f-sheet')?.classList.contains('is-open')) closeSheet();
+      $('q-menu')?.classList.remove('is-open');
+    }
+  });
 
   applyFilters();
 </script>

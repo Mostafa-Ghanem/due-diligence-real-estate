@@ -129,6 +129,52 @@ export function normalizeArea(raw: string): { en: string; ar: string } {
   return { en: s, ar: s };
 }
 
+export function isWithinBudget(u: InventoryUnit, f: FilterCriteria): boolean {
+  const period = f.period === 'quarterly' ? 'quarterly' : 'monthly';
+  if (f.priceMax && f.priceMax > 0 && u.priceEgp > f.priceMax) return false;
+  if (f.dpMax != null && f.dpMax > 0 && u.downPaymentEgp > f.dpMax) return false;
+  if (f.instMax && f.instMax > 0) {
+    const val = period === 'quarterly' ? u.quarterlyEgp : u.monthlyEgp;
+    if (val > f.instMax) return false;
+  }
+  return true;
+}
+
+export function overBudgetDelta(u: InventoryUnit, f: FilterCriteria): { dpOver: number; instOver: number; priceOver: number } {
+  const period = f.period === 'quarterly' ? 'quarterly' : 'monthly';
+  const instVal = period === 'quarterly' ? u.quarterlyEgp : u.monthlyEgp;
+  return {
+    dpOver: f.dpMax && f.dpMax > 0 && u.downPaymentEgp > f.dpMax ? Math.round(u.downPaymentEgp - f.dpMax) : 0,
+    instOver: f.instMax && f.instMax > 0 && instVal > f.instMax ? Math.round(instVal - f.instMax) : 0,
+    priceOver: f.priceMax && f.priceMax > 0 && u.priceEgp > f.priceMax ? Math.round(u.priceEgp - f.priceMax) : 0,
+  };
+}
+
+export interface GroupedUnit {
+  lead: InventoryUnit;
+  extras: InventoryUnit[];
+}
+
+export function groupUnitsByProject(units: InventoryUnit[]): GroupedUnit[] {
+  const groups: GroupedUnit[] = [];
+  const byProj = new Map<string, GroupedUnit>();
+  for (const u of units) {
+    if (u.source === 'live_stock') {
+      groups.push({ lead: u, extras: [] });
+      continue;
+    }
+    const existing = byProj.get(u.projectId);
+    if (existing) {
+      existing.extras.push(u);
+    } else {
+      const g: GroupedUnit = { lead: u, extras: [] };
+      byProj.set(u.projectId, g);
+      groups.push(g);
+    }
+  }
+  return groups;
+}
+
 export function filterAndSortUnits(units: InventoryUnit[], f: FilterCriteria): InventoryUnit[] {
   const mult = f.stretch ? 1.1 : 1.0;
   const qNorm = normText(f.q || '');
@@ -157,11 +203,14 @@ export function filterAndSortUnits(units: InventoryUnit[], f: FilterCriteria): I
     return true;
   });
 
-  if (f.sort === 'monthly') out.sort((a, b) => a.monthlyEgp - b.monthlyEgp || a.priceEgp - b.priceEgp);
-  else if (f.sort === 'dp') out.sort((a, b) => a.downPaymentEgp - b.downPaymentEgp || a.priceEgp - b.priceEgp);
-  else if (f.sort === 'price') out.sort((a, b) => a.priceEgp - b.priceEgp);
+  // Always place strictly in-budget units BEFORE stretch (+10% over budget) units
+  const inB = (u: InventoryUnit) => (isWithinBudget(u, f) ? 0 : 1);
+
+  if (f.sort === 'monthly') out.sort((a, b) => inB(a) - inB(b) || a.monthlyEgp - b.monthlyEgp || a.priceEgp - b.priceEgp);
+  else if (f.sort === 'dp') out.sort((a, b) => inB(a) - inB(b) || a.downPaymentEgp - b.downPaymentEgp || a.priceEgp - b.priceEgp);
+  else if (f.sort === 'price') out.sort((a, b) => inB(a) - inB(b) || a.priceEgp - b.priceEgp);
   else if (f.dpMax || f.instMax || f.priceMax) {
-    out.sort((a, b) => (a.source === 'live_stock' ? 0 : 1) - (b.source === 'live_stock' ? 0 : 1) || b.priceEgp - a.priceEgp);
+    out.sort((a, b) => inB(a) - inB(b) || (a.source === 'live_stock' ? 0 : 1) - (b.source === 'live_stock' ? 0 : 1) || b.priceEgp - a.priceEgp);
   } else {
     out.sort((a, b) => (a.source === 'live_stock' ? 0 : 1) - (b.source === 'live_stock' ? 0 : 1));
   }
