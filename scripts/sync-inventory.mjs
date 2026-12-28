@@ -121,7 +121,7 @@ const CANON_TYPE = [
   [/duplex/i, 'Duplex', 'دوبلكس'],
   [/chalet/i, 'Chalet', 'شاليه'],
   [/studio/i, 'Studio', 'استوديو'],
-  [/villa|stand\s*alone/i, 'Villa', 'فيلا مستقلة'],
+  [/\bvillas?\b|stand\s*alone/i, 'Villa', 'فيلا مستقلة'],
   [/hotel|serviced/i, 'Serviced Apartment', 'شقة فندقية'],
   [/apart|flat/i, 'Apartment', 'شقة'],
   [/office|admin/i, 'Office', 'مكتب إداري'],

@@ -1,0 +1,16 @@
+{
+  "ranAt": "2026-12-28T12:00:19.423Z",
+  "elapsedSec": 36.3,
+  "llmTokensUsed": 0,
+  "totalSiteProjects": 1325,
+  "totalNewCairoProjects": 801,
+  "newCairoAddedThisRun": 693,
+  "breakdown": {
+    "fromPF": 319,
+    "fromNawy": 308,
+    "fromCG": 66,
+    "soldOutCount": 131
+  },
+  "imagesDownloaded": 1614,
+  "masterplansAdded": 42
+}
