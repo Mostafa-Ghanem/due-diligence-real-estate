@@ -145,6 +145,7 @@ const t = ar
     };
 ---
 <BaseLayout title={t.title} description={t.desc} lang={lang}>
+{advisor && <meta slot="head" name="robots" content="noindex,nofollow"/>}
 <style>
   .calc-hero{background:linear-gradient(135deg,rgba(15,15,16,.88) 0%,rgba(28,25,22,.82) 100%),url('/brand/hero-cover.jpg') center/cover no-repeat;color:#fff;padding:48px 0 40px;border-bottom:1px solid rgba(200,165,126,.28)}
   .calc-badge{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(200,165,126,.16);border:1px solid rgba(200,165,126,.4);color:#E3CAA8;font-size:.8rem;font-weight:600;margin-bottom:12px}
