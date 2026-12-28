@@ -17,7 +17,8 @@
     "normalize:content": "node scripts/normalize-content.mjs",
     "refresh:content": "node scripts/refresh-content.mjs",
     "fetch:media": "node scripts/fetch-media.mjs",
-    "catalog:auto": "node scripts/auto-catalog.mjs"
+    "catalog:auto": "node scripts/auto-catalog.mjs",
+    "media:enrich": "node scripts/enrich-media.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.13",

@@ -1,0 +1,17 @@
+{
+  "ranAt": "2026-12-28T10:35:17.318Z",
+  "elapsedSec": 118,
+  "llmTokensUsed": 0,
+  "totalProjects": 331,
+  "newImagesDownloaded": 124,
+  "failedDownloads": 20,
+  "newMasterplansDownloaded": 1,
+  "brochuresLinked": 0,
+  "coverage": {
+    "zeroImg": 63,
+    "oneImg": 118,
+    "multiImg": 150,
+    "hasMasterplan": 76,
+    "totalGalleryImages": 1358
+  }
+}

@@ -472,8 +472,40 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      },
+      {
+        "file": "projects/alma-compound-sheikh-zayed/gallery/61e575bf5e.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/acasa-alma-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
+      },
+      {
+        "file": "projects/alma-compound-sheikh-zayed/gallery/f57e7e37b7.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/acasa-alma-2.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
+      },
+      {
+        "file": "projects/alma-compound-sheikh-zayed/gallery/ee050fff7c.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/acasa-alma-3.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/228/brochures/2026-12-27/228-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-006": {
     "gallery": [
@@ -788,7 +820,18 @@
         "reviewed": false,
         "stored": "repo"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/476/brochures/2026-12-27/476-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-008": {
     "gallery": [
@@ -1163,6 +1206,16 @@
         "reviewed": false,
         "stored": "repo"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/223/brochures/2026-12-27/223-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "BM-012": {
@@ -1358,6 +1411,34 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      },
+      {
+        "file": "projects/blue-mall-new-capital/gallery/bdc5b2afed.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/OIP-3.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/blue-mall-new-capital/gallery/41aeb9b3eb.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/%D9%85%D9%88%D9%84-%D8%A8%D9%84%D9%88-%D8%A3%D9%88%D8%B1%D8%A7-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D9%86%D8%B5%D8%B1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/blue-mall-new-capital/gallery/f5ea66922e.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/%D9%85%D9%88%D9%84-%D8%A8%D9%84%D9%88-%D8%A7%D9%88%D8%B1%D8%A7-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D9%86%D8%B5%D8%B1-2.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/blue-mall-new-capital/gallery/79da243891.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/image-14-800x600-1.jpeg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
       }
     ],
     "hero": [
@@ -1620,7 +1701,18 @@
         "reviewed": false,
         "stored": "repo"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/467/brochures/2026-12-27/467-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-016": {
     "hero": [
@@ -1880,6 +1972,34 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      },
+      {
+        "file": "projects/cali-coast-north-coast/gallery/54e984da3f.webp",
+        "source": "https://cdn.newaqar.net/2026/01/Cali-Coast-Disadvantages.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/cali-coast-north-coast/gallery/adefcf1eb0.webp",
+        "source": "https://cdn.newaqar.net/2026/01/Cali-Coast-Drawbacks.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/cali-coast-north-coast/gallery/09369802bc.webp",
+        "source": "https://cdn.newaqar.net/2026/01/Cali-Coast-Problems.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/cali-coast-north-coast/gallery/a1008ab437.webp",
+        "source": "https://cdn.newaqar.net/2026/01/Cali-Coast-Weak-Points.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
       }
     ]
   },
@@ -3217,7 +3337,18 @@
         "reviewed": false,
         "stored": "repo"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/91/brochures/2026-12-27/91-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-028": {
     "hero": [
@@ -3814,7 +3945,18 @@
         "reviewed": false,
         "stored": "repo"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/498/brochures/2026-12-27/498-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-033": {
     "gallery": [
@@ -3830,10 +3972,141 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      },
+      {
+        "file": "projects/hacienda-bay-north-coast/gallery/338b0546c4.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/hacienda-bay.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-bay-north-coast/gallery/c946992da8.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/hacienda-white.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-bay-north-coast/gallery/be47c839c6.webp",
+        "source": "https://compoundgate.com/storage/compounds/mountain-view-ras-el-hekma.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-bay-north-coast/gallery/00ecc860f7.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/caesar.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-bay-north-coast/gallery/e82fb2d748.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/la-vista-cascada.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-bay-north-coast/gallery/3daebbe209.webp",
+        "source": "https://compoundgate.com/storage/compounds/marassi.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-bay-north-coast/gallery/5e20c79da1.webp",
+        "source": "https://compoundgate.com/storage/compounds/amwaj.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/43/brochures/2026-12-27/43-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": [
+      {
+        "file": "projects/hacienda-bay-north-coast/masterplan/bbe9bcd394.jpg",
+        "source": "https://s3.eu-central-1.amazonaws.com/prod.images.cooingestate.com/admin/inventory/compounds/43/master-plans/HB%20Master%20Plan%2020230713_page-0001/HB%20Master%20Plan%2020230713_page-0001.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3"
       }
     ]
   },
-  "BM-034": {},
+  "BM-034": {
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/70/brochures/2026-12-27/70-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": [],
+    "gallery": [
+      {
+        "file": "projects/hacienda-white-north-coast/gallery/c946992da8.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/hacienda-white.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-white-north-coast/gallery/be47c839c6.webp",
+        "source": "https://compoundgate.com/storage/compounds/mountain-view-ras-el-hekma.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-white-north-coast/gallery/e82fb2d748.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/la-vista-cascada.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-white-north-coast/gallery/3daebbe209.webp",
+        "source": "https://compoundgate.com/storage/compounds/marassi.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-white-north-coast/gallery/338b0546c4.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/hacienda-bay.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-white-north-coast/gallery/00ecc860f7.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/caesar.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/hacienda-white-north-coast/gallery/5e20c79da1.webp",
+        "source": "https://compoundgate.com/storage/compounds/amwaj.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      }
+    ]
+  },
   "BM-035": {
     "hero": [
       {
@@ -4156,7 +4429,18 @@
         "reviewed": false,
         "stored": "repo"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/90/brochures/2026-12-27/90-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-037": {
     "hero": [
@@ -4437,6 +4721,20 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      },
+      {
+        "file": "projects/jedar-compound-6-october/gallery/d22bdda90e.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/3-83.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
+      },
+      {
+        "file": "projects/jedar-compound-6-october/gallery/e48aa57da0.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/2-90.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
       }
     ]
   },
@@ -5336,7 +5634,18 @@
         "reviewed": false,
         "stored": "repo"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/724/brochures/2026-12-27/724-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-047": {
     "gallery": [
@@ -5582,7 +5891,18 @@
         "reviewed": false,
         "stored": "repo"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/175/brochures/2026-12-27/175-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-049": {
     "masterplan": [
@@ -6580,7 +6900,18 @@
         "reviewed": false,
         "stored": "repo"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/797/brochures/2026-12-27/797-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-057": {
     "gallery": [
@@ -7225,6 +7556,16 @@
         "reviewed": false,
         "stored": "repo"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/631/brochures/2026-12-27/631-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "BM-063": {
@@ -7613,6 +7954,64 @@
         "reviewed": false,
         "stored": "repo"
       }
+    ],
+    "gallery": [
+      {
+        "file": "projects/october-plaza-sodic-compound/gallery/6e8d5166f0.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/موقع-كمبوند-سوديك-ايست-التجمع.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/october-plaza-sodic-compound/gallery/221e612c8c.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/سعر-المتر-في-سوديك-ايست.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/october-plaza-sodic-compound/gallery/10aee9ca4d.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/high-3-5.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/october-plaza-sodic-compound/gallery/86ef3b9f56.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/سوديك-ايست-التجمع.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/october-plaza-sodic-compound/gallery/f8fcb09db4.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/سوديك-ايست-تاون-كمبوند-بالتجمع-الخامس.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/october-plaza-sodic-compound/gallery/1351c3ba41.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/كمبوند-ايست-تاون-سوديك-القاهرة-الجديدة.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/october-plaza-sodic-compound/gallery/b4b42e3150.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/high-13.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/october-plaza-sodic-compound/gallery/a517790f55.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/سوديك-ايست-التجمع-الخامس.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
     ]
   },
   "BM-066": {
@@ -7913,7 +8312,18 @@
         "reviewed": false,
         "stored": "repo"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/397/brochures/2026-12-27/397-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-069": {
     "hero": [
@@ -8062,7 +8472,18 @@
         "reviewed": false,
         "stored": "repo"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/374/brochures/2026-12-27/374-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-070": {
     "hero": [
@@ -8480,6 +8901,16 @@
         "reviewed": false,
         "stored": "repo"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/471/brochures/2026-12-27/471-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "BM-074": {
@@ -8604,6 +9035,16 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/502/brochures/2026-12-27/502-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -9711,6 +10152,27 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      },
+      {
+        "file": "projects/sky-condo-new-cairo/gallery/3d13a16b16.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/12/كمبوند-سكاي-كوندوز-سوديك-التجمع-الخامس-Sky-Condos-Sodic-3.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/sky-condo-new-cairo/gallery/7bb2517679.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/12/سوديك-فيليت.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/sky-condo-new-cairo/gallery/b2dcf78bd0.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/12/IMG_20251221_193730.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
       }
     ]
   },
@@ -10538,6 +11000,50 @@
         "reviewed": false,
         "stored": "repo"
       }
+    ],
+    "gallery": [
+      {
+        "file": "projects/the-city-compound-new-capital/gallery/3964135646.webp",
+        "source": "https://cdn.newaqar.net/2026/12/Living-in-Mostakbal-City-or-the-New-Administrative-Capital.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/the-city-compound-new-capital/gallery/8bef6d8117.webp",
+        "source": "https://cdn.newaqar.net/2026/12/Pros-and-Cons-of-Mostakbal-City-and-the-New-Administrative-Capital.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/the-city-compound-new-capital/gallery/9bcc027a75.webp",
+        "source": "https://cdn.newaqar.net/2026/12/Property-Prices-in-Mostakbal-City-and-the-New-Administrative-Capital.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/the-city-compound-new-capital/gallery/d070708fae.webp",
+        "source": "https://cdn.newaqar.net/2026/12/Comparison-Between-Mostakbal-City-and-the-New-Administrative-Capital.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/the-city-compound-new-capital/gallery/b4c28da3a5.webp",
+        "source": "https://cdn.newaqar.net/2026/12/Difference-Between-Mostakbal-City-and-the-New-Administrative-Capital.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/the-city-compound-new-capital/gallery/b6bbaa04f6.webp",
+        "source": "https://cdn.newaqar.net/2026/12/Differences-Between-Compounds-in-Mostakbal-City-and-the-New-Administrative-Capital.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      }
     ]
   },
   "BM-098": {
@@ -11299,7 +11805,18 @@
         "reviewed": false,
         "stored": "repo"
       }
-    ]
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/329/brochures/2026-12-27/329-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": []
   },
   "BM-104": {
     "exterior": [
@@ -12336,7 +12853,18 @@
       }
     ]
   },
-  "BM-113": {},
+  "BM-113": {
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/428/brochures/2026-12-27/428-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ]
+  },
   "BM-114": {
     "exterior": [
       {
@@ -12499,6 +13027,16 @@
         "reviewed": false,
         "stored": "repo"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/657/brochures/2026-12-27/657-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "NEW::etaje": {
@@ -12515,6 +13053,16 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2700/brochures/2026-12-27/2700-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -12714,6 +13262,50 @@
         "reviewed": false,
         "stored": "repo"
       }
+    ],
+    "gallery": [
+      {
+        "file": "projects/v-a/gallery/8fc3295039.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/كمبوند-ريفيل-العبور-Reveal-Obour-City.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/v-a/gallery/1ee43826ee.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/images-4-11.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/v-a/gallery/83e79b0401.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/images-2-10.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/v-a/gallery/14e8527013.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/images-5-8.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/v-a/gallery/2123c84e58.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/كمبوند-ريفيل-العبور-سيتي-Reveal-Compound-Obour-City-6-e1737218758454.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/v-a/gallery/acceab0c07.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/موقع-كمبوند-ريفيل-العبور.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
     ]
   },
   "NEW::grand-lane": {
@@ -12876,6 +13468,25 @@
         "reviewed": false,
         "stored": "repo"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/1955/brochures/2026-12-27/1955-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": [
+      {
+        "file": "projects/grand-lane/masterplan/9b9763f6db.jpg",
+        "source": "https://s3.eu-central-1.amazonaws.com/prod.images.cooingestate.com/admin/inventory/compounds/1955/master-plans/GL%20Brochure_V13%20AP%202%20-%20Draft/GL%20Brochure_V13%20AP%202%20-%20Draft.jpeg",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3"
+      }
     ]
   },
   "NEW::jazura": {
@@ -13035,6 +13646,16 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/1802/brochures/2026-12-27/1802-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -13255,6 +13876,25 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2013/brochures/2026-12-27/2013-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": [
+      {
+        "file": "projects/q-bay/masterplan/e3e50bbdb3.png",
+        "source": "https://s3.eu-central-1.amazonaws.com/prod.images.cooingestate.com/admin/inventory/compounds/2013/master-plans/Screenshot%202026-05-12%20165405/Screenshot%202026-05-12%20165405.png",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3"
       }
     ]
   },
@@ -14118,6 +14758,25 @@
         "reviewed": false,
         "stored": "repo"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2134/brochures/2026-12-27/2134-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": [
+      {
+        "file": "projects/westrict/masterplan/68b73a03b5.png",
+        "source": "https://s3.eu-central-1.amazonaws.com/prod.images.cooingestate.com/admin/inventory/compounds/2134/master-plans/Screenshot%202026-06-11%20133112/Screenshot%202026-06-11%20133112.png",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3"
+      }
     ]
   },
   "NEW::the-hillage": {
@@ -14134,6 +14793,25 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2139/brochures/2026-12-27/2139-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "masterplan": [
+      {
+        "file": "projects/the-hillage/masterplan/c103995cbb.png",
+        "source": "https://s3.eu-central-1.amazonaws.com/prod.images.cooingestate.com/admin/inventory/compounds/2139/master-plans/Screenshot%202026-06-02%20135822/Screenshot%202026-06-02%20135822.png",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3"
       }
     ]
   },
@@ -14165,6 +14843,62 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      },
+      {
+        "file": "projects/village-de-la-capitale/gallery/5ab00a3181.webp",
+        "source": "https://compoundgate.com/storage/compounds/village-de-la-capitale.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/village-de-la-capitale/gallery/c5bbedb2c9.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/village-de-la-capitale-6ae8ae0296bc2.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/village-de-la-capitale/gallery/7d2bd07923.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/village-de-la-capitale-6ae8b0e6a5ae6.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/village-de-la-capitale/gallery/24df5fa55e.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/village-de-la-capitale-6ae8ae8d1a927.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/village-de-la-capitale/gallery/0afeac582c.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/village-de-la-capitale-6ae8afc3976cb.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/village-de-la-capitale/gallery/f52ec1af50.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/village-de-la-capitale-6ae8b03ee628e.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/village-de-la-capitale/gallery/a73afcd7cb.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/village-de-la-capitale-6ae8af4c4d517.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/village-de-la-capitale/gallery/5dae342c8a.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/village-de-la-capitale-6ae8b1476d9db.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
       }
     ],
     "masterplan": [
@@ -14180,6 +14914,16 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/1977/brochures/2026-12-27/1977-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14249,6 +14993,55 @@
         "fetchedAt": "2026-10-06",
         "reviewed": false,
         "stored": "repo"
+      },
+      {
+        "file": "projects/amara-residence/gallery/3e8159e424.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/eb-amara-residence.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/amara-residence/gallery/638122f13f.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/villette.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/amara-residence/gallery/09fe8d713e.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/uptown-cairo.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/amara-residence/gallery/a88315f0e8.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/lake-view-residence.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/amara-residence/gallery/ae197596b2.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/the-waterway-new-cairo.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/amara-residence/gallery/670c105a9b.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/mivida.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/amara-residence/gallery/16a5dd359a.webp",
+        "source": "https://compoundgate.com/storage/compounds/hyde-park.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
       }
     ],
     "hero": [
@@ -14310,6 +15103,16 @@
         "reviewed": false,
         "stored": "repo"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2341/brochures/2026-12-27/2341-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-018": {
@@ -14320,6 +15123,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2943/brochures/2026-12-27/2943-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14341,6 +15154,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2937/brochures/2026-12-27/2937-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-026": {
@@ -14361,6 +15184,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2935/brochures/2026-12-27/2935-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-030": {
@@ -14371,6 +15204,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2931/brochures/2026-12-27/2931-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14383,6 +15226,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2930/brochures/2026-12-27/2930-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-032": {
@@ -14393,6 +15246,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2929/brochures/2026-12-27/2929-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14416,6 +15279,46 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2911/brochures/2026-12-27/2911-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2911-rock-capital-ii/gallery/f3acc1c455.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/روك-e1751276540889.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2911-rock-capital-ii/gallery/c997689037.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/rock-white-new-heliopolis-rock-devjpeg-1200x900-1.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2911-rock-capital-ii/gallery/76f00a3d3d.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/Location.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2911-rock-capital-ii/gallery/6d3bd58d34.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/Gallery-Slider-Images4.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
     ]
   },
   "DUE-053": {
@@ -14435,6 +15338,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2908/brochures/2026-12-27/2908-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14456,6 +15369,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2885/brochures/2026-12-27/2885-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-080": {
@@ -14475,6 +15398,74 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2881/brochures/2026-12-27/2881-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2881-the-central-park/gallery/af3b1a06af.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/خدمات-و-مميزات-مشروع-بارك-سنترال-المستقبل-سيتي-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2881-the-central-park/gallery/53631c5e29.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/كمبوند-بارك-سنترال-المستقبل-سيتي.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2881-the-central-park/gallery/e38115ffeb.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/0ed98_Park-Central-Mostakbal-City-بارك-سنترال-مستقبل-سيتي.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2881-the-central-park/gallery/d45a56237f.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/مشروع-بارك-سنترال-المستقبل-سيتي.jpeg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2881-the-central-park/gallery/78e7f7b248.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/PARK-CENTRAL-BROCHURE-images-27-scaled-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2881-the-central-park/gallery/f1bbe66e94.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/0ed98_Park-Central-Mostakbal-City-بارك-سنترال-مستقبل-سيتي-1024x640.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2881-the-central-park/gallery/2ad02e89e4.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/PARK-CENTRAL-BROCHURE-images-27-scaled-1-1024x576.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2881-the-central-park/gallery/6a420b33ac.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/PARK-CENTRAL-BROCHURE-images-27-scaled-1-1536x864.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
       }
     ]
   },
@@ -14496,6 +15487,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2880/brochures/2026-12-27/2880-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-082": {
@@ -14516,6 +15517,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2879/brochures/2026-12-27/2879-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-093": {
@@ -14526,6 +15537,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2868/brochures/2026-12-27/2868-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14547,6 +15568,60 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2867/brochures/2026-11-29/2867-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2867-gardens/gallery/bd49b55b16.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/3-184.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
+      },
+      {
+        "file": "projects/2867-gardens/gallery/0dba9478e2.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/2-196.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
+      },
+      {
+        "file": "projects/2867-gardens/gallery/73d15b721c.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/ميفيدا-جاردينز.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2867-gardens/gallery/0d286163cb.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/OIP-31-2.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2867-gardens/gallery/40d8288005.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/OIP-32.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2867-gardens/gallery/7932784ef4.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/unnamed-3.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
     ]
   },
   "DUE-095": {
@@ -14557,6 +15632,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2866/brochures/2026-12-27/2866-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14578,6 +15663,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2855/brochures/2026-12-27/2855-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-107": {
@@ -14597,6 +15692,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2854/brochures/2026-12-27/2854-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14618,6 +15723,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2848/brochures/2026-12-27/2848-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-133": {
@@ -14628,6 +15743,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2828/brochures/2026-12-27/2828-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14649,6 +15774,74 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2827/brochures/2026-12-27/2827-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2827-katameya-40/gallery/8ab214fe7a.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/katameya-40-6b302f38c4fef.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2827-katameya-40/gallery/c31e0f7a58.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/katameya-40-6b302d9c65c74.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2827-katameya-40/gallery/f5f7b13f51.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/katameya-40-6b302d3146195.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2827-katameya-40/gallery/1da5c0317d.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/katameya-40-6b302e2ada7aa.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2827-katameya-40/gallery/ce7895b7c6.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/katameya-40-6b302f802dd33.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2827-katameya-40/gallery/15c8947e4e.webp",
+        "source": "https://compoundgate.com/storage/compounds/katameya-40.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2827-katameya-40/gallery/7a2034fd3d.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/katameya-40-6b302e8f2a671.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2827-katameya-40/gallery/7891cd5116.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/katameya-40-6b302ee9a9511.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      }
     ]
   },
   "DUE-135": {
@@ -14668,6 +15861,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2826/brochures/2026-12-27/2826-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14689,6 +15892,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2824/brochures/2026-12-27/2824-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-145": {
@@ -14708,6 +15921,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2816/brochures/2026-12-27/2816-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14729,6 +15952,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2815/brochures/2026-12-27/2815-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-153": {
@@ -14748,6 +15981,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2808/brochures/2026-12-27/2808-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14769,6 +16012,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2807/brochures/2026-11-15/2807-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-160": {
@@ -14780,6 +16033,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2801/brochures/2026-12-27/2801-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-165": {
@@ -14790,6 +16053,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2796/brochures/2026-11-29/2796-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14810,6 +16083,81 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      },
+      {
+        "file": "projects/2792-orchard-villas-alburouj/masterplan/ebe93e53a4.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/10/image-2026-10-26T122318.966-1-scaled.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2792/brochures/2026-12-27/2792-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2792-orchard-villas-alburouj/gallery/ace99b24cf.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/10/image-2026-10-26T132358.322-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2792-orchard-villas-alburouj/gallery/4876f3c77f.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/10/image-2026-10-26T121034.482-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2792-orchard-villas-alburouj/gallery/2035aa3536.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/10/image-2026-10-26T132239.605-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2792-orchard-villas-alburouj/gallery/9c02c63eb9.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/10/image-2026-10-26T131424.121-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2792-orchard-villas-alburouj/gallery/01fc6fd7c7.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/10/image-2026-10-26T125805.055-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2792-orchard-villas-alburouj/gallery/2da35be85d.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/10/image-2026-10-26T125256.599-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2792-orchard-villas-alburouj/gallery/c24a03ad25.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/10/image-2026-10-26T130016.286-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2792-orchard-villas-alburouj/gallery/ab7767c606.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/10/image-2026-10-26T132514.595-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
       }
     ]
   },
@@ -14831,6 +16179,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2791/brochures/2026-12-27/2791-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-172": {
@@ -14850,6 +16208,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2789/brochures/2026-12-27/2789-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14871,6 +16239,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2787/brochures/2026-12-27/2787-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-176": {
@@ -14890,6 +16268,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2785/brochures/2026-12-27/2785-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14911,6 +16299,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2783/brochures/2026-12-27/2783-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-188": {
@@ -14930,6 +16328,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2773/brochures/2026-12-27/2773-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -14951,6 +16359,39 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2769/brochures/2026-12-27/2769-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2769-hills-by-the-sea-beit-al-bahr/gallery/fbb5588fce.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/OIP-34-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2769-hills-by-the-sea-beit-al-bahr/gallery/920f1324cd.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/%D9%83%D9%85%D8%A8%D9%88%D9%86%D8%AF-%D9%83%D8%A7%D8%A8%D9%8A%D8%AA%D8%A7%D9%84-%D8%AC%D8%A7%D8%B1%D8%AF%D9%86%D8%B2-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%B3%D9%8A%D8%AA%D9%8A.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2769-hills-by-the-sea-beit-al-bahr/gallery/b1d028bd1b.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/%D9%83%D8%A7%D8%A8%D9%8A%D8%AA%D8%A7%D9%84-%D8%AC%D8%A7%D8%B1%D8%AF%D9%86%D8%B2-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
     ]
   },
   "DUE-200": {
@@ -14971,6 +16412,74 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2760/brochures/2026-12-27/2760-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2760-befit-living/gallery/76b127e112.webp",
+        "source": "https://compoundgate.com/storage/compounds/befit-living.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2760-befit-living/gallery/34c45e03b9.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/befit-living-6ad7c954cca06.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2760-befit-living/gallery/3a5d244601.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/befit-living-6ad7d7e6639ce.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2760-befit-living/gallery/f800992aac.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/befit-living-6ad7d68747ca1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2760-befit-living/gallery/ba34fcbd99.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/befit-living-6ad7d3cc1ca77.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2760-befit-living/gallery/cc58a42849.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/befit-living-6ad7d7bea1b77.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2760-befit-living/gallery/275df67215.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/befit-living-6ad7d572241f7.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2760-befit-living/gallery/12bc620a86.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/befit-living-6ad7d52c7db66.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      }
     ]
   },
   "DUE-005": {
@@ -14981,6 +16490,57 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2956-monterra-bay/gallery/225218ad4b.webp",
+        "source": "https://compoundgate.com/storage/compounds/monterra-bay.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2956-monterra-bay/gallery/338b0546c4.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/hacienda-bay.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2956-monterra-bay/gallery/00ecc860f7.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/caesar.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2956-monterra-bay/gallery/c946992da8.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/hacienda-white.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2956-monterra-bay/gallery/e82fb2d748.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/la-vista-cascada.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2956-monterra-bay/gallery/be47c839c6.webp",
+        "source": "https://compoundgate.com/storage/compounds/mountain-view-ras-el-hekma.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2956-monterra-bay/gallery/3daebbe209.webp",
+        "source": "https://compoundgate.com/storage/compounds/marassi.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
       }
     ]
   },
@@ -15003,6 +16563,15 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2950-b-hub/gallery/759f421934.jpg",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/08/granoy-official.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
       }
     ]
   },
@@ -15070,6 +16639,36 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2941-jadinah/gallery/6cc48f930c.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/كمبوند-جادينة-مصر-الجديدة.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2941-jadinah/gallery/d9d47623ad.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/future-city22-e1542724538869.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2941-jadinah/gallery/d49d44b99b.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/مشروع-جادينة-مصر-الجديدة.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2941-jadinah/gallery/2e666225ff.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/HELIOPOLIS-SHOT-3-e1589401860735.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
     ]
   },
   "DUE-021": {
@@ -15080,6 +16679,32 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2940/brochures/2026-12-27/2940-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2940-park-valley-new-october/gallery/0e01236121.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/hO1w2gd8utI0qsqx.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2940-park-valley-new-october/gallery/115cd8c9ee.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/17a1da1cb9758aa66753a0804e2ea0c1.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
       }
     ]
   },
@@ -15102,6 +16727,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2936/brochures/2026-12-27/2936-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -15158,6 +16793,57 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2919-sky-capital-view/gallery/8d1b5527eb.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/eb-sky-capital-view.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2919-sky-capital-view/gallery/bbc97293c5.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/scenario.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2919-sky-capital-view/gallery/5c70a43cf2.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/bleu-vert.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2919-sky-capital-view/gallery/3eff198258.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/rivan.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2919-sky-capital-view/gallery/aa1263a890.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/botanica.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2919-sky-capital-view/gallery/9a9839b195.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/armonia.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2919-sky-capital-view/gallery/2461b090f4.webp",
+        "source": "https://compoundgate.com/storage/compounds/scene-7.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      }
     ]
   },
   "DUE-043": {
@@ -15169,6 +16855,52 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "masterplan": [
+      {
+        "file": "projects/2918-sky-capital/masterplan/fe3438d8f5.webp",
+        "source": "https://cdn.newaqar.net/2026/03/Design-and-layouts-of-Sky-Abu-Dhabi-Compound-Sixth-Settlement.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2918-sky-capital/gallery/8c3e0aa39f.webp",
+        "source": "https://cdn.newaqar.net/2026/03/Sky-Ad-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2918-sky-capital/gallery/57088791b3.webp",
+        "source": "https://cdn.newaqar.net/2026/03/Sky-Ad.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2918-sky-capital/gallery/9842fb6c17.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/midtown-solo-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
+      },
+      {
+        "file": "projects/2918-sky-capital/gallery/70f4f514d9.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/midtown-solo-3.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
+      },
+      {
+        "file": "projects/2918-sky-capital/gallery/0705f5ca74.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/midtown-solo-2.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
+      }
     ]
   },
   "DUE-044": {
@@ -15179,6 +16911,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2917/brochures/2026-12-27/2917-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -15246,6 +16988,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2902/brochures/2026-12-27/2902-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-060": {
@@ -15289,6 +17041,57 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2898-avira-residence/gallery/830639a1c2.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/موقع-كمبوند-افيرا-القاهرة-الجديدة.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2898-avira-residence/gallery/f9e3231b17.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/اسعار-كمبوند-افيرا-التجمع-الخامس.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2898-avira-residence/gallery/ee1142059a.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/شقق-للبيع-في-كمبوند-افيرا-ريزيدنس-التجمع-الخامس.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2898-avira-residence/gallery/872988cb2e.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/ماستر-بلان-كمبوند-افيرا-شركة-بروق.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2898-avira-residence/gallery/223d0fb583.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/فلل-للبيع-في-كمبوند-افيرا-التجمع.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2898-avira-residence/gallery/fa11da6457.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/فيو-مشروع-افيرا-بروق.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2898-avira-residence/gallery/347f493258.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/بحيرات-كمبوند-افيرا-ريزيدنس-القاهرة-الجديدة.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
       }
     ]
   },
@@ -15345,6 +17148,60 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2893/brochures/2026-12-27/2893-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2893-the-square/gallery/737e7e5486.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/كمبوند-جرين-سكوير-صبور-.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2893-the-square/gallery/9fec2593f6.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/Green-Square-Mostakbal-City-3-scaled-1.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2893-the-square/gallery/2c1ee29747.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/كمبوند-صبور-مدينة-المستقبل.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2893-the-square/gallery/d434f029de.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/كمبوند-جرين-سكوير-صبور-مستقبل-سيتي.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2893-the-square/gallery/7dd2fd48c2.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/townhouses-for-sale-in-green-square.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2893-the-square/gallery/c6f3f3bcaf.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/properties-for-sale-in-green-square.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
     ]
   },
   "DUE-074": {
@@ -15355,6 +17212,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2887/brochures/2026-12-27/2887-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -15377,6 +17244,64 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2882-canary-residence/gallery/6cd1af9b08.webp",
+        "source": "https://compoundgate.com/storage/developers/ouda-developments.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2882-canary-residence/gallery/65c134d772.webp",
+        "source": "https://compoundgate.com/storage/compounds/canary-residence.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2882-canary-residence/gallery/11b557b9ed.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/canary-residence-6b2da8c77627d.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2882-canary-residence/gallery/81d50979c9.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/canary-residence-6b2da71fb6275.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2882-canary-residence/gallery/30b4c84688.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/canary-residence-6b2da78b4d63b.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2882-canary-residence/gallery/084612f10a.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/canary-residence-6b2da6c986df8.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2882-canary-residence/gallery/63b523fac0.jpg",
+        "source": "https://compoundgate.com/storage/compounds/og/canary-residence.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2882-canary-residence/gallery/6ce859fa8a.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/canary-residence-6b2da52e787b1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
       }
     ]
   },
@@ -15477,6 +17402,29 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2865-steep-mall/gallery/5914cb6902.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/get-an-office-in-step-obour-city-starting-from-64m-1719926767_1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2865-steep-mall/gallery/9565abd634.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/تصميم-مول-ستيب-العبور.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2865-steep-mall/gallery/8b8fb58744.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/مول-ستيب-العبور-Step-Mall-Obour-City-3.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
     ]
   },
   "DUE-097": {
@@ -15487,6 +17435,57 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2864-valda-village/gallery/d5534bb1d3.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/valda-village.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2864-valda-village/gallery/0b9c9e1796.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/aria.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2864-valda-village/gallery/76a970cb4f.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/montenapoleone.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2864-valda-village/gallery/6df91d4a01.webp",
+        "source": "https://compoundgate.com/storage/compounds/la-mirada.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2864-valda-village/gallery/8c1e1109b9.webp",
+        "source": "https://compoundgate.com/storage/compounds/bloomfields-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2864-valda-village/gallery/05ea5e3567.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/project-3.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2864-valda-village/gallery/8852f6ea0d.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/haptown.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
       }
     ]
   },
@@ -15509,6 +17508,43 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2862-napoli/gallery/0f4cb4550a.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/كمبوند-مونتي-نابوليوني-montenapoleone-mostakbal-City-2.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2862-napoli/gallery/593fea9917.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/مساحات-كمبوند-مونتي-نابوليوني-المستقبل.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2862-napoli/gallery/89d8a29435.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/LbOxU4H4Cz1LxOKxxeK505QdpKnXSifEkegV2FQL-scaled.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2862-napoli/gallery/83f753085e.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/dfbkVlLe0F00PvLLxDG6udBJH0h2HRAXq6pO5NWv-scaled.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2862-napoli/gallery/bb64a7dd43.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/eyWNyBfCpwaZ6NDQ5EP67EDqo92xu4v2WSxhMSHE-scaled.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
       }
     ]
   },
@@ -15652,6 +17688,64 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2838-solo-residence/gallery/5525720f9e.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/soto-residence-6b2d797ec114a.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2838-solo-residence/gallery/d208af5ff2.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/soto-residence-6b2d7bdc5b0f4.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2838-solo-residence/gallery/165ce5777f.webp",
+        "source": "https://compoundgate.com/storage/compounds/soto-residence.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2838-solo-residence/gallery/d5334ca07f.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/soto-residence-6b2d8107ce0bf.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2838-solo-residence/gallery/5f52e64142.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/soto-residence-6b2d7b2166168.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2838-solo-residence/gallery/09ce4fbba8.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/soto-residence-6b2d79d1c04d3.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2838-solo-residence/gallery/bc77114ba5.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/soto-residence-6b2d78ec6764a.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2838-solo-residence/gallery/235a931695.webp",
+        "source": "https://compoundgate.com/storage/compounds/inline/soto-residence-6b2d7a3f1cf57.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
       }
     ]
   },
@@ -15884,6 +17978,16 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2788/brochures/2026-12-27/2788-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
     ]
   },
   "DUE-175": {
@@ -15927,6 +18031,43 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2780-moment-community/gallery/9728d9f8f6.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/moment-community-obour-offers-1-e1782305973348.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2780-moment-community/gallery/c390922edc.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/moment-community-obour-1-e1782306053135-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2780-moment-community/gallery/a0f54e8c4f.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/moment-community-obour-location-1-e1782305861226.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2780-moment-community/gallery/4634cd2aa1.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/moment-community-obour-project-1-e1782305906612.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2780-moment-community/gallery/befe213e70.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/08/moment-community-obour-reflect-development-1-e1782305832845.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
       }
     ]
   },
@@ -15983,6 +18124,43 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2775-o-jade-compound/gallery/06fda7895f.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/O-Jade-Obour-City.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2775-o-jade-compound/gallery/1491e288bd.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/كمبوند-اوجايد-العبور.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2775-o-jade-compound/gallery/609eaa9c4e.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/كمبوند-اوه-جاد-العبور-O-Jade-Obour-City-3.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2775-o-jade-compound/gallery/4fbd5b25b2.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/خدمات-كمبوند-O-Jade-العبور.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2775-o-jade-compound/gallery/9f6a61c346.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/كمبوند-اوه-جاد-العبور-O-Jade-Obour-City-2.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
     ]
   },
   "DUE-187": {
@@ -15994,6 +18172,57 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2774-infinity-mall/gallery/d1f2237fea.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/12/high-73-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2774-infinity-mall/gallery/20699b93fa.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/12/high-75.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2774-infinity-mall/gallery/95644d80c2.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/12/high-73.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2774-infinity-mall/gallery/ed320bf945.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/12/high-74.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2774-infinity-mall/gallery/3302aaea4a.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/12/high-76.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2774-infinity-mall/gallery/5a18d12aa0.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/12/high-71.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2774-infinity-mall/gallery/7966d3106d.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/12/high-70.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
     ]
   },
   "DUE-189": {
@@ -16004,6 +18233,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2772/brochures/2026-12-27/2772-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -16026,6 +18265,16 @@
         "width": null,
         "height": null,
         "sourceType": "nawy-api"
+      }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2770/brochures/2026-12-27/2770-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
       }
     ]
   },
@@ -16071,6 +18320,430 @@
         "height": null,
         "sourceType": "nawy-api"
       }
+    ],
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2761/brochures/2026-12-27/2761-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ],
+    "gallery": [
+      {
+        "file": "projects/2761-c-yard/gallery/8f418213c7.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/images-5.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2761-c-yard/gallery/33ffc27641.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/3cecdo-416x272-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2761-c-yard/gallery/43bb952ae3.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/Map-1-jpg.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2761-c-yard/gallery/e00b3b5517.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/exterior-rock-yard-sheraton-el-batal-groupjpeg-1200x900-1.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2761-c-yard/gallery/02d20a4738.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/كمبوند-روك-يارد-شيراتون-Compound-Rock-Yard-Sheraton-3.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
     ]
-  }
+  },
+  "DUE-001": {},
+  "DUE-002": {},
+  "DUE-003": {},
+  "DUE-004": {},
+  "DUE-007": {
+    "gallery": [
+      {
+        "file": "projects/2954-phase-2/gallery/5c5b11c9f2.webp",
+        "source": "https://cdn.newaqar.net/2026/02/Eighth-Settlement-New-Cairo.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2954-phase-2/gallery/87ed82c155.webp",
+        "source": "https://cdn.newaqar.net/2026/02/Eighth-Settlement-New-Cairo-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2954-phase-2/gallery/3b3dc8653b.webp",
+        "source": "https://cdn.newaqar.net/2026/02/Eighth-Settlement-New-Cairo-3.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2954-phase-2/gallery/cf5aaa2a62.jpg",
+        "source": "https://selecthouse.co/wp-content/uploads/2018/01/كمبوند-البوسكو-العاصمة-الادارية-الجديدة-il-Bosco-in-New-Capital-1.jpeg",
+        "width": null,
+        "height": null,
+        "sourceType": "selecthouse"
+      },
+      {
+        "file": "projects/2954-phase-2/gallery/51473c8fe3.jpg",
+        "source": "https://selecthouse.co/wp-content/uploads/2019/02/كمبوند-المقصد-العاصمة-الادارية-الجديدة21.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "selecthouse"
+      },
+      {
+        "file": "projects/2954-phase-2/gallery/732c38a96a.jpg",
+        "source": "https://selecthouse.co/wp-content/uploads/2019/03/كمبوند-كتالان-العاصمة-الادارية-Catalan-العاصمة-الادارية1.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "selecthouse"
+      },
+      {
+        "file": "projects/2954-phase-2/gallery/726c377aae.jpg",
+        "source": "https://selecthouse.co/wp-content/uploads/2021/10/كمبوند-سوانيو-العاصمة-الادارية-الجديدة-Sueno-New-Capital-2.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "selecthouse"
+      }
+    ]
+  },
+  "DUE-008": {
+    "gallery": [
+      {
+        "file": "projects/2953-phase-1/gallery/87ed82c155.webp",
+        "source": "https://cdn.newaqar.net/2026/02/Eighth-Settlement-New-Cairo-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2953-phase-1/gallery/5c5b11c9f2.webp",
+        "source": "https://cdn.newaqar.net/2026/02/Eighth-Settlement-New-Cairo.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2953-phase-1/gallery/3b3dc8653b.webp",
+        "source": "https://cdn.newaqar.net/2026/02/Eighth-Settlement-New-Cairo-3.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2953-phase-1/gallery/eefa548d6a.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/كمبوند-جلوري-جاردنز-العبور-الجديدة3.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2953-phase-1/gallery/428348fc9f.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/كمبوند-جلوري-جاردنز-العبور-الجديدة.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2953-phase-1/gallery/48e04403f1.webp",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/07/أنظمة-الحجز-والسداد-كمبوند-جلوري-جاردنز-العبور-الجديده.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
+    ],
+    "masterplan": [
+      {
+        "file": "projects/2953-phase-1/masterplan/d510c6b734.webp",
+        "source": "https://selecthouse.co/wp-content/uploads/2023/05/مخطط-المرحلة-الأولى-بالعاصمة-الإدارية-1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "selecthouse"
+      },
+      {
+        "file": "projects/2953-phase-1/masterplan/0121c9f21c.webp",
+        "source": "https://selecthouse.co/wp-content/uploads/2023/05/خريطة-مراحل-التنمية-للعاصمة-الادارية-الثلاث-مراحل.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "selecthouse"
+      }
+    ]
+  },
+  "DUE-009": {
+    "gallery": [
+      {
+        "file": "projects/2952-i-sheraton-2/gallery/fd564fff61.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/pf-images/sheraton-residence/image_0.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
+      },
+      {
+        "file": "projects/2952-i-sheraton-2/gallery/6a37230420.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/pf-images/sheraton-residence/image_2.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
+      },
+      {
+        "file": "projects/2952-i-sheraton-2/gallery/40daa49dc8.webp",
+        "source": "https://korastsherot.com/wp-content/uploads/2026/07/pf-images/sheraton-residence/image_1.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "korastsherot"
+      },
+      {
+        "file": "projects/2952-i-sheraton-2/gallery/67a322a748.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/%D9%85%D9%8A%D8%AC%D8%A7-%D8%B3%D8%AA%D8%B1%D9%8A%D8%A8-%D9%85%D9%88%D9%84.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2952-i-sheraton-2/gallery/b0eaac9ea1.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/%D9%83%D9%85%D8%A8%D9%88%D9%86%D8%AF-%D8%A7%D9%8A%D8%B2%D9%88%D9%84%D8%A7-%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA%D9%88%D9%86-Compound-Isola-Sheraton.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2952-i-sheraton-2/gallery/d74b972864.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/%D8%B4%D9%82%D9%82-%D9%84%D9%84%D8%A8%D9%8A%D8%B9-%D9%81%D9%8A-%D8%A5%D9%8A%D8%B2%D9%88%D9%84%D8%A7-%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA%D9%88%D9%86-Isola-Sheraton.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2952-i-sheraton-2/gallery/754a7d43d7.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A5%D9%8A%D8%B2%D9%88%D9%84%D8%A7-%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA%D9%88%D9%86-Isola-Sheraton.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2952-i-sheraton-2/gallery/16ea8544de.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2025/11/Captures.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
+    ]
+  },
+  "DUE-010": {},
+  "DUE-012": {},
+  "DUE-017": {
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2944/brochures/2026-12-27/2944-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ]
+  },
+  "DUE-023": {},
+  "DUE-027": {},
+  "DUE-035": {},
+  "DUE-036": {},
+  "DUE-037": {},
+  "DUE-038": {},
+  "DUE-039": {},
+  "DUE-040": {},
+  "DUE-041": {},
+  "DUE-046": {},
+  "DUE-048": {},
+  "DUE-049": {
+    "gallery": [
+      {
+        "file": "projects/2912-lush/gallery/5229f491e8.webp",
+        "source": "https://cdn.newaqar.net/2026/12/Memaar-Al-Ashraaf-Obour-Malls.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2912-lush/gallery/d641e28892.webp",
+        "source": "https://cdn.newaqar.net/2026/12/Jazb-Plaza-New-Obour.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2912-lush/gallery/14ba7a780e.webp",
+        "source": "https://cdn.newaqar.net/2026/05/Serenity-Walk-Mall.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2912-lush/gallery/fe5e29bf9e.webp",
+        "source": "https://cdn.newaqar.net/2026/03/Holiday-Inn-Obour.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      },
+      {
+        "file": "projects/2912-lush/gallery/e1028694f2.webp",
+        "source": "https://cdn.newaqar.net/2026/03/Step.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "newaqar"
+      }
+    ]
+  },
+  "DUE-056": {},
+  "DUE-057": {},
+  "DUE-058": {},
+  "DUE-069": {},
+  "DUE-070": {},
+  "DUE-071": {},
+  "DUE-072": {},
+  "DUE-073": {},
+  "DUE-075": {},
+  "DUE-077": {},
+  "DUE-084": {},
+  "DUE-089": {},
+  "DUE-104": {},
+  "DUE-105": {},
+  "DUE-108": {},
+  "DUE-109": {},
+  "DUE-110": {},
+  "DUE-111": {},
+  "DUE-112": {},
+  "DUE-122": {},
+  "DUE-124": {},
+  "DUE-125": {},
+  "DUE-129": {
+    "gallery": [
+      {
+        "file": "projects/2832-monterra-bay/gallery/c946992da8.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/hacienda-white.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2832-monterra-bay/gallery/225218ad4b.webp",
+        "source": "https://compoundgate.com/storage/compounds/monterra-bay.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2832-monterra-bay/gallery/3daebbe209.webp",
+        "source": "https://compoundgate.com/storage/compounds/marassi.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2832-monterra-bay/gallery/e82fb2d748.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/la-vista-cascada.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2832-monterra-bay/gallery/338b0546c4.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/hacienda-bay.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2832-monterra-bay/gallery/00ecc860f7.webp",
+        "source": "https://compoundgate.com/storage/compounds/covers/caesar.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      },
+      {
+        "file": "projects/2832-monterra-bay/gallery/be47c839c6.webp",
+        "source": "https://compoundgate.com/storage/compounds/mountain-view-ras-el-hekma.webp",
+        "width": null,
+        "height": null,
+        "sourceType": "compoundgate"
+      }
+    ]
+  },
+  "DUE-130": {},
+  "DUE-136": {},
+  "DUE-138": {},
+  "DUE-142": {},
+  "DUE-143": {
+    "gallery": [
+      {
+        "file": "projects/2818-groove/gallery/ce7c06bdf8.png",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/05/كمبوند-حسن-علام-نيو-كايرو.png",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2818-groove/gallery/deacba0324.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/05/east-cairo.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2818-groove/gallery/7703ae77aa.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/05/east-cairo-1.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      },
+      {
+        "file": "projects/2818-groove/gallery/457f1fbecd.jpg",
+        "source": "https://newcairocompounds.com/wp-content/uploads/2026/05/riyadh.jpg",
+        "width": null,
+        "height": null,
+        "sourceType": "newcairocompounds"
+      }
+    ]
+  },
+  "DUE-144": {},
+  "DUE-148": {},
+  "DUE-149": {},
+  "DUE-151": {},
+  "DUE-157": {},
+  "DUE-162": {},
+  "DUE-163": {},
+  "DUE-164": {},
+  "DUE-177": {
+    "brochure": [
+      {
+        "file": "",
+        "source": "https://prod.images.cooingestate.com/admin/inventory/compounds/2784/brochures/2026-12-27/2784-compound-brochure.pdf",
+        "width": null,
+        "height": null,
+        "sourceType": "nawy-s3",
+        "stored": "external"
+      }
+    ]
+  },
+  "DUE-195": {},
+  "DUE-196": {},
+  "DUE-197": {}
 }

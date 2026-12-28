@@ -275,8 +275,8 @@ function buildNewProject(en, ar, indexRow, seqNum, usedSlugs) {
 
   const area = canonicalArea(en.areaName, ar?.areaName);
   const dev = (en.developerName || 'Developer').trim();
-  const nameEn = (en.displayName || en.name || `Project ${en.id}`).trim();
-  const nameAr = (ar?.displayName || ar?.name || nameEn).trim();
+  const nameEn = (en.name || en.displayName || `Project ${en.id}`).trim();
+  const nameAr = (ar?.name || ar?.displayName || nameEn).trim();
   const typeInfo = inferTypeCategory(en, ar);
   const price = extractPrice(en);
   const paymentPlan = extractPaymentPlan(en);

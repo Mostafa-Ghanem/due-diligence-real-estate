@@ -177,7 +177,7 @@
       "exclude": []
     },
     "BM-033": {
-      "cover": null,
+      "cover": "projects/hacienda-bay-north-coast/gallery/338b0546c4.webp",
       "exclude": []
     },
     "BM-035": {
@@ -579,7 +579,7 @@
       "exclude": []
     },
     "NEW::village-de-la-capitale": {
-      "cover": null,
+      "cover": "projects/village-de-la-capitale/gallery/5ab00a3181.webp",
       "exclude": [
         "projects/village-de-la-capitale/gallery/102b5fffdc.webp",
         "projects/village-de-la-capitale/gallery/94c768ffba.webp"
@@ -1005,6 +1005,33 @@
     },
     "DUE-200": {
       "cover": "projects/2760-befit-living/hero/c2a9a81a74.png"
+    },
+    "DUE-008": {
+      "cover": "projects/2953-phase-1/gallery/87ed82c155.webp"
+    },
+    "DUE-007": {
+      "cover": "projects/2954-phase-2/gallery/5c5b11c9f2.webp"
+    },
+    "DUE-049": {
+      "cover": "projects/2912-lush/gallery/5229f491e8.webp"
+    },
+    "DUE-129": {
+      "cover": "projects/2832-monterra-bay/gallery/c946992da8.webp"
+    },
+    "BM-034": {
+      "cover": "projects/hacienda-white-north-coast/gallery/c946992da8.webp"
+    },
+    "BM-097": {
+      "cover": "projects/the-city-compound-new-capital/gallery/3964135646.webp"
+    },
+    "DUE-009": {
+      "cover": "projects/2952-i-sheraton-2/gallery/fd564fff61.webp"
+    },
+    "DUE-143": {
+      "cover": "projects/2818-groove/gallery/ce7c06bdf8.png"
+    },
+    "NEW::v-a": {
+      "cover": "projects/v-a/gallery/8fc3295039.webp"
     }
   }
 }
