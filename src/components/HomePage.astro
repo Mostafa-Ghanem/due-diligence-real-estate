@@ -17,8 +17,7 @@ const visual = all.filter((x) => projectMedia(x.id).cover);
 const residential = visual.filter((x) => x.typeCategory !== 'commercial');
 const byId = (id: string) => all.find((x) => x.id === id)!;
 const featured = pilot.projects.map(byId).filter(Boolean).slice(0, 6);
-const heroProject = byId('BM-030');
-const hero = projectMedia(heroProject.id).cover!;
+const hero = { url: '/brand/hero-cover.jpg', width: 1600, height: 900 };
 const take = (list: typeof all, n: number, skip: string[] = []) => list.filter((x) => !skip.includes(x.id)).slice(0, n);
 const shown = new Set(featured.map((x) => x.id));
 const launches = take(residential.filter((x) => x.statusCode === 'new-launch'), 4, [...shown]);
@@ -63,8 +62,7 @@ const t = ar ? {
 ---
 <BaseLayout title={t.title} description={t.desc} lang={lang} alternate={ar ? `${site.url}/` : `${site.url}/ar/`} image={hero.url}>
 <section class="hero">
-  <div class="hero-media"><img src={hero.url} alt={heroProject.name.en} fetchpriority="high" width={hero.width ?? undefined} height={hero.height ?? undefined}/></div>
-  <a class="hero-credit" href={`${p}/projects/${heroProject.slug}/`}>{t.heroCredit}: <span style="text-decoration:underline">{ar ? heroProject.name.ar : heroProject.name.en}</span> · {heroProject.developer}</a>
+  <div class="hero-media"><img src={hero.url} alt={t.title} fetchpriority="high" width={hero.width} height={hero.height}/></div>
   <div class="container hero-inner">
     <h1 class="display">{t.h1}</h1>
     <p class="lead">{t.lead}</p>
@@ -100,7 +98,7 @@ const t = ar ? {
   </div>
 </section>
 
-{[{ list: coast, l: t.coastL, h: t.coastH, d: t.coastP, area: 'North Coast', img: projectMedia('BM-030').gallery[1] ?? hero }, { list: capital, l: t.capitalL, h: t.capitalH, d: t.capitalP, area: 'New Capital City', img: projectMedia('BM-019').cover }].map((s, i) => (
+{[{ list: coast, l: t.coastL, h: t.coastH, d: t.coastP, area: 'North Coast', img: { url: '/brand/dest-north-coast.jpg' } }, { list: capital, l: t.capitalL, h: t.capitalH, d: t.capitalP, area: 'New Capital City', img: { url: '/brand/dest-new-capital.jpg' } }].map((s, i) => (
 <section class={`section${i === 0 ? ' section-warm' : ''}`}>
   <div class="container split" style={i === 1 ? 'direction:inherit' : ''}>
     <div class="split-media" style={i === 1 ? 'order:2' : ''}>{s.img && <img src={s.img.url} alt="" loading="lazy"/>}</div>
