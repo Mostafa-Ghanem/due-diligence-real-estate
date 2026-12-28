@@ -8,9 +8,16 @@ interface Props { title: string; description?: string; lang?: 'en' | 'ar'; canon
 const { title, description = '', lang = 'en', canonical, alternate, image, sticky = false } = Astro.props;
 const ar = lang === 'ar';
 const p = ar ? '/ar' : '';
+const origin = Astro.url.origin && Astro.url.origin !== 'null' ? Astro.url.origin : site.url;
+const otherPath = (ar
+  ? Astro.url.pathname.replace(/^\/ar(\/|$)/, '/')
+  : `/ar${Astro.url.pathname.startsWith('/') ? Astro.url.pathname : '/' + Astro.url.pathname}`
+) + Astro.url.search;
+const altHref = new URL(otherPath, origin).href;
+const canonHref = canonical ? new URL(new URL(canonical).pathname, origin).href : Astro.url.href;
 const t = ar
-  ? { brand: 'D.U.E Diligence العقارية', projects: 'المشروعات', launches: 'إطلاقات جديدة', areas: 'المناطق', devs: 'المطورون', ready: 'استلام فوري', call: 'تواصل معنا', other: 'English', otherShort: 'EN', menu: 'القائمة', close: 'إغلاق', search: 'ابحث عن مشروع، منطقة أو مطور', all: 'كل المشروعات', home: 'الرئيسية', wa: 'واتساب', phone: 'اتصل بنا', browseAreas: 'تصفح بالمنطقة', topDevs: 'أشهر المطورين', allDevs: 'كل المطورين', helpH: 'محتاج مساعدة في الاختيار؟', helpP: 'كلمنا وهنرشحلك المناسب لميزانيتك.', projectsN: 'مشروع', otherHref: alternate ?? '/', tagline: 'منصة D.U.E Diligence لاكتشاف وتحليل المشروعات العقارية في مصر — بيانات موثقة من مصادرها، محدثة ومراجعة بدقة.', explore: 'استكشف', company: 'D.U.E Diligence', about: 'عن D.U.E Diligence', method: 'منهجية التحقق من البيانات', contact: 'تواصل', rights: 'كل الأسعار والخطط كما نشرها المطور أو المصدر في تاريخ آخر تحقق، وقد تتغير.' }
-  : { brand: 'D.U.E Diligence Real Estate', projects: 'Projects', launches: 'New launches', areas: 'Areas', devs: 'Developers', ready: 'Ready to move', call: 'Talk to us', other: 'العربية', otherShort: 'ع', menu: 'Menu', close: 'Close', search: 'Search a project, area or developer', all: 'All projects', home: 'Home', wa: 'WhatsApp', phone: 'Call us', browseAreas: 'Browse by area', topDevs: 'Top developers', allDevs: 'All developers', helpH: 'Need help choosing?', helpP: 'Talk to us and we will shortlist what fits your budget.', projectsN: 'projects', otherHref: alternate ?? '/ar/', tagline: 'D.U.E Diligence Real Estate — verified real-estate discovery for Egypt, traced to published sources, reviewed and dated.', explore: 'Explore', company: 'Company', about: 'About D.U.E Diligence', method: 'How we verify data', contact: 'Contact', rights: 'Prices and plans are shown as published by the developer or source on the last-verified date and may change.' };
+  ? { brand: 'D.U.E Diligence العقارية', projects: 'المشروعات', launches: 'إطلاقات جديدة', areas: 'المناطق', devs: 'المطورون', ready: 'استلام فوري', call: 'تواصل معنا', other: 'English', otherShort: 'EN', menu: 'القائمة', close: 'إغلاق', search: 'ابحث عن مشروع، منطقة أو مطور', all: 'كل المشروعات', home: 'الرئيسية', wa: 'واتساب', phone: 'اتصل بنا', browseAreas: 'تصفح بالمنطقة', topDevs: 'أشهر المطورين', allDevs: 'كل المطورين', helpH: 'محتاج مساعدة في الاختيار؟', helpP: 'كلمنا وهنرشحلك المناسب لميزانيتك.', projectsN: 'مشروع', otherHref: otherPath, tagline: 'منصة D.U.E Diligence لاكتشاف وتحليل المشروعات العقارية في مصر — بيانات موثقة من مصادرها، محدثة ومراجعة بدقة.', explore: 'استكشف', company: 'D.U.E Diligence', about: 'عن D.U.E Diligence', method: 'منهجية التحقق من البيانات', contact: 'تواصل', rights: 'كل الأسعار والخطط كما نشرها المطور أو المصدر في تاريخ آخر تحقق، وقد تتغير.' }
+  : { brand: 'D.U.E Diligence Real Estate', projects: 'Projects', launches: 'New launches', areas: 'Areas', devs: 'Developers', ready: 'Ready to move', call: 'Talk to us', other: 'العربية', otherShort: 'ع', menu: 'Menu', close: 'Close', search: 'Search a project, area or developer', all: 'All projects', home: 'Home', wa: 'WhatsApp', phone: 'Call us', browseAreas: 'Browse by area', topDevs: 'Top developers', allDevs: 'All developers', helpH: 'Need help choosing?', helpP: 'Talk to us and we will shortlist what fits your budget.', projectsN: 'projects', otherHref: otherPath, tagline: 'D.U.E Diligence Real Estate — verified real-estate discovery for Egypt, traced to published sources, reviewed and dated.', explore: 'Explore', company: 'Company', about: 'About D.U.E Diligence', method: 'How we verify data', contact: 'Contact', rights: 'Prices and plans are shown as published by the developer or source on the last-verified date and may change.' };
 ---
 <!doctype html>
 <html lang={lang} dir={ar ? 'rtl' : 'ltr'}>
@@ -19,9 +26,9 @@ const t = ar
 <title>{title}</title>
 {description && <meta name="description" content={description}/>}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="icon" type="image/png" href="/favicon.png"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><meta name="theme-color" content="#0F0F10"/>
-<link rel="canonical" href={canonical ?? Astro.url.href}/>
-{alternate && <link rel="alternate" hreflang={ar ? 'en' : 'ar'} href={alternate}/>}
-<meta property="og:title" content={title}/>{description && <meta property="og:description" content={description}/>}<meta property="og:image" content={new URL(image ?? '/brand/og.png', site.url).href}/>
+<link rel="canonical" href={canonHref}/>
+<link rel="alternate" hreflang={ar ? 'en' : 'ar'} href={altHref}/>
+<meta property="og:title" content={title}/>{description && <meta property="og:description" content={description}/>}<meta property="og:image" content={new URL(image ?? '/brand/og.png', origin).href}/>
 <slot name="head"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href={ar ? 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap' : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'}/>

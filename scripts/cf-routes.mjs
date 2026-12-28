@@ -1,7 +1,16 @@
-// Cloudflare Pages: keep _routes.json small. Astro lists every _redirects source as an exclude,
-// and long percent-encoded Arabic paths break the 100-character rule limit. _redirects is applied
-// by Pages before the worker anyway, so only static asset folders need excluding.
-import { writeFileSync } from 'node:fs';
+// Cloudflare Pages post-build:
+// 1. Copy media/projects into dist/media cleanly on every OS (avoids Windows/Linux git symlink breakage).
+// 2. Keep dist/_routes.json small so static assets (/media/*, /brand/*, /_astro/*) bypass the Worker.
+import { cpSync, existsSync, rmSync, writeFileSync } from 'node:fs';
+
+if (existsSync('dist/media')) {
+  rmSync('dist/media', { recursive: true, force: true });
+}
+if (existsSync('media/projects')) {
+  cpSync('media/projects', 'dist/media', { recursive: true });
+  console.log('copied media/projects -> dist/media');
+}
+
 writeFileSync('dist/_routes.json', JSON.stringify({
   version: 1,
   include: ['/*'],
