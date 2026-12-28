@@ -4,7 +4,7 @@ import ProjectCard from './ProjectCard.astro';
 import { contentRepository } from '../lib/data/repository';
 import { projectMedia } from '../lib/media';
 import { formatPrice, lastVerified } from '../lib/facts';
-import { areaHref, areaByName } from '../lib/taxonomy';
+import { areaHref, areaByName, developerLogo } from '../lib/taxonomy';
 import { site } from '../config/site';
 interface Props { name: string; slug: string; lang: 'en' | 'ar' }
 const { name, slug, lang } = Astro.props;
@@ -28,7 +28,7 @@ const t = ar
 <div class="container">
   <nav class="crumbs"><a href={`${p}/`}>{ar ? 'الرئيسية' : 'Home'}</a><span>/</span><span>{t.crumbs}</span><span>/</span><span>{name}</span></nav>
   <div class="dev-head">
-    <div class="dev-avatar dev-avatar-lg">{name.slice(0, 1)}</div>
+    <div class={`dev-avatar dev-avatar-lg${developerLogo(name) ? ' has-logo' : ''}`}>{developerLogo(name) ? <img src={developerLogo(name)!} alt={name} width="80" height="80"/> : name.slice(0, 1)}</div>
     <div>
       <h1 class="p-title">{name}</h1>
       <div class="p-sub"><span><b>{all.length}</b> {t.projects}</span><span>{t.areas}: {areaList.map((a, i) => <>{i > 0 && ' · '}<a class="u" href={areaHref(a, lang)}>{ar ? areaByName(a)?.ar ?? a : a}</a></>)}</span>{official && <span><a class="u" href={official} target="_blank" rel="nofollow noopener">{t.site} ↗</a></span>}</div>

@@ -1,5 +1,6 @@
 import { contentRepository } from './data/repository';
 import areaContent from '../data/content/areas.json';
+import developerLogos from '../data/developers-logos.json';
 
 export const slugify = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-');
 
@@ -19,3 +20,5 @@ export const developers = () => {
 };
 export const developerBySlug = (slug: string) => developers().find((d) => d.slug === slug);
 export const developerHref = (name: string, lang: 'en' | 'ar') => `${lang === 'ar' ? '/ar' : ''}/developers/${slugify(name)}/`;
+const logoMap = developerLogos as Record<string, string>;
+export const developerLogo = (name: string): string | null => logoMap[slugify(name)] ?? null;

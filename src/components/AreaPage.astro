@@ -4,7 +4,7 @@ import ProjectCard from './ProjectCard.astro';
 import { contentRepository } from '../lib/data/repository';
 import { projectMedia } from '../lib/media';
 import { priceNumber } from '../lib/facts';
-import { developerHref, type AreaInfo } from '../lib/taxonomy';
+import { developerHref, developerLogo, type AreaInfo } from '../lib/taxonomy';
 import { site } from '../config/site';
 interface Props { area: AreaInfo; lang: 'en' | 'ar' }
 const { area, lang } = Astro.props;
@@ -55,7 +55,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
 {ready.length > 0 && <section class="section"><div class="container"><div class="section-head"><h2 class="h2">{t.readyH}</h2><a class="link-arrow" href={`${p}/projects/?area=${encodeURIComponent(area.en)}&status=ready`}>{t.view} {arrow}</a></div><div class="cards rail">{ready.slice(0, 3).map((x) => <ProjectCard project={x} lang={lang}/>)}</div></div></section>}
 
 <section class="section" id="developers" style="padding-top:0"><div class="container"><div class="section-head"><h2 class="h2">{t.devH}</h2></div>
-  <div class="devs">{devs.map(([d, n]) => <a class="dev" href={developerHref(d, lang)}><strong>{d}</strong><span>{n} {t.projects}</span></a>)}</div>
+  <div class="devs">{devs.map(([d, n]) => { const logo = developerLogo(d); return <a class="dev" href={developerHref(d, lang)}><div class="dev-id">{logo && <img class="dev-logo" src={logo} alt={d} width="42" height="42" loading="lazy"/>}<strong>{d}</strong></div><span>{n} {t.projects}</span></a>; })}</div>
 </div></section>
 
 <section class="section section-warm"><div class="container"><div class="section-head"><h2 class="h2">{t.allH} ({all.length})</h2><a class="link-arrow" href={`${p}/projects/?area=${encodeURIComponent(area.en)}`}>{t.view} {arrow}</a></div>

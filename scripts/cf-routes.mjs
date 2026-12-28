@@ -10,6 +10,10 @@ if (existsSync('media/projects')) {
   cpSync('media/projects', 'dist/media', { recursive: true });
   console.log('copied media/projects -> dist/media');
 }
+if (existsSync('media/developers')) {
+  cpSync('media/developers', 'dist/media/developers', { recursive: true });
+  console.log('copied media/developers -> dist/media/developers');
+}
 
 writeFileSync('dist/_routes.json', JSON.stringify({
   version: 1,

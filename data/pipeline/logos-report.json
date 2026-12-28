@@ -1,0 +1,31 @@
+{
+  "ranAt": "2026-12-28T11:01:16.250Z",
+  "elapsedSec": 10.7,
+  "llmTokensUsed": 0,
+  "totalDevelopers": 201,
+  "logosDownloaded": 161,
+  "coveragePct": 80.1,
+  "missingCount": 37,
+  "missingSample": [
+    "A Capital Holding",
+    "A Plus Developments",
+    "Almira Developments",
+    "Alwaheed Developments",
+    "Arab Investors",
+    "Buildaria Developments",
+    "CCR Developments",
+    "Concept Developments",
+    "Constructa Developments",
+    "EL Naghy for Engineering Consultation and Contracting",
+    "El Captain Developments",
+    "El Tawfikia Developments",
+    "Enos Developments",
+    "Eterna Developments",
+    "Euphoria",
+    "GV Developments (Green Valley Developments)",
+    "Genoa Developments",
+    "Gosour Developments",
+    "Ground and Sky Developments",
+    "HDP (Housing and Development Properties)"
+  ]
+}

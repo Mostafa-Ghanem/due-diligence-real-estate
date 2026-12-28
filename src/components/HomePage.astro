@@ -4,7 +4,7 @@ import ProjectCard from './ProjectCard.astro';
 import { contentRepository } from '../lib/data/repository';
 import { projectMedia } from '../lib/media';
 import { formatPrice, installmentYears } from '../lib/facts';
-import { areaHref, developerHref } from '../lib/taxonomy';
+import { areaHref, developerHref, developerLogo } from '../lib/taxonomy';
 import { site } from '../config/site';
 import pilot from '../../docs/pilot/pilot.json';
 interface Props { lang: 'en' | 'ar' }
@@ -130,7 +130,7 @@ const t = ar ? {
 <section class="section" id="developers">
   <div class="container">
     <div class="section-head"><div><span class="label">{t.devL}</span><h2 class="h2">{t.devH}</h2></div></div>
-    <div class="devs">{devCounts.map(([d, n]) => <a class="dev" href={developerHref(d, lang)}><strong>{d}</strong><span>{n} {t.projects}</span></a>)}</div>
+    <div class="devs">{devCounts.map(([d, n]) => { const logo = developerLogo(d); return <a class="dev" href={developerHref(d, lang)}><div class="dev-id">{logo && <img class="dev-logo" src={logo} alt={d} width="42" height="42" loading="lazy"/>}<strong>{d}</strong></div><span>{n} {t.projects}</span></a>; })}</div>
   </div>
 </section>
 

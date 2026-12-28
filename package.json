@@ -20,6 +20,7 @@
     "catalog:auto": "node scripts/auto-catalog.mjs",
     "catalog:sync": "node scripts/sync-pf-nawy.mjs",
     "inventory:sync": "node scripts/sync-inventory.mjs",
+    "logos:sync": "node scripts/sync-developer-logos.mjs",
     "media:enrich": "node scripts/enrich-media.mjs"
   },
   "dependencies": {

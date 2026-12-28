@@ -9,7 +9,7 @@ import { seoForProject } from '../lib/seo';
 import { fieldValue, formatPrice, downPayment, installmentYears, deliveryLabel, statusLabel, lastVerified, sources } from '../lib/facts';
 import { site, whatsappHref, phoneHref } from '../config/site';
 import { editorial } from '../lib/editorial';
-import { areaHref, developerHref } from '../lib/taxonomy';
+import { areaHref, developerHref, developerLogo } from '../lib/taxonomy';
 interface Props { project: Project; lang: 'en' | 'ar' }
 const { project: x, lang } = Astro.props;
 const ar = lang === 'ar';
@@ -134,7 +134,7 @@ const g = media.gallery;
     {g.length > 1 && <section class="block" id="gallery"><h2>{t.gallery}</h2><div class="media-row">{g.map((m, i) => <a id={`img-${i}`} href={m.url} target="_blank" rel="noopener"><img src={m.url} alt={`${name} — ${i + 1}`} loading="lazy"/></a>)}</div></section>}
     {media.floorplans.length > 0 && <section class="block"><h2>{t.floor}</h2><div class="media-row">{media.floorplans.map((m) => <a href={m.url} target="_blank" rel="noopener"><img src={m.url} alt={`${name} ${t.floor}`} loading="lazy"/></a>)}</div></section>}
     {media.brochures.length > 0 && <section class="block"><h2>{t.brochure}</h2><a class="btn btn-outline" href={media.brochures[0]!.url} target="_blank" rel="noopener" data-event="download_brochure">{t.download}</a></section>}
-    <section class="block"><h2>{t.devH}</h2><div class="dev-card"><div class="dev-avatar">{x.developer.slice(0, 1)}</div><div><strong style="color:var(--ink)">{x.developer}</strong><div style="color:var(--muted);font-size:.9rem">{t.devP(sameDev)}</div><a class="link-arrow" style="margin-top:8px" href={developerHref(x.developer, lang)}>{t.devAll} {arrow}</a></div></div></section>
+    <section class="block"><h2>{t.devH}</h2><div class="dev-card"><div class={`dev-avatar${developerLogo(x.developer) ? ' has-logo' : ''}`}>{developerLogo(x.developer) ? <img src={developerLogo(x.developer)!} alt={x.developer} width="56" height="56" loading="lazy"/> : x.developer.slice(0, 1)}</div><div><strong style="color:var(--ink)">{x.developer}</strong><div style="color:var(--muted);font-size:.9rem">{t.devP(sameDev)}</div><a class="link-arrow" style="margin-top:8px" href={developerHref(x.developer, lang)}>{t.devAll} {arrow}</a></div></div></section>
     <section class="block faq" id="faq"><h2>{t.faq}</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
     <section class="block" style="border-bottom:0"><div class="verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg><div><strong style="color:var(--ink)">{t.verifyH}: {verified}</strong><p style="color:var(--muted);font-size:.9rem;margin-top:4px">{t.verifyP}</p><ul>{srcs.map((s) => <li><a href={s.url} target="_blank" rel="nofollow noopener">{s.host}</a></li>)}</ul></div></div></section>
   </div>
