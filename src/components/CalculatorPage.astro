@@ -270,8 +270,10 @@ const t = ar
     .sum-controls select{height:44px;max-width:112px}
     #c-share{display:none!important}
     #open-sheet-sticky{display:inline-flex}
+    #q-toast{position:absolute;bottom:calc(100% + 6px);inset-inline-start:0;margin:0!important;background:#1A1A1C;padding:6px 10px;border-radius:8px}
+    #q-toast:empty{display:none}
   }
-  body.is-modal-open{overflow:hidden}
+  html.is-modal-open,html.is-modal-open body{overflow:hidden}
 
   /* Bottom Sheet / Advanced Filters Drawer */
   .f-sheet-backdrop{position:fixed;inset:0;z-index:180;background:rgba(10,10,12,.6);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
@@ -882,6 +884,7 @@ const t = ar
   let lastTrigger: HTMLElement | null = null;
   function syncModalScrollLock() {
     const anyOpen = $('f-sheet')?.classList.contains('is-open') || $('prop-modal')?.classList.contains('is-open');
+    document.documentElement.classList.toggle('is-modal-open', Boolean(anyOpen));
     document.body.classList.toggle('is-modal-open', Boolean(anyOpen));
   }
   function trapFocus(container: HTMLElement, e: KeyboardEvent) {

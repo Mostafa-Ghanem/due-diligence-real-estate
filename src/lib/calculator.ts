@@ -93,8 +93,8 @@ export function parseNumericValue(raw: unknown, allowMillions = false): number |
 export function parseBudgetInput(raw: unknown): number | null {
   const s = normalizeDigits(raw).trim();
   if (!s) return null;
-  // Collapse internal spaces between digits (e.g. "1 000 000" -> "1000000")
-  const compact = s.replace(/(?<=\d)\s+(?=\d)/g, '');
+  // Collapse internal spaces between digits (e.g. "1 000 000" -> "1000000"), Safari <16.4 safe (no lookbehind)
+  const compact = s.replace(/(\d)\s+(?=\d)/g, '$1');
   const m = compact.match(/(-?[\d][\d,.]*)\s*(m\b|million|مليون|k\b|thousand|ألف|الف)?/i);
   if (!m) return null;
   let numStr = m[1]!.replace(/,/g, '');
