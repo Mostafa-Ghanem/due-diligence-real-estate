@@ -18,6 +18,7 @@
     "refresh:content": "node scripts/refresh-content.mjs",
     "fetch:media": "node scripts/fetch-media.mjs",
     "catalog:auto": "node scripts/auto-catalog.mjs",
+    "catalog:sync": "node scripts/sync-pf-nawy.mjs",
     "media:enrich": "node scripts/enrich-media.mjs"
   },
   "dependencies": {
