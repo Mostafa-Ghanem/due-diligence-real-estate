@@ -11,10 +11,12 @@ const ar = lang === 'ar';
 const advisor = mode === 'advisor';
 const p = ar ? '/ar' : '';
 
-const units = (rawInventory as InventoryUnit[]).map((u) => ({
-  ...u,
-  img: projectMedia(u.projectId).cover?.url ?? null,
-}));
+const units = (rawInventory as InventoryUnit[])
+  .filter((u) => u.statusCode !== 'sold-out')
+  .map((u) => ({
+    ...u,
+    img: projectMedia(u.projectId).cover?.url ?? null,
+  }));
 
 const areas = [...new Map(units.map((u) => [u.areaEn, ar ? u.areaAr : u.areaEn])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
 const types = [...new Map(units.map((u) => [u.unitTypeEn, ar ? u.unitTypeAr : u.unitTypeEn])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
@@ -24,16 +26,16 @@ const latestDate = units.map((u) => u.verifiedAt).sort().reverse()[0] ?? '2026-1
 
 const presets = ar
   ? [
-      { label: 'مقدم 500 ألف · قسط 35 ألف', dp: 500000, inst: 35000, del: '' },
-      { label: 'مقدم 1 مليون · قسط 65 ألف', dp: 1000000, inst: 65000, del: '' },
-      { label: 'مقدم 2 مليون · قسط 120 ألف', dp: 2000000, inst: 120000, del: '' },
-      { label: 'استلام فوري (حتى 2026)', dp: 0, inst: 0, del: '2026' },
+      { label: 'مقدم 500 ألف · قسط 35 ألف', dp: 500000, inst: 35000, ready: false },
+      { label: 'مقدم 1 مليون · قسط 65 ألف', dp: 1000000, inst: 65000, ready: false },
+      { label: 'مقدم 2 مليون · قسط 120 ألف', dp: 2000000, inst: 120000, ready: false },
+      { label: 'جاهز للاستلام الفوري', dp: 0, inst: 0, ready: true },
     ]
   : [
-      { label: '500K Down · 35K/mo', dp: 500000, inst: 35000, del: '' },
-      { label: '1M Down · 65K/mo', dp: 1000000, inst: 65000, del: '' },
-      { label: '2M Down · 120K/mo', dp: 2000000, inst: 120000, del: '' },
-      { label: 'Ready to Move (by 2026)', dp: 0, inst: 0, del: '2026' },
+      { label: '500K Down · 35K/mo', dp: 500000, inst: 35000, ready: false },
+      { label: '1M Down · 65K/mo', dp: 1000000, inst: 65000, ready: false },
+      { label: '2M Down · 120K/mo', dp: 2000000, inst: 120000, ready: false },
+      { label: 'Ready to Move', dp: 0, inst: 0, ready: true },
     ];
 
 const t = ar
@@ -45,8 +47,8 @@ const t = ar
       badge: advisor ? 'وضع المستشار العقاري — Advisor Mode' : 'حاسبة ذكية بالمخزون الحي',
       h1: advisor ? 'حاسبة المخزون وتجهيز عروض العملاء' : 'اعرف الوحدات المناسبة لميزانيتك فورًا',
       lead: advisor
-        ? `ابحث في ${units.length.toLocaleString('en-US')} وحدة عبر ${uniqueProjects} مشروعًا، ارفع شيت المطور اليومي (CSV)، وجهّز عرض واتساب أو PDF مقارن للعميل بضغطة زر.`
-        : `أدخل المقدم المتاح والقسط الشهري أو الربع سنوي المناسب لك، وسنعرض لك فورًا كل الوحدات والمشروعات المتوافقة مع ميزانيتك من أصل ${units.length.toLocaleString('en-US')} وحدة محدثة بتاريخ ${latestDate}.`,
+        ? `ابحث في ${units.length.toLocaleString('en-US')} وحدة متاحة عبر ${uniqueProjects} مشروعًا، ارفع شيت المطور اليومي (CSV)، وجهّز عرض واتساب أو PDF مقارن للعميل بضغطة زر.`
+        : `أدخل المقدم المتاح والقسط الشهري أو الربع سنوي المناسب لك، وسنعرض لك فورًا كل الوحدات المتاحة المتوافقة مع ميزانيتك من أصل ${units.length.toLocaleString('en-US')} وحدة محدثة بتاريخ ${latestDate}.`,
       searchPh: 'ابحث باسم المشروع، المطور، المنطقة، أو نوع الوحدة...',
       dpLabel: 'المقدم المتاح (جنيه)',
       dpPh: 'مثال: 1000000',
@@ -80,14 +82,15 @@ const t = ar
       csvTitle: 'استيراد شيت توافر المطور (CSV / Excel)',
       csvHelp: 'ارفع ملف CSV بأعمدة (project, developer, area, type, bedrooms, sqm, price, dp_pct, years, delivery) لدمج مخزون المطور الحي فورًا.',
       csvSample: 'تحميل نموذج CSV',
+      csvInputLabel: 'اختيار ملف CSV للمخزون الحي',
       clientPh: 'اسم العميل (للـ Quote / PDF)',
       advisorPh: 'اسم المستشار العقاري',
       quoteBarTitle: 'وحدات مختارة للعرض:',
-      copyQuote: 'نسخ عرض واتساب',
-      sendQuote: 'إرسال على واتساب',
-      previewProposal: 'معاينة ومقارنة PDF',
+      copyQuote: 'نسخ واتساب',
+      sendQuote: 'إرسال واتساب',
+      previewProposal: 'معاينة PDF',
       clearQuote: 'مسح',
-      copied: 'تم النسخ ✓',
+      proposalTitle: 'معاينة ومقارنة عرض العميل',
     }
   : {
       title: advisor
@@ -97,8 +100,8 @@ const t = ar
       badge: advisor ? 'Sales Advisor Mode' : 'Live Inventory Budget Matcher',
       h1: advisor ? 'Advisor Inventory & Client Quote Builder' : 'Find units that fit your exact budget',
       lead: advisor
-        ? `Search ${units.length.toLocaleString('en-US')} units across ${uniqueProjects} projects, import live developer CSV stock sheets, and generate ready-to-send WhatsApp & PDF proposals.`
-        : `Enter your available down payment and preferred monthly or quarterly installment to instantly match verified units across ${units.length.toLocaleString('en-US')} listings updated ${latestDate}.`,
+        ? `Search ${units.length.toLocaleString('en-US')} available units across ${uniqueProjects} projects, import live developer CSV stock sheets, and generate ready-to-send WhatsApp & PDF proposals.`
+        : `Enter your available down payment and preferred monthly or quarterly installment to instantly match verified available units across ${units.length.toLocaleString('en-US')} listings updated ${latestDate}.`,
       searchPh: 'Search project, developer, area, or unit type...',
       dpLabel: 'Available Down Payment (EGP)',
       dpPh: 'e.g. 1000000',
@@ -132,14 +135,15 @@ const t = ar
       csvTitle: 'Import Live Developer Stock Sheet (CSV)',
       csvHelp: 'Upload a CSV with columns (project, developer, area, type, bedrooms, sqm, price, dp_pct, years, delivery) to merge live brokerage stock.',
       csvSample: 'Download CSV Template',
+      csvInputLabel: 'Choose developer stock CSV file',
       clientPh: 'Client name (for Quote / PDF)',
       advisorPh: 'Advisor name',
-      quoteBarTitle: 'selected for proposal:',
-      copyQuote: 'Copy WhatsApp Quote',
-      sendQuote: 'Send via WhatsApp',
-      previewProposal: 'Compare & Print PDF',
+      quoteBarTitle: 'selected:',
+      copyQuote: 'Copy Quote',
+      sendQuote: 'WhatsApp',
+      previewProposal: 'Compare / PDF',
       clearQuote: 'Clear',
-      copied: 'Copied ✓',
+      proposalTitle: 'Client Proposal Comparison',
     };
 ---
 <BaseLayout title={t.title} description={t.desc} lang={lang}>
@@ -148,7 +152,7 @@ const t = ar
   .calc-hero{background:linear-gradient(135deg,rgba(15,15,16,.88) 0%,rgba(28,25,22,.82) 100%),url('/brand/hero-cover.jpg') center/cover no-repeat;color:#fff;padding:48px 0 40px;border-bottom:1px solid rgba(200,165,126,.28)}
   .calc-badge{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(200,165,126,.16);border:1px solid rgba(200,165,126,.4);color:#E3CAA8;font-size:.8rem;font-weight:600;margin-bottom:12px}
   .calc-hero h1{color:#fff;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;margin-bottom:10px}
-  .calc-hero p{color:rgba(255,255,255,.78);max-width:72ch}
+  .calc-hero p{color:rgba(255,255,255,.84);max-width:72ch}
   .calc-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
   .calc-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:-22px;box-shadow:var(--shadow-card);position:relative;z-index:2}
   .calc-search-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -170,21 +174,22 @@ const t = ar
   .calc-stats{display:flex;flex-wrap:wrap;gap:10px}
   .stat-pill{background:var(--warm);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--ink)}
   .stat-pill b{color:var(--gold-dark)}
-  .u-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:100px}
+  .u-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:130px}
   @media(max-width:1000px){.u-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:640px){.u-grid{grid-template-columns:1fr}}
   .ucard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
   .ucard:hover{transform:translateY(-2px);box-shadow:var(--shadow-card)}
   .ucard-media{position:relative;aspect-ratio:16/10;background:var(--warm-2)}
   .ucard-media img{width:100%;height:100%;object-fit:cover}
-  .ucard-tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(15,15,16,.86);color:#E3CAA8;font-size:.73rem;font-weight:600;padding:4px 10px;border-radius:999px}
-  .ucard-src{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.7rem;font-weight:600;padding:3px 8px;border-radius:6px}
+  .ucard-tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(15,15,16,.88);color:#E3CAA8;font-size:.73rem;font-weight:600;padding:4px 10px;border-radius:999px}
+  .ucard-src{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(255,255,255,.94);color:var(--ink);font-size:.7rem;font-weight:600;padding:3px 8px;border-radius:6px}
   .ucard-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
   .ucard-meta{font-size:.8rem;color:var(--muted)}
   .ucard-title{font-size:1.05rem;font-weight:700;color:var(--ink);line-height:1.3}
   .ucard-title:hover{color:var(--gold-dark)}
   .ucard-specs{display:flex;flex-wrap:wrap;gap:6px}
-  .ucard-specs span{font-size:.76rem;background:var(--warm);padding:3px 8px;border-radius:6px;font-weight:500}
+  .ucard-specs span{font-size:.76rem;background:var(--warm);padding:3px 8px;border-radius:6px;font-weight:500;color:var(--ink)}
+  .ucard-specs .est-tag{background:#FEF3C7;color:#78350F}
   .ucard-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--warm);border-radius:10px;padding:10px;margin-top:auto}
   .ucard-nums div small{display:block;font-size:.72rem;color:var(--muted)}
   .ucard-nums div strong{font-size:.92rem;color:var(--ink)}
@@ -196,24 +201,44 @@ const t = ar
   .advisor-meta-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media(max-width:600px){.advisor-meta-inputs{grid-template-columns:1fr}}
   .advisor-meta-inputs input{height:40px;border:1px solid var(--line-strong);border-radius:8px;padding:0 12px;background:#fff;font-size:.88rem}
-  .quote-bar{position:fixed;bottom:16px;inset-inline:16px;max-width:980px;margin-inline:auto;z-index:85;background:#0F0F10;color:#fff;border:1px solid rgba(200,165,126,.45);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-float);display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .csv-status-ok{font-size:.82rem;font-weight:600;color:var(--ok)}
+  .csv-status-err{font-size:.82rem;font-weight:600;color:#B42318}
+  /* Hide visitor shortlist bar on advisor page so quote bar is never obscured */
+  body.is-advisor #sl-bar{display:none!important}
+  .quote-bar{position:fixed;bottom:16px;inset-inline:16px;max-width:980px;margin-inline:auto;z-index:92;background:#0F0F10;color:#fff;border:1px solid rgba(200,165,126,.5);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-float);display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .quote-bar.is-on{display:flex}
-  .u-select{position:absolute;top:10px;inset-inline-end:10px;background:#fff;border-radius:8px;padding:4px 8px;display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  @media(max-width:900px){
+    .quote-bar{bottom:calc(82px + env(safe-area-inset-bottom));padding:10px 12px;gap:8px;inset-inline:10px}
+    .quote-bar .btn-sm{height:34px;padding:0 10px;font-size:.78rem}
+    body.is-advisor{padding-bottom:calc(168px + env(safe-area-inset-bottom))!important}
+  }
+  .u-select{position:absolute;top:10px;inset-inline-end:10px;background:#fff;color:var(--ink);border-radius:8px;padding:4px 8px;display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
   .load-more-wrap{text-align:center;padding-bottom:70px}
   /* Branded Proposal Comparison Modal */
   .prop-modal{position:fixed;inset:0;z-index:220;background:rgba(10,10,12,.82);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px;overflow:auto}
   .prop-modal.is-open{display:grid}
   .prop-sheet{background:#fff;color:var(--ink);border-radius:18px;max-width:960px;width:100%;padding:28px;box-shadow:var(--shadow-float)}
   .prop-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:16px;border-bottom:2px solid #0F0F10;margin-bottom:20px;flex-wrap:wrap}
-  .prop-brand{background:#0F0F10;padding:10px 16px;border-radius:10px}
   .prop-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
   .prop-tbl th,.prop-tbl td{padding:10px 12px;border:1px solid var(--line);text-align:start}
   .prop-tbl th{background:var(--warm);font-weight:700}
   .prop-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+  /* Scoped print rules: only hide chrome when printing the proposal modal */
   @media print{
-    .site-header,.dest-bar,.site-footer,.calc-hero,.calc-panel,.calc-summary,.u-grid,.load-more-wrap,.quote-bar,.tabbar,.shortlist-bar,.prop-actions{display:none!important}
-    .prop-modal{position:static!important;background:#fff!important;padding:0!important;display:block!important}
-    .prop-sheet{box-shadow:none!important;padding:0!important;max-width:none!important}
+    body.is-printing-proposal .site-header,
+    body.is-printing-proposal .dest-bar,
+    body.is-printing-proposal .site-footer,
+    body.is-printing-proposal .calc-hero,
+    body.is-printing-proposal .calc-panel,
+    body.is-printing-proposal .calc-summary,
+    body.is-printing-proposal .u-grid,
+    body.is-printing-proposal .load-more-wrap,
+    body.is-printing-proposal .quote-bar,
+    body.is-printing-proposal .tabbar,
+    body.is-printing-proposal .shortlist-bar,
+    body.is-printing-proposal .prop-actions{display:none!important}
+    body.is-printing-proposal .prop-modal{position:static!important;background:#fff!important;padding:0!important;display:block!important}
+    body.is-printing-proposal .prop-sheet{box-shadow:none!important;padding:0!important;max-width:none!important}
   }
 </style>
 
@@ -233,12 +258,13 @@ const t = ar
 <div class="container">
   <div class="calc-panel">
     <div class="calc-search-row">
+      <label class="visually-hidden" for="c-q">{t.searchPh}</label>
       <input id="c-q" type="search" placeholder={t.searchPh} autocomplete="off"/>
       <button type="button" id="c-share" class="btn btn-outline btn-sm">{t.shareLink}</button>
     </div>
     <div class="calc-presets">
       {presets.map((pr) => (
-        <button type="button" class="preset-btn" data-preset-dp={pr.dp} data-preset-inst={pr.inst} data-preset-del={pr.del}>{pr.label}</button>
+        <button type="button" class="preset-btn" data-preset-dp={pr.dp} data-preset-inst={pr.inst} data-preset-ready={pr.ready ? '1' : '0'}>{pr.label}</button>
       ))}
     </div>
     <div class="calc-grid">
@@ -286,7 +312,8 @@ const t = ar
         <label for="c-del">{t.deliveryLabel}</label>
         <select id="c-del">
           <option value="">{t.anyDelivery}</option>
-          <option value="2026">{ar ? 'استلام فوري (حتى 2026)' : 'Ready (by 2026)'}</option>
+          <option value="ready">{ar ? 'جاهز للاستلام الفوري' : 'Ready to move'}</option>
+          <option value="2026">{ar ? 'حتى 2026' : 'By 2026'}</option>
           <option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option>
         </select>
       </div>
@@ -314,8 +341,8 @@ const t = ar
     {advisor && (
       <div class="advisor-box">
         <div class="advisor-meta-inputs">
-          <input id="c-client-name" type="text" placeholder={t.clientPh}/>
-          <input id="c-advisor-name" type="text" placeholder={t.advisorPh}/>
+          <input id="c-client-name" type="text" placeholder={t.clientPh} aria-label={t.clientPh}/>
+          <input id="c-advisor-name" type="text" placeholder={t.advisorPh} aria-label={t.advisorPh}/>
         </div>
         <div class="advisor-row">
           <div>
@@ -324,8 +351,9 @@ const t = ar
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
             <button type="button" id="c-csv-tpl" class="btn btn-outline btn-sm">{t.csvSample}</button>
+            <label class="visually-hidden" for="c-csv">{t.csvInputLabel}</label>
             <input id="c-csv" type="file" accept=".csv,.txt" style="font-size:.82rem"/>
-            <span id="c-csv-status" style="font-size:.8rem;font-weight:600;color:var(--ok)"></span>
+            <span id="c-csv-status" role="status"></span>
           </div>
         </div>
       </div>
@@ -343,17 +371,17 @@ const t = ar
   <>
     <div class="quote-bar" id="q-bar">
       <span><b id="q-count">0</b> {t.quoteBarTitle}</span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button type="button" id="q-copy" class="btn btn-primary btn-sm">{t.copyQuote}</button>
         <a id="q-wa" class="btn btn-wa btn-sm" target="_blank" rel="noopener">{t.sendQuote}</a>
         <button type="button" id="q-preview" class="btn btn-ghost-light btn-sm">{t.previewProposal}</button>
         <button type="button" id="q-clear" class="btn btn-ghost-light btn-sm">{t.clearQuote}</button>
       </div>
     </div>
-    <div class="prop-modal" id="prop-modal" role="dialog" aria-modal="true">
+    <div class="prop-modal" id="prop-modal" role="dialog" aria-modal="true" aria-label={t.proposalTitle}>
       <div class="prop-sheet">
         <div class="prop-head">
-          <div class="prop-brand"><img src="/brand/lockup-dark.svg" alt="D.U.E Diligence Real Estate" width="160" height="42"/></div>
+          <img src="/brand/lockup-light.svg" alt="D.U.E Diligence Real Estate" width="175" height="45"/>
           <div id="prop-meta" style="text-align:end;font-size:.85rem;color:var(--muted)"></div>
         </div>
         <div style="overflow-x:auto"><table class="prop-tbl" id="prop-tbl"></table></div>
@@ -371,10 +399,11 @@ const t = ar
 
 <script id="inv-data" type="application/json" set:html={JSON.stringify(units)}></script>
 <script>
-  import { filterAndSortUnits, parseCsvStock, formatMoney, buildClientQuote, type InventoryUnit } from '../lib/calculator';
+  import { filterAndSortUnits, parseCsvStock, formatMoney, buildClientQuote, escapeHtml, safeUrl, type InventoryUnit } from '../lib/calculator';
 
   const ar = document.documentElement.lang === 'ar';
   const advisor = location.pathname.includes('/advisor');
+  if (advisor) document.body.classList.add('is-advisor');
   const basePrefix = ar ? '/ar' : '';
   const waNum = '201110146344';
 
@@ -387,13 +416,19 @@ const t = ar
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
   const getAllUnits = () => [...liveUnits, ...baseUnits];
 
-  // Hydrate initial filters from URL query parameters
+  // Hydrate ALL filters from URL query parameters
   const qs = new URLSearchParams(location.search);
-  const hydrate = (id: string, key: string) => { const v = qs.get(key); const el = $<HTMLInputElement | HTMLSelectElement>(id); if (v && el) el.value = v; };
+  const hydrate = (id: string, key: string) => { const v = qs.get(key); const el = $<HTMLInputElement | HTMLSelectElement>(id); if (v != null && el) el.value = v; };
   hydrate('c-q', 'q'); hydrate('c-dp', 'dp'); hydrate('c-inst', 'inst'); hydrate('c-period', 'period');
-  hydrate('c-price', 'price'); hydrate('c-area', 'area'); hydrate('c-type', 'type'); hydrate('c-beds', 'beds'); hydrate('c-del', 'del');
+  hydrate('c-price', 'price'); hydrate('c-area', 'area'); hydrate('c-type', 'type'); hydrate('c-beds', 'beds');
+  hydrate('c-del', 'del'); hydrate('c-sort', 'sort'); hydrate('c-dev', 'dev');
+  if (qs.has('stretch')) {
+    const strEl = $<HTMLInputElement>('c-stretch');
+    if (strEl) strEl.checked = qs.get('stretch') !== '0';
+  }
 
   function currentCriteria() {
+    const delVal = $<HTMLSelectElement>('c-del')?.value || '';
     return {
       q: $<HTMLInputElement>('c-q')?.value || '',
       dpMax: Number($<HTMLInputElement>('c-dp')?.value) || 0,
@@ -403,11 +438,36 @@ const t = ar
       area: $<HTMLSelectElement>('c-area')?.value || '',
       type: $<HTMLSelectElement>('c-type')?.value || '',
       beds: Number($<HTMLSelectElement>('c-beds')?.value) || 0,
-      deliveryMax: Number($<HTMLSelectElement>('c-del')?.value) || 0,
+      readyOnly: delVal === 'ready',
+      deliveryMax: delVal && delVal !== 'ready' ? Number(delVal) : 0,
       developer: $<HTMLSelectElement>('c-dev')?.value || '',
       stretch: $<HTMLInputElement>('c-stretch')?.checked ?? true,
       sort: ($<HTMLSelectElement>('c-sort')?.value || 'best') as 'best' | 'monthly' | 'dp' | 'price',
     };
+  }
+
+  function syncDynamicDropdowns() {
+    const all = getAllUnits();
+    const areaSel = $<HTMLSelectElement>('c-area');
+    if (areaSel) {
+      const existing = new Set(Array.from(areaSel.options).map((o) => o.value));
+      for (const u of all) {
+        if (u.areaEn && !existing.has(u.areaEn)) {
+          existing.add(u.areaEn);
+          areaSel.add(new Option(ar ? u.areaAr : u.areaEn, u.areaEn));
+        }
+      }
+    }
+    const devSel = $<HTMLSelectElement>('c-dev');
+    if (devSel) {
+      const existing = new Set(Array.from(devSel.options).map((o) => o.value));
+      for (const u of all) {
+        if (u.developer && !existing.has(u.developer)) {
+          existing.add(u.developer);
+          devSel.add(new Option(u.developer, u.developer));
+        }
+      }
+    }
   }
 
   function applyFilters() {
@@ -419,20 +479,20 @@ const t = ar
   function render() {
     const period = $<HTMLSelectElement>('c-period')?.value === 'quarterly' ? 'quarterly' : 'monthly';
     const projCount = new Set(filtered.map((u) => u.projectId)).size;
-    const minMonthly = filtered.length ? Math.min(...filtered.map((u) => u.monthlyEgp)) : 0;
-    const minDp = filtered.length ? Math.min(...filtered.map((u) => u.downPaymentEgp)) : 0;
+    const minMonthly = filtered.length ? Math.min(...filtered.map((u) => u.monthlyEgp)) : null;
+    const minDp = filtered.length ? Math.min(...filtered.map((u) => u.downPaymentEgp)) : null;
 
     const statsEl = $('c-stats');
     if (statsEl) {
       statsEl.innerHTML = ar
         ? `<span class="stat-pill"><b>${filtered.length}</b> وحدة مطابقة</span>
            <span class="stat-pill"><b>${projCount}</b> مشروع</span>
-           ${minDp ? `<span class="stat-pill">أقل مقدم: <b>${formatMoney(minDp, true)}</b></span>` : ''}
-           ${minMonthly ? `<span class="stat-pill">أقل قسط شهري: <b>${formatMoney(minMonthly, true)}</b></span>` : ''}`
+           ${minDp != null ? `<span class="stat-pill">أقل مقدم: <b>${formatMoney(minDp, true)}</b></span>` : ''}
+           ${minMonthly != null ? `<span class="stat-pill">أقل قسط شهري: <b>${formatMoney(minMonthly, true)}</b></span>` : ''}`
         : `<span class="stat-pill"><b>${filtered.length}</b> matching units</span>
            <span class="stat-pill"><b>${projCount}</b> projects</span>
-           ${minDp ? `<span class="stat-pill">Min down payment: <b>${formatMoney(minDp, false)}</b></span>` : ''}
-           ${minMonthly ? `<span class="stat-pill">Min monthly: <b>${formatMoney(minMonthly, false)}</b></span>` : ''}`;
+           ${minDp != null ? `<span class="stat-pill">Min down payment: <b>${formatMoney(minDp, false)}</b></span>` : ''}
+           ${minMonthly != null ? `<span class="stat-pill">Min monthly: <b>${formatMoney(minMonthly, false)}</b></span>` : ''}`;
     }
 
     const gridEl = $('c-grid');
@@ -447,28 +507,36 @@ const t = ar
     }
 
     gridEl.innerHTML = slice.map((u) => {
-      const pName = ar ? u.projectNameAr : u.projectNameEn;
-      const aName = ar ? u.areaAr : u.areaEn;
-      const tName = ar ? u.unitTypeAr : u.unitTypeEn;
+      const pName = escapeHtml(ar ? u.projectNameAr : u.projectNameEn);
+      const aName = escapeHtml(ar ? u.areaAr : u.areaEn);
+      const tName = escapeHtml(ar ? u.unitTypeAr : u.unitTypeEn);
+      const devName = escapeHtml(u.developer);
+      const uidSafe = escapeHtml(u.unitId);
+      const imgSafe = safeUrl(u.img);
+      const fpSafe = safeUrl(u.floorPlanUrl);
       const instVal = period === 'quarterly' ? u.quarterlyEgp : u.monthlyEgp;
       const instLbl = period === 'quarterly' ? (ar ? 'قسط ربع سنوي' : 'Quarterly') : (ar ? 'قسط شهري' : 'Monthly');
       const srcTag = u.source === 'live_stock' ? (ar ? 'مخزون حي' : 'Live Stock') : u.source === 'propertyfinder_unit' ? (ar ? 'وحدة موثّقة' : 'Verified Unit') : (ar ? 'سعر مبدئي' : 'Starting Price');
+      const estTag = u.assumedTerms ? `<span class="est-tag">${ar ? 'خطة تقديرية' : 'Est. plan'}</span>` : '';
+      const rawPName = ar ? u.projectNameAr : u.projectNameEn;
+      const rawAName = ar ? u.areaAr : u.areaEn;
+      const rawTName = ar ? u.unitTypeAr : u.unitTypeEn;
       const waMsg = ar
-        ? `مرحبًا، أريد تفاصيل وحدة (${tName}) في مشروع ${pName} (${aName}) — السعر ${formatMoney(u.priceEgp, true)}، مقدم ${u.downPaymentPct}% (${formatMoney(u.downPaymentEgp, true)})، قسط ${instLbl} ${formatMoney(instVal, true)} على ${u.years} سنوات.`
-        : `Hi, I am interested in a ${tName} at ${pName} (${aName}) — Price ${formatMoney(u.priceEgp, false)}, ${u.downPaymentPct}% down (${formatMoney(u.downPaymentEgp, false)}), ${instLbl} ${formatMoney(instVal, false)} over ${u.years} yrs.`;
+        ? `مرحبًا، أريد تفاصيل وحدة (${rawTName}) في مشروع ${rawPName} (${rawAName}) — السعر ${formatMoney(u.priceEgp, true)}، مقدم ${u.downPaymentPct}% (${formatMoney(u.downPaymentEgp, true)})، ${instLbl} ${formatMoney(instVal, true)} على ${u.years} سنوات.`
+        : `Hi, I am interested in a ${rawTName} at ${rawPName} (${rawAName}) — Price ${formatMoney(u.priceEgp, false)}, ${u.downPaymentPct}% down (${formatMoney(u.downPaymentEgp, false)}), ${instLbl} ${formatMoney(instVal, false)} over ${u.years} yrs.`;
       const waHref = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
-      const projHref = u.projectSlug ? `${basePrefix}/projects/${u.projectSlug}/` : `${basePrefix}/projects/`;
+      const projHref = u.projectSlug ? `${basePrefix}/projects/${encodeURIComponent(u.projectSlug)}/` : `${basePrefix}/projects/`;
       const checked = selectedIds.has(u.unitId) ? 'checked' : '';
 
       return `<article class="ucard">
         <div class="ucard-media">
-          ${u.img ? `<img src="${u.img}" alt="${pName}" loading="lazy"/>` : ''}
+          ${imgSafe ? `<img src="${escapeHtml(imgSafe)}" alt="${pName}" loading="lazy"/>` : ''}
           <span class="ucard-tag">${tName}</span>
-          <span class="ucard-src">${srcTag} · ${u.verifiedAt}</span>
-          ${advisor ? `<label class="u-select"><input type="checkbox" data-pick="${u.unitId}" ${checked}/> ${ar ? 'اختر للعرض' : 'Quote'}</label>` : ''}
+          <span class="ucard-src">${srcTag} · ${escapeHtml(u.verifiedAt)}</span>
+          ${advisor ? `<label class="u-select"><input type="checkbox" data-pick="${uidSafe}" ${checked}/> ${ar ? 'اختر للعرض' : 'Quote'}</label>` : ''}
         </div>
         <div class="ucard-body">
-          <div class="ucard-meta">${aName} · ${u.developer}</div>
+          <div class="ucard-meta">${aName} · ${devName}</div>
           <a class="ucard-title" href="${projHref}">${pName}</a>
           <div class="ucard-specs">
             ${u.bedrooms ? `<span>${u.bedrooms} ${ar ? 'غرف' : 'Beds'}</span>` : ''}
@@ -476,6 +544,7 @@ const t = ar
             <span>${u.downPaymentPct}% ${ar ? 'مقدم' : 'Down'}</span>
             <span>${u.years} ${ar ? 'سنوات' : 'yrs'}</span>
             ${u.deliveryYear ? `<span>${ar ? 'تسليم' : 'Delivery'} ${u.deliveryYear}</span>` : ''}
+            ${estTag}
           </div>
           <div class="ucard-nums">
             <div class="hi"><small>${ar ? 'السعر' : 'Total Price'}</small><strong>${formatMoney(u.priceEgp, ar)}</strong></div>
@@ -485,7 +554,7 @@ const t = ar
           </div>
           <div class="ucard-actions">
             <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener" data-event="click_whatsapp">${ar ? 'واتساب' : 'WhatsApp'}</a>
-            ${u.floorPlanUrl ? `<a class="btn btn-outline" href="${u.floorPlanUrl}" target="_blank" rel="noopener">${ar ? 'المسقط' : 'Floor Plan'}</a>` : `<a class="btn btn-outline" href="${projHref}">${ar ? 'تفاصيل المشروع' : 'Project'}</a>`}
+            ${fpSafe ? `<a class="btn btn-outline" href="${escapeHtml(fpSafe)}" target="_blank" rel="noopener">${ar ? 'المسقط' : 'Floor Plan'}</a>` : `<a class="btn btn-outline" href="${projHref}">${ar ? 'تفاصيل المشروع' : 'Project'}</a>`}
           </div>
         </div>
       </article>`;
@@ -506,6 +575,10 @@ const t = ar
   }
 
   function getSelectedPicks() {
+    const validIds = new Set(getAllUnits().map((u) => u.unitId));
+    for (const id of [...selectedIds]) {
+      if (!validIds.has(id)) selectedIds.delete(id);
+    }
     return getAllUnits().filter((u) => selectedIds.has(u.unitId));
   }
 
@@ -519,12 +592,18 @@ const t = ar
 
   function updateQuoteBar() {
     if (!advisor) return;
+    const picks = getSelectedPicks();
     const bar = $('q-bar');
     const cnt = $('q-count');
     const wa = $<HTMLAnchorElement>('q-wa');
-    if (cnt) cnt.textContent = String(selectedIds.size);
-    bar?.classList.toggle('is-on', selectedIds.size > 0);
-    if (wa && selectedIds.size > 0) wa.href = `https://wa.me/?text=${encodeURIComponent(currentQuoteText())}`;
+    if (cnt) cnt.textContent = String(picks.length);
+    bar?.classList.toggle('is-on', picks.length > 0);
+    if (wa && picks.length > 0) wa.href = `https://wa.me/?text=${encodeURIComponent(currentQuoteText())}`;
+  }
+
+  function closeProposalModal() {
+    $('prop-modal')?.classList.remove('is-open');
+    document.body.classList.remove('is-printing-proposal');
   }
 
   function openProposalModal() {
@@ -533,8 +612,8 @@ const t = ar
     const modal = $('prop-modal');
     const tbl = $('prop-tbl');
     const meta = $('prop-meta');
-    const client = $<HTMLInputElement>('c-client-name')?.value.trim();
-    const adv = $<HTMLInputElement>('c-advisor-name')?.value.trim();
+    const client = escapeHtml($<HTMLInputElement>('c-client-name')?.value.trim() || '');
+    const adv = escapeHtml($<HTMLInputElement>('c-advisor-name')?.value.trim() || '');
     if (meta) {
       meta.innerHTML = [
         client ? `<div><b>${ar ? 'العميل:' : 'Client:'}</b> ${client}</div>` : '',
@@ -547,35 +626,42 @@ const t = ar
         ? ['المشروع', 'المنطقة', 'المطور', 'الوحدة / المساحة', 'السعر', 'المقدم', 'القسط الشهري', 'السنوات', 'التسليم']
         : ['Project', 'Area', 'Developer', 'Unit / Size', 'Price', 'Down Payment', 'Monthly', 'Years', 'Delivery'];
       tbl.innerHTML = `<thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${picks.map((u) => `<tr>
-        <td><b>${ar ? u.projectNameAr : u.projectNameEn}</b></td>
-        <td>${ar ? u.areaAr : u.areaEn}</td>
-        <td>${u.developer}</td>
-        <td>${ar ? u.unitTypeAr : u.unitTypeEn}${u.areaSqm ? ` · ${u.areaSqm}m²` : ''}${u.bedrooms ? ` · ${u.bedrooms}BR` : ''}</td>
+        <td><b>${escapeHtml(ar ? u.projectNameAr : u.projectNameEn)}</b></td>
+        <td>${escapeHtml(ar ? u.areaAr : u.areaEn)}</td>
+        <td>${escapeHtml(u.developer)}</td>
+        <td>${escapeHtml(ar ? u.unitTypeAr : u.unitTypeEn)}${u.areaSqm ? ` · ${u.areaSqm}m²` : ''}${u.bedrooms ? ` · ${u.bedrooms}BR` : ''}</td>
         <td><b>${formatMoney(u.priceEgp, ar)}</b></td>
-        <td>${u.downPaymentPct}% (${formatMoney(u.downPaymentEgp, ar)})</td>
+        <td>${u.downPaymentPct}% (${formatMoney(u.downPaymentEgp, ar)})${u.assumedTerms ? (ar ? ' *تقديري' : ' *est.') : ''}</td>
         <td><b>${formatMoney(u.monthlyEgp, ar)}</b></td>
         <td>${u.years}</td>
         <td>${u.deliveryYear ?? '—'}</td>
       </tr>`).join('')}</tbody>`;
     }
     modal?.classList.add('is-open');
+    document.body.classList.add('is-printing-proposal');
+    $('prop-close-btn')?.focus();
   }
+
+  const clearPresetActive = () => document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('is-on'));
 
   ['c-q', 'c-dp', 'c-inst', 'c-period', 'c-price', 'c-area', 'c-type', 'c-beds', 'c-del', 'c-stretch', 'c-sort', 'c-dev']
     .map((id) => $(id))
     .filter(Boolean)
-    .forEach((el) => el!.addEventListener(el!.tagName === 'INPUT' && ((el as HTMLInputElement).type === 'number' || (el as HTMLInputElement).type === 'search') ? 'input' : 'change', applyFilters));
+    .forEach((el) => el!.addEventListener(el!.tagName === 'INPUT' && ((el as HTMLInputElement).type === 'number' || (el as HTMLInputElement).type === 'search') ? 'input' : 'change', () => {
+      clearPresetActive();
+      applyFilters();
+    }));
 
   document.querySelectorAll<HTMLButtonElement>('[data-preset-dp]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('is-on'));
+      clearPresetActive();
       btn.classList.add('is-on');
       const dp = $<HTMLInputElement>('c-dp');
       const inst = $<HTMLInputElement>('c-inst');
       const del = $<HTMLSelectElement>('c-del');
       if (dp) dp.value = Number(btn.dataset.presetDp) ? btn.dataset.presetDp! : '';
       if (inst) inst.value = Number(btn.dataset.presetInst) ? btn.dataset.presetInst! : '';
-      if (del) del.value = btn.dataset.presetDel || '';
+      if (del) del.value = btn.dataset.presetReady === '1' ? 'ready' : '';
       applyFilters();
     });
   });
@@ -588,7 +674,7 @@ const t = ar
     const per = $<HTMLSelectElement>('c-period'); if (per) per.value = 'monthly';
     const srt = $<HTMLSelectElement>('c-sort'); if (srt) srt.value = 'best';
     const str = $<HTMLInputElement>('c-stretch'); if (str) str.checked = true;
-    document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('is-on'));
+    clearPresetActive();
     applyFilters();
   });
 
@@ -604,7 +690,11 @@ const t = ar
     if (c.area) u.searchParams.set('area', c.area);
     if (c.type) u.searchParams.set('type', c.type);
     if (c.beds) u.searchParams.set('beds', String(c.beds));
-    if (c.deliveryMax) u.searchParams.set('del', String(c.deliveryMax));
+    if (c.readyOnly) u.searchParams.set('del', 'ready');
+    else if (c.deliveryMax) u.searchParams.set('del', String(c.deliveryMax));
+    if (c.developer) u.searchParams.set('dev', c.developer);
+    if (!c.stretch) u.searchParams.set('stretch', '0');
+    if (c.sort !== 'best') u.searchParams.set('sort', c.sort);
     try {
       await navigator.clipboard.writeText(u.href);
       const b = $('c-share')!;
@@ -627,8 +717,11 @@ const t = ar
       } catch {}
     });
     $('q-preview')?.addEventListener('click', openProposalModal);
-    $('prop-print-btn')?.addEventListener('click', () => window.print());
-    $('prop-close-btn')?.addEventListener('click', () => $('prop-modal')?.classList.remove('is-open'));
+    $('prop-print-btn')?.addEventListener('click', () => { document.body.classList.add('is-printing-proposal'); window.print(); });
+    $('prop-close-btn')?.addEventListener('click', closeProposalModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && $('prop-modal')?.classList.contains('is-open')) closeProposalModal();
+    });
     $('q-clear')?.addEventListener('click', () => { selectedIds.clear(); updateQuoteBar(); render(); });
     $('c-client-name')?.addEventListener('input', updateQuoteBar);
     $('c-advisor-name')?.addEventListener('input', updateQuoteBar);
@@ -645,11 +738,22 @@ const t = ar
     $('c-csv')?.addEventListener('change', async (e) => {
       const file = (e.target as HTMLInputElement).files?.[0];
       if (!file) return;
-      const imported = parseCsvStock(await file.text());
-      liveUnits = imported;
+      const res = parseCsvStock(await file.text());
       const st = $('c-csv-status');
-      if (st) st.textContent = ar ? `تم استيراد ${imported.length} وحدة حية ✓` : `Imported ${imported.length} live units ✓`;
+      liveUnits = res.units;
+      syncDynamicDropdowns();
+      updateQuoteBar();
       applyFilters();
+      if (st) {
+        if (res.error) {
+          st.className = 'csv-status-err';
+          st.textContent = ar ? `فشل الاستيراد: ${res.error}` : `Import error: ${res.error}`;
+        } else {
+          st.className = 'csv-status-ok';
+          const skipNote = res.skipped ? (ar ? ` (تم تجاهل ${res.skipped} صفوف غير صالحة)` : ` (${res.skipped} invalid skipped)`) : '';
+          st.textContent = ar ? `تم استيراد ${res.units.length} وحدة حية ✓${skipNote}` : `Imported ${res.units.length} live units ✓${skipNote}`;
+        }
+      }
     });
   }
 

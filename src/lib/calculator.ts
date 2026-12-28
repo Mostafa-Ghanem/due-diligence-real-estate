@@ -20,6 +20,7 @@ export interface InventoryUnit {
   quarterlyEgp: number;
   deliveryYear: number | null;
   statusCode: string;
+  assumedTerms?: boolean;
   source: string;
   verifiedAt: string;
   floorPlanUrl: string | null;
@@ -36,10 +37,50 @@ export interface FilterCriteria {
   type?: string;
   beds?: number;
   deliveryMax?: number;
+  readyOnly?: boolean;
+  includeSoldOut?: boolean;
   developer?: string;
   sourceFilter?: '' | 'live_stock' | 'propertyfinder_unit';
   stretch?: boolean;
   sort?: 'best' | 'monthly' | 'dp' | 'price';
+}
+
+export interface CsvImportResult {
+  units: InventoryUnit[];
+  skipped: number;
+  error: string | null;
+}
+
+export function escapeHtml(s: unknown): string {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function safeUrl(u: unknown): string | null {
+  const s = String(u ?? '').trim();
+  if (!s) return null;
+  if (s.startsWith('/') && !s.startsWith('//')) return s;
+  if (/^https?:\/\//i.test(s)) return s;
+  return null;
+}
+
+export function normalizeDigits(s: unknown): string {
+  return String(s ?? '').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+}
+
+export function parseNumericValue(raw: unknown): number | null {
+  const s = normalizeDigits(raw).trim();
+  if (!s) return null;
+  const m = s.match(/(-?[\d][\d,.]*)\s*(m\b|million|مليون)?/i);
+  if (!m) return null;
+  let n = parseFloat(m[1]!.replace(/,/g, ''));
+  if (!Number.isFinite(n)) return null;
+  if (m[2]) n *= 1_000_000;
+  return n;
 }
 
 export function calcSchedule(priceEgp: number, dpPct: number, years: number) {
@@ -50,16 +91,34 @@ export function calcSchedule(priceEgp: number, dpPct: number, years: number) {
   const financed = Math.max(0, safePrice - downPaymentEgp);
   const monthlyEgp = Math.round(financed / (safeYears * 12));
   const quarterlyEgp = Math.round(monthlyEgp * 3);
-  return { downPaymentEgp, monthlyEgp, quarterlyEgp };
+  return { downPaymentEgp, monthlyEgp, quarterlyEgp, dpPct: safeDpPct, years: safeYears };
 }
 
 export function normText(s: string): string {
-  return String(s ?? '')
+  return normalizeDigits(s)
     .toLowerCase()
     .replace(/[أإآ]/g, 'ا')
     .replace(/ة/g, 'ه')
     .replace(/ى/g, 'ي')
     .trim();
+}
+
+const AREA_ALIASES: [RegExp, string, string][] = [
+  [/new\s*cairo|القاهرة\s*الجديد|التجمع|المستقبل|mostakbal|shorouk|الشروق/i, 'New Cairo', 'القاهرة الجديدة'],
+  [/new\s*capital|العاصم[ةه]\s*الاداري/i, 'New Capital City', 'العاصمة الإدارية'],
+  [/north\s*coast|الساحل\s*الشمالي|رأس\s*الحكم|راس\s*الحكم|العلمين/i, 'North Coast', 'الساحل الشمالي'],
+  [/zayed|زايد/i, 'Sheikh Zayed', 'الشيخ زايد'],
+  [/october|اكتوبر|أكتوبر/i, '6th of October City', 'السادس من أكتوبر'],
+  [/sokhna|السخن[ةه]/i, 'Ain Sokhna', 'العين السخنة'],
+];
+
+export function normalizeArea(raw: string): { en: string; ar: string } {
+  const s = String(raw || '').trim();
+  if (!s) return { en: 'Egypt', ar: 'مصر' };
+  for (const [re, en, ar] of AREA_ALIASES) {
+    if (re.test(s)) return { en, ar };
+  }
+  return { en: s, ar: s };
 }
 
 export function filterAndSortUnits(units: InventoryUnit[], f: FilterCriteria): InventoryUnit[] {
@@ -69,6 +128,8 @@ export function filterAndSortUnits(units: InventoryUnit[], f: FilterCriteria): I
   const period = f.period === 'quarterly' ? 'quarterly' : 'monthly';
 
   const out = units.filter((u) => {
+    if (!f.includeSoldOut && u.statusCode === 'sold-out') return false;
+    if (f.readyOnly && u.statusCode !== 'ready') return false;
     if (qWords.length) {
       const hay = normText(`${u.projectNameEn} ${u.projectNameAr} ${u.developer} ${u.areaEn} ${u.areaAr} ${u.unitTypeEn} ${u.unitTypeAr}`);
       if (!qWords.every((w) => hay.includes(w))) return false;
@@ -80,7 +141,7 @@ export function filterAndSortUnits(units: InventoryUnit[], f: FilterCriteria): I
     if (f.beds && (u.bedrooms == null || u.bedrooms < f.beds)) return false;
     if (f.deliveryMax && (!u.deliveryYear || u.deliveryYear > f.deliveryMax)) return false;
     if (f.priceMax && f.priceMax > 0 && u.priceEgp > f.priceMax * mult) return false;
-    if (f.dpMax && f.dpMax > 0 && u.downPaymentEgp > f.dpMax * mult) return false;
+    if (f.dpMax != null && f.dpMax > 0 && u.downPaymentEgp > f.dpMax * mult) return false;
     if (f.instMax && f.instMax > 0) {
       const val = period === 'quarterly' ? u.quarterlyEgp : u.monthlyEgp;
       if (val > f.instMax * mult) return false;
@@ -99,85 +160,179 @@ export function filterAndSortUnits(units: InventoryUnit[], f: FilterCriteria): I
   return out;
 }
 
-/** RFC-4180 aware CSV line splitter supporting quoted fields with commas (e.g. "14,500,000"). */
-export function splitCsvLine(line: string): string[] {
-  const res: string[] = [];
+/** Full RFC-4180 CSV parser supporting multiline quoted fields, CRLF/LF/CR, escaped quotes, and BOM. */
+export function parseCsvRows(csvText: string): string[][] {
+  const text = String(csvText || '').replace(/^\uFEFF/, '');
+  const rows: string[][] = [];
+  let row: string[] = [];
   let cur = '';
   let inQ = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
-    if (ch === '"') {
-      if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
-      else inQ = !inQ;
-    } else if (ch === ',' && !inQ) {
-      res.push(cur.trim());
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]!;
+    if (inQ) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cur += '"'; i++; }
+        else inQ = false;
+      } else {
+        cur += ch;
+      }
+    } else if (ch === '"') {
+      inQ = true;
+    } else if (ch === ',') {
+      row.push(cur.trim());
+      cur = '';
+    } else if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cur.trim());
+      if (row.some((cell) => cell !== '')) rows.push(row);
+      row = [];
       cur = '';
     } else {
       cur += ch;
     }
   }
-  res.push(cur.trim());
-  return res;
+  row.push(cur.trim());
+  if (row.some((cell) => cell !== '')) rows.push(row);
+  return rows;
 }
 
-export function parseCsvStock(csvText: string, today = new Date().toISOString().slice(0, 10)): InventoryUnit[] {
-  const lines = String(csvText || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  if (lines.length < 2) return [];
-  const hdr = splitCsvLine(lines[0]!).map((h) => h.toLowerCase());
-  const col = (...keys: string[]) => hdr.findIndex((h) => keys.some((k) => h.includes(k)));
-  const iProj = col('project', 'المشروع', 'compound');
-  const iDev = col('dev', 'المطور');
-  const iArea = col('area', 'المنطقة', 'location');
-  const iType = col('type', 'النوع', 'unit');
-  const iBeds = col('bed', 'غرف');
-  const iSqm = col('sqm', 'مساحة', 'size');
-  const iPrice = col('price', 'السعر');
-  const iDp = col('dp', 'down', 'مقدم');
-  const iYrs = col('year', 'سنوات', 'term');
-  const iDel = col('deliv', 'تسليم');
+export function splitCsvLine(line: string): string[] {
+  return parseCsvRows(line)[0] ?? [];
+}
 
+function findCol(headers: string[], exactAliases: string[], includePatterns: RegExp[], excludePatterns: RegExp[] = []): number {
+  const normH = headers.map((h) => normText(h).replace(/[_-]+/g, ' '));
+  // 1) Exact match first
+  for (const alias of exactAliases) {
+    const a = normText(alias).replace(/[_-]+/g, ' ');
+    const idx = normH.findIndex((h) => h === a);
+    if (idx >= 0) return idx;
+  }
+  // 2) Guarded pattern match
+  for (const pat of includePatterns) {
+    const idx = normH.findIndex((h) => pat.test(h) && !excludePatterns.some((ex) => ex.test(h)));
+    if (idx >= 0) return idx;
+  }
+  return -1;
+}
+
+let importBatchSeq = 0;
+
+export function parseCsvStock(csvText: string, today = new Date().toISOString().slice(0, 10)): CsvImportResult {
+  const rows = parseCsvRows(csvText);
+  if (rows.length < 2) {
+    return { units: [], skipped: 0, error: 'CSV must contain a header row and at least one data row.' };
+  }
+  const hdr = rows[0]!;
+  const iProj = findCol(hdr, ['project', 'project name', 'compound', 'المشروع', 'اسم المشروع'], [/project|compound|مشروع/]);
+  const iDev = findCol(hdr, ['developer', 'dev', 'المطور', 'الشركة المطورة'], [/developer|\bdev\b|مطور/]);
+  const iArea = findCol(hdr, ['area', 'location', 'city', 'المنطقه', 'الموقع'], [/\barea\b|location|city|منطق|موقع/], [/sqm|m2|size|مساح|unit/]);
+  const iType = findCol(hdr, ['type', 'unit type', 'property type', 'النوع', 'نوع الوحده'], [/\btype\b|نوع/], [/price|سعر/]);
+  const iBeds = findCol(hdr, ['bedrooms', 'beds', 'br', 'غرف', 'عدد الغرف'], [/bed|غرف/]);
+  const iSqm = findCol(hdr, ['sqm', 'area sqm', 'bua', 'size', 'المساحه', 'مساحه'], [/sqm|bua|size|m2|مساح/], [/price|per|سعر/]);
+  const iPrice = findCol(hdr, ['price', 'total price', 'unit price', 'السعر', 'سعر الوحده', 'اجمالي السعر'], [/price|سعر/], [/per\s*sqm|per\s*m|meter|متر|down|مقدم/]);
+  const iDp = findCol(hdr, ['dp pct', 'dp', 'down payment', 'down payment pct', 'المقدم', 'نسبه المقدم'], [/\bdp\b|down\s*payment|مقدم/]);
+  const iYrs = findCol(hdr, ['years', 'installment years', 'term', 'سنوات', 'سنوات التقسيط'], [/year|term|سنوات|سنه/], [/deliv|handover|تسليم/]);
+  const iDel = findCol(hdr, ['delivery', 'delivery year', 'handover', 'التسليم', 'سنه التسليم'], [/deliv|handover|تسليم/]);
+
+  if (iPrice < 0) {
+    return { units: [], skipped: rows.length - 1, error: 'Missing required price column (e.g. price / total_price / السعر).' };
+  }
+
+  const batchId = `${Date.now().toString(36)}-${++importBatchSeq}`;
   const out: InventoryUnit[] = [];
-  for (let i = 1; i < lines.length; i++) {
-    const r = splitCsvLine(lines[i]!);
-    const price = Number(String(iPrice >= 0 ? r[iPrice] : '').replace(/[^0-9.]/g, ''));
-    if (!price || price < 300_000) continue;
-    const dpPct = Number(String(iDp >= 0 ? r[iDp] : '').replace(/[^0-9.]/g, '')) || 10;
-    const years = Number(String(iYrs >= 0 ? r[iYrs] : '').replace(/[^0-9.]/g, '')) || 8;
+  let skipped = 0;
+
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i]!;
+    const price = parseNumericValue(r[iPrice]);
+    if (price == null || price < 300_000) {
+      skipped++;
+      continue;
+    }
+
+    // Down payment: preserve explicit 0%, detect EGP amount (>100), default to 10% only when blank/invalid
+    const dpRaw = iDp >= 0 ? normalizeDigits(r[iDp] ?? '').trim() : '';
+    let dpPct = 10;
+    let assumedDp = false;
+    if (dpRaw === '') {
+      assumedDp = true;
+    } else {
+      const parsedDp = parseNumericValue(dpRaw);
+      if (parsedDp == null || parsedDp < 0) {
+        assumedDp = true;
+      } else if (parsedDp > 100) {
+        // Treated as EGP amount only if <= price; otherwise invalid row
+        if (parsedDp > price) { skipped++; continue; }
+        dpPct = Math.round((parsedDp / price) * 1000) / 10;
+      } else {
+        dpPct = parsedDp;
+      }
+    }
+
+    // Installment years: default to 8 only when blank/invalid; reject unrealistic years (>25)
+    const yrsRaw = iYrs >= 0 ? normalizeDigits(r[iYrs] ?? '').trim() : '';
+    let years = 8;
+    let assumedYrs = false;
+    if (yrsRaw === '') {
+      assumedYrs = true;
+    } else {
+      const parsedYrs = parseNumericValue(yrsRaw);
+      if (parsedYrs == null || parsedYrs < 1 || parsedYrs > 25) {
+        assumedYrs = true;
+      } else {
+        years = Math.round(parsedYrs);
+      }
+    }
+
     const sched = calcSchedule(price, dpPct, years);
     const pName = (iProj >= 0 && r[iProj]) || `Live Unit ${i}`;
+    const areaObj = normalizeArea(iArea >= 0 ? r[iArea] || '' : '');
+    const bedsVal = iBeds >= 0 ? parseNumericValue(r[iBeds]) : null;
+    const sqmVal = iSqm >= 0 ? parseNumericValue(r[iSqm]) : null;
+    const delVal = iDel >= 0 ? parseNumericValue(r[iDel]) : null;
+    const unitType = (iType >= 0 && r[iType]) || 'Unit';
+
     out.push({
-      unitId: `LIVE-${i}`,
-      projectId: `LIVE-${i}`,
+      unitId: `LIVE-${batchId}-${i}`,
+      projectId: `LIVE-${batchId}-${i}`,
       projectSlug: '',
       projectNameEn: pName,
       projectNameAr: pName,
       developer: (iDev >= 0 && r[iDev]) || 'Developer',
-      areaEn: (iArea >= 0 && r[iArea]) || 'Egypt',
-      areaAr: (iArea >= 0 && r[iArea]) || 'مصر',
-      unitTypeEn: (iType >= 0 && r[iType]) || 'Unit',
-      unitTypeAr: (iType >= 0 && r[iType]) || 'وحدة',
-      bedrooms: iBeds >= 0 && Number(r[iBeds]) > 0 ? Number(r[iBeds]) : null,
+      areaEn: areaObj.en,
+      areaAr: areaObj.ar,
+      unitTypeEn: unitType,
+      unitTypeAr: unitType,
+      bedrooms: bedsVal != null && bedsVal > 0 ? Math.round(bedsVal) : null,
       bathrooms: null,
-      areaSqm: iSqm >= 0 && Number(r[iSqm]) > 0 ? Math.round(Number(r[iSqm])) : null,
+      areaSqm: sqmVal != null && sqmVal > 0 ? Math.round(sqmVal) : null,
       priceEgp: Math.round(price),
-      downPaymentPct: dpPct,
+      downPaymentPct: sched.dpPct,
       downPaymentEgp: sched.downPaymentEgp,
-      years,
+      years: sched.years,
       monthlyEgp: sched.monthlyEgp,
       quarterlyEgp: sched.quarterlyEgp,
-      deliveryYear: iDel >= 0 && Number(r[iDel]) >= 2024 ? Number(r[iDel]) : null,
+      deliveryYear: delVal != null && delVal >= 2024 && delVal <= 2040 ? Math.round(delVal) : null,
       statusCode: 'selling',
+      assumedTerms: assumedDp || assumedYrs,
       source: 'live_stock',
       verifiedAt: today,
       floorPlanUrl: null,
       img: null,
     });
   }
-  return out;
+
+  if (out.length === 0) {
+    return { units: [], skipped, error: 'No valid units imported (prices must be >= EGP 300,000).' };
+  }
+  return { units: out, skipped, error: null };
 }
 
-export function formatMoney(n: number, ar: boolean): string {
-  if (!n) return '—';
+export function formatMoney(n: number | null | undefined, ar: boolean): string {
+  if (n == null || !Number.isFinite(n)) return '—';
+  if (n === 0) return ar ? '0 ج.م' : 'EGP 0';
   if (n >= 1e6) {
     const v = Math.round((n / 1e6) * 100) / 100;
     return ar ? `${v} مليون ج.م` : `EGP ${v}M`;
@@ -193,11 +348,12 @@ export function buildClientQuote(picks: InventoryUnit[], opts: { ar: boolean; cl
   const head = ar
     ? `${greet}*عرض ترشيحات عقارية — D.U.E Diligence Real Estate*\n`
     : `${greet}*Curated Property Shortlist — D.U.E Diligence Real Estate*\n`;
-  const lines = picks.map((u, i) =>
-    ar
-      ? `\n${i + 1}) *${u.projectNameAr}* (${u.areaAr} — ${u.developer})\n• الوحدة: ${u.unitTypeAr}${u.areaSqm ? ` — ${u.areaSqm} م²` : ''}${u.bedrooms ? ` — ${u.bedrooms} غرف` : ''}\n• السعر: ${formatMoney(u.priceEgp, true)}\n• المقدم (${u.downPaymentPct}%): ${formatMoney(u.downPaymentEgp, true)}\n• القسط الشهري: ${formatMoney(u.monthlyEgp, true)} (أو ${formatMoney(u.quarterlyEgp, true)} ربع سنوي) على ${u.years} سنوات${u.deliveryYear ? `\n• التسليم: ${u.deliveryYear}` : ''}`
-      : `\n${i + 1}) *${u.projectNameEn}* (${u.areaEn} — ${u.developer})\n• Unit: ${u.unitTypeEn}${u.areaSqm ? ` — ${u.areaSqm} m²` : ''}${u.bedrooms ? ` — ${u.bedrooms} Beds` : ''}\n• Price: ${formatMoney(u.priceEgp, false)}\n• Down payment (${u.downPaymentPct}%): ${formatMoney(u.downPaymentEgp, false)}\n• Monthly: ${formatMoney(u.monthlyEgp, false)} (${formatMoney(u.quarterlyEgp, false)} quarterly) over ${u.years} yrs${u.deliveryYear ? `\n• Delivery: ${u.deliveryYear}` : ''}`
-  );
+  const lines = picks.map((u, i) => {
+    const estNote = u.assumedTerms ? (ar ? ' (تقديري)' : ' (est.)') : '';
+    return ar
+      ? `\n${i + 1}) *${u.projectNameAr}* (${u.areaAr} — ${u.developer})\n• الوحدة: ${u.unitTypeAr}${u.areaSqm ? ` — ${u.areaSqm} م²` : ''}${u.bedrooms ? ` — ${u.bedrooms} غرف` : ''}\n• السعر: ${formatMoney(u.priceEgp, true)}\n• المقدم (${u.downPaymentPct}%${estNote}): ${formatMoney(u.downPaymentEgp, true)}\n• القسط الشهري: ${formatMoney(u.monthlyEgp, true)} (أو ${formatMoney(u.quarterlyEgp, true)} ربع سنوي) على ${u.years} سنوات${estNote}${u.deliveryYear ? `\n• التسليم: ${u.deliveryYear}` : ''}`
+      : `\n${i + 1}) *${u.projectNameEn}* (${u.areaEn} — ${u.developer})\n• Unit: ${u.unitTypeEn}${u.areaSqm ? ` — ${u.areaSqm} m²` : ''}${u.bedrooms ? ` — ${u.bedrooms} Beds` : ''}\n• Price: ${formatMoney(u.priceEgp, false)}\n• Down payment (${u.downPaymentPct}%${estNote}): ${formatMoney(u.downPaymentEgp, false)}\n• Monthly: ${formatMoney(u.monthlyEgp, false)} (${formatMoney(u.quarterlyEgp, false)} quarterly) over ${u.years} yrs${estNote}${u.deliveryYear ? `\n• Delivery: ${u.deliveryYear}` : ''}`;
+  });
   const foot = advisorName
     ? (ar ? `\n\nمستشارك العقاري: ${advisorName} — D.U.E Diligence` : `\n\nYour advisor: ${advisorName} — D.U.E Diligence`)
     : '';

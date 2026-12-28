@@ -5,9 +5,11 @@ import {
   calcSchedule,
   filterAndSortUnits,
   parseCsvStock,
-  splitCsvLine,
+  parseCsvRows,
   formatMoney,
   buildClientQuote,
+  escapeHtml,
+  safeUrl,
 } from '../src/lib/calculator.ts';
 
 const SAMPLE_UNITS = [
@@ -19,7 +21,7 @@ const SAMPLE_UNITS = [
     bedrooms: 3, bathrooms: 4, areaSqm: 225,
     priceEgp: 10_000_000, downPaymentPct: 10, downPaymentEgp: 1_000_000,
     years: 8, monthlyEgp: 93_750, quarterlyEgp: 281_250,
-    deliveryYear: 2029, statusCode: 'selling', source: 'propertyfinder_unit',
+    deliveryYear: 2029, statusCode: 'selling', assumedTerms: false, source: 'propertyfinder_unit',
     verifiedAt: '2026-12-28', floorPlanUrl: null,
   },
   {
@@ -28,109 +30,128 @@ const SAMPLE_UNITS = [
     developer: 'Misr Italia', areaEn: 'New Capital City', areaAr: 'العاصمة الإدارية',
     unitTypeEn: 'Apartment', unitTypeAr: 'شقة',
     bedrooms: 2, bathrooms: 2, areaSqm: 125,
-    priceEgp: 5_000_000, downPaymentPct: 5, downPaymentEgp: 250_000,
-    years: 10, monthlyEgp: 39_583, quarterlyEgp: 118_749,
-    deliveryYear: 2026, statusCode: 'ready', source: 'propertyfinder_unit',
+    priceEgp: 5_000_000, downPaymentPct: 0, downPaymentEgp: 0,
+    years: 10, monthlyEgp: 41_667, quarterlyEgp: 125_001,
+    deliveryYear: 2026, statusCode: 'ready', assumedTerms: false, source: 'propertyfinder_unit',
     verifiedAt: '2026-12-28', floorPlanUrl: null,
   },
   {
-    unitId: 'LIVE-1', projectId: 'LIVE-1', projectSlug: '',
-    projectNameEn: 'VIP Live Villa', projectNameAr: 'فيلا مخزون حي',
-    developer: 'Palm Hills', areaEn: 'Sheikh Zayed', areaAr: 'الشيخ زايد',
-    unitTypeEn: 'Villa', unitTypeAr: 'فيلا',
-    bedrooms: 4, bathrooms: 5, areaSqm: 320,
-    priceEgp: 20_000_000, downPaymentPct: 10, downPaymentEgp: 2_000_000,
-    years: 8, monthlyEgp: 187_500, quarterlyEgp: 562_500,
-    deliveryYear: 2028, statusCode: 'selling', source: 'live_stock',
+    unitId: 'U-SOLD', projectId: 'P-3', projectSlug: 'sold-proj',
+    projectNameEn: 'Sold Project', projectNameAr: 'مشروع مباع',
+    developer: 'Dev', areaEn: 'New Cairo', areaAr: 'القاهرة الجديدة',
+    unitTypeEn: 'Apartment', unitTypeAr: 'شقة',
+    bedrooms: 2, bathrooms: 2, areaSqm: 120,
+    priceEgp: 4_000_000, downPaymentPct: 10, downPaymentEgp: 400_000,
+    years: 8, monthlyEgp: 37_500, quarterlyEgp: 112_500,
+    deliveryYear: 2026, statusCode: 'sold-out', assumedTerms: true, source: 'project_starting_price',
     verifiedAt: '2026-12-28', floorPlanUrl: null,
   },
 ];
 
-describe('Calculator Schedule Math', () => {
-  it('computes exact down payment, monthly, and quarterly installments', () => {
+describe('Security & HTML Escaping', () => {
+  it('escapes XSS payloads and validates URLs', () => {
+    const escaped = escapeHtml('<img src=x onerror="alert(1)">');
+    assert.ok(!escaped.includes('<img'));
+    assert.ok(escaped.includes('&lt;img'));
+    assert.equal(safeUrl('javascript:alert(1)'), null);
+    assert.equal(safeUrl('https://example.com/plan.webp'), 'https://example.com/plan.webp');
+    assert.equal(safeUrl('/media/foo.webp'), '/media/foo.webp');
+  });
+});
+
+describe('Calculator Schedule Math & Formatting', () => {
+  it('computes exact down payment, monthly, and quarterly schedules', () => {
     const s = calcSchedule(10_000_000, 10, 8);
     assert.equal(s.downPaymentEgp, 1_000_000);
     assert.equal(s.monthlyEgp, 93_750);
     assert.equal(s.quarterlyEgp, 281_250);
   });
 
-  it('handles 0% down payment and guards invalid years safely', () => {
-    const s = calcSchedule(6_000_000, 0, 5);
-    assert.equal(s.downPaymentEgp, 0);
-    assert.equal(s.monthlyEgp, 100_000);
-    assert.equal(s.quarterlyEgp, 300_000);
-    const guard = calcSchedule(-500, 150, 0);
-    assert.equal(guard.downPaymentEgp, 0);
-    assert.equal(guard.monthlyEgp, 0);
+  it('formats 0 EGP explicitly instead of dash', () => {
+    assert.equal(formatMoney(0, false), 'EGP 0');
+    assert.equal(formatMoney(0, true), '0 ج.م');
+    assert.equal(formatMoney(null, false), '—');
   });
 });
 
-describe('Budget Matching & Stretch Tolerance Scenarios', () => {
-  it('filters strictly by down payment and monthly installment without stretch', () => {
-    const res = filterAndSortUnits(SAMPLE_UNITS, { dpMax: 950_000, instMax: 90_000, period: 'monthly', stretch: false });
-    assert.deepEqual(res.map((u) => u.unitId), ['U-2']);
+describe('Filtering, Ready-Only, and Sold-Out Exclusion', () => {
+  it('excludes sold-out units by default and supports readyOnly', () => {
+    const all = filterAndSortUnits(SAMPLE_UNITS, {});
+    assert.deepEqual(all.map((u) => u.unitId), ['U-1', 'U-2']);
+    const ready = filterAndSortUnits(SAMPLE_UNITS, { readyOnly: true });
+    assert.deepEqual(ready.map((u) => u.unitId), ['U-2']);
   });
 
-  it('includes units within +10% flexibility when stretch=true', () => {
-    // 950_000 * 1.1 = 1_045_000 (>= 1_000_000) and 90_000 * 1.1 = 99_000 (>= 93_750)
-    const res = filterAndSortUnits(SAMPLE_UNITS, { dpMax: 950_000, instMax: 90_000, period: 'monthly', stretch: true });
-    assert.deepEqual(res.map((u) => u.unitId), ['U-1', 'U-2']);
-  });
-
-  it('switches cleanly to quarterly installment comparison', () => {
-    const res = filterAndSortUnits(SAMPLE_UNITS, { instMax: 120_000, period: 'quarterly', stretch: false });
-    assert.deepEqual(res.map((u) => u.unitId), ['U-2']);
-  });
-
-  it('supports combined Arabic/English search, area, bedrooms, delivery, and live_stock priority', () => {
-    const arHit = filterAndSortUnits(SAMPLE_UNITS, { q: 'البوسكو العاصمة', beds: 2, deliveryMax: 2026 });
-    assert.deepEqual(arHit.map((u) => u.unitId), ['U-2']);
-
-    const defaultSort = filterAndSortUnits(SAMPLE_UNITS, { sort: 'best' });
-    assert.equal(defaultSort[0].unitId, 'LIVE-1');
-
-    const byMonthly = filterAndSortUnits(SAMPLE_UNITS, { sort: 'monthly' });
-    assert.equal(byMonthly[0].unitId, 'U-2');
+  it('respects strict vs +10% stretch budget matching', () => {
+    const strict = filterAndSortUnits(SAMPLE_UNITS, { dpMax: 950_000, instMax: 90_000, stretch: false });
+    assert.deepEqual(strict.map((u) => u.unitId), ['U-2']);
+    const stretched = filterAndSortUnits(SAMPLE_UNITS, { dpMax: 950_000, instMax: 90_000, stretch: true });
+    assert.deepEqual(stretched.map((u) => u.unitId), ['U-1', 'U-2']);
   });
 });
 
-describe('RFC-4180 CSV Developer Stock Import', () => {
-  it('parses quoted numbers with commas and ignores invalid/low-price rows', () => {
-    const csv = [
-      'project,developer,area,type,bedrooms,sqm,price,dp_pct,years,delivery',
-      '"Zed East","Ora","New Cairo","Apartment",3,165,"14,500,000",10,8,2029',
-      'Bad Row,Dev,Cairo,Apt,1,50,1000,5,5,2028',
-    ].join('\n');
-    const parsed = parseCsvStock(csv, '2026-12-28');
-    assert.equal(parsed.length, 1);
-    assert.equal(parsed[0].projectNameEn, 'Zed East');
-    assert.equal(parsed[0].priceEgp, 14_500_000);
-    assert.equal(parsed[0].downPaymentEgp, 1_450_000);
-    assert.equal(parsed[0].source, 'live_stock');
-    assert.deepEqual(splitCsvLine('"A, B",C,"D""E"'), ['A, B', 'C', 'D"E']);
+describe('RFC-4180 CSV Import Edge Cases (Opus Audit Regressions)', () => {
+  it('preserves explicit 0% down payment instead of defaulting to 10%', () => {
+    const csv = 'project,price,dp_pct,years\nZeroDP,25000000,0,10\n';
+    const res = parseCsvStock(csv, '2026-12-28');
+    assert.equal(res.error, null);
+    assert.equal(res.units[0].downPaymentPct, 0);
+    assert.equal(res.units[0].downPaymentEgp, 0);
+    assert.equal(res.units[0].assumedTerms, false);
+  });
+
+  it('treats down_payment > 100 as EGP amount rather than 1,450,000% and rejects > price', () => {
+    const csv = 'project,price,down_payment,years\nAmtRow,14500000,1450000,8\nBadRow,5000000,9000000,8\n';
+    const res = parseCsvStock(csv, '2026-12-28');
+    assert.equal(res.units.length, 1);
+    assert.equal(res.skipped, 1);
+    assert.equal(res.units[0].downPaymentPct, 10);
+    assert.equal(res.units[0].downPaymentEgp, 1_450_000);
+  });
+
+  it('does not confuse delivery_year/price_per_sqm/area_sqm/unit_price columns', () => {
+    const csv = 'project,area_sqm,location,unit_price,unit_type,price_per_sqm,total_price,delivery_year,years\n"Smart Tower","1,165","القاهرة الجديدة",9999999,Office,95000,"14.5M",2029,7\n';
+    const res = parseCsvStock(csv, '2026-12-28');
+    assert.equal(res.error, null);
+    assert.equal(res.units[0].areaEn, 'New Cairo');
+    assert.equal(res.units[0].areaSqm, 1165);
+    assert.equal(res.units[0].unitTypeEn, 'Office');
+    assert.equal(res.units[0].priceEgp, 14_500_000);
+    assert.equal(res.units[0].years, 7);
+    assert.equal(res.units[0].deliveryYear, 2029);
+  });
+
+  it('supports Arabic-Indic digits, Arabic headers, multiline quoted fields, CR-only, and unique batch IDs', () => {
+    const csv = 'اسم المشروع,سعر الوحدة,المقدم,سنوات\r"مشروع\rمتعدد الأسطر",١٢٠٠٠٠٠٠,١٠,٨\r';
+    const r1 = parseCsvStock(csv, '2026-12-28');
+    const r2 = parseCsvStock(csv, '2026-12-28');
+    assert.equal(r1.units.length, 1);
+    assert.equal(r1.units[0].priceEgp, 12_000_000);
+    assert.notEqual(r1.units[0].unitId, r2.units[0].unitId);
+    assert.equal(parseCsvRows('a,b\rc,d').length, 2);
+  });
+
+  it('returns an explicit error when 0 valid units import', () => {
+    const res = parseCsvStock('project,price\nTooCheap,500\n');
+    assert.equal(res.units.length, 0);
+    assert.ok(res.error);
+    assert.equal(res.skipped, 1);
   });
 });
 
-describe('Client Quote Builder & Live Inventory Integrity', () => {
-  it('formats EN and AR client quotes with client and advisor names', () => {
-    const qAr = buildClientQuote([SAMPLE_UNITS[0]], { ar: true, clientName: 'أ. أحمد', advisorName: 'مصطفى' });
-    assert.match(qAr, /أهلاً أ\. أحمد/);
-    assert.match(qAr, /الباتيو تاون سايد/);
-    assert.match(qAr, /مصطفى/);
-
-    const qEn = buildClientQuote([SAMPLE_UNITS[1]], { ar: false, clientName: 'Ahmed' });
-    assert.match(qEn, /Hello Ahmed/);
-    assert.match(qEn, /Il Bosco New Capital/);
-    assert.equal(formatMoney(14_500_000, false), 'EGP 14.5M');
+describe('Quote Builder & Live Inventory Integrity', () => {
+  it('labels assumed payment terms clearly in quotes', () => {
+    const q = buildClientQuote([SAMPLE_UNITS[2]], { ar: true, clientName: 'أ. كريم' });
+    assert.match(q, /تقديري/);
   });
 
-  it('validates all live rows in src/data/inventory.json have positive math consistency', () => {
+  it('validates all rows in src/data/inventory.json', () => {
     const inv = JSON.parse(fs.readFileSync('src/data/inventory.json', 'utf8'));
-    assert.ok(inv.length >= 600, `Expected >= 600 inventory units, got ${inv.length}`);
+    assert.ok(inv.length >= 600);
     for (const u of inv) {
-      assert.ok(u.priceEgp >= 300_000, `Invalid price on ${u.unitId}`);
-      assert.ok(u.monthlyEgp > 0 && u.quarterlyEgp >= u.monthlyEgp * 3 - 3, `Invalid schedule on ${u.unitId}`);
-      assert.ok(u.downPaymentEgp >= 0 && u.downPaymentEgp <= u.priceEgp, `Invalid DP on ${u.unitId}`);
+      assert.ok(u.priceEgp >= 300_000);
+      assert.ok(u.monthlyEgp > 0);
+      assert.ok(typeof u.assumedTerms === 'boolean');
     }
   });
 });

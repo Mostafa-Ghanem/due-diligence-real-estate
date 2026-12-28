@@ -42,14 +42,16 @@ function parsePriceNumber(display) {
 function parseDownPaymentPct(planStr) {
   const m = String(planStr || '').match(/(\d{1,2}(?:\.\d)?)\s*%/);
   const v = m ? parseFloat(m[1]) : null;
-  return v != null && v >= 0 && v <= 50 ? v : 10; // default 10% standard Egyptian market fallback when unspecified
+  if (v != null && v >= 0 && v <= 50) return { val: v, assumed: false };
+  return { val: 10, assumed: true };
 }
 
 function parseYears(planStr) {
   const all = [...String(planStr || '').matchAll(/(\d{1,2})\s*(?:years|yrs|year|سنوات|سنة)/gi)]
     .map((m) => Number(m[1]))
     .filter((n) => n > 0 && n <= 15);
-  return all.length ? Math.max(...all) : 8; // default 8 yrs standard fallback when unspecified
+  if (all.length) return { val: Math.max(...all), assumed: false };
+  return { val: 8, assumed: true };
 }
 
 function calcSchedule(priceEgp, dpPct, years) {
@@ -83,9 +85,12 @@ function extractBestPlanFromDetail(detailResult, fallbackPlan) {
       bestDp = dp;
     }
   }
+  const dpFallback = parseDownPaymentPct(fallbackPlan);
+  const yrFallback = parseYears(fallbackPlan);
   return {
-    dpPct: bestDp ?? parseDownPaymentPct(fallbackPlan),
-    years: bestYears ?? parseYears(fallbackPlan),
+    dpPct: bestDp ?? dpFallback.val,
+    years: bestYears ?? yrFallback.val,
+    assumedTerms: (bestDp == null && dpFallback.assumed) || (bestYears == null && yrFallback.assumed),
   };
 }
 
@@ -109,39 +114,34 @@ async function fetchPfDetail(url, retries = 2) {
   return null;
 }
 
-const TYPE_AR = {
-  apartment: 'شقة',
-  villa: 'فيلا مستقلة',
-  townhouse: 'تاون هاوس',
-  'twin house': 'توين هاوس',
-  twinhouse: 'توين هاوس',
-  duplex: 'دوبلكس',
-  penthouse: 'بنتهاوس',
-  chalet: 'شاليه',
-  studio: 'استوديو',
-  office: 'مكتب إداري',
-  clinic: 'عيادة طبية',
-  retail: 'محل تجاري',
-  shop: 'محل تجاري',
-  'hotel apartment': 'شقة فندقية',
-  'serviced apartment': 'شقة فندقية',
-  loft: 'لوفت',
-  cabin: 'كابينة',
-  residential: 'وحدة سكنية',
-  vacation: 'وحدة ساحلية',
-  commercial: 'وحدة تجارية / إدارية',
-  mixed: 'وحدة متعددة الاستخدام',
-};
+const CANON_TYPE = [
+  [/town\s*house/i, 'Townhouse', 'تاون هاوس'],
+  [/twin\s*house/i, 'Twin House', 'توين هاوس'],
+  [/pent\s*house/i, 'Penthouse', 'بنتهاوس'],
+  [/duplex/i, 'Duplex', 'دوبلكس'],
+  [/chalet/i, 'Chalet', 'شاليه'],
+  [/studio/i, 'Studio', 'استوديو'],
+  [/villa|stand\s*alone/i, 'Villa', 'فيلا مستقلة'],
+  [/hotel|serviced/i, 'Serviced Apartment', 'شقة فندقية'],
+  [/apart|flat|resid/i, 'Apartment', 'شقة'],
+  [/office|admin/i, 'Office', 'مكتب إداري'],
+  [/clinic|medical/i, 'Clinic', 'عيادة طبية'],
+  [/retail|shop|commercial|mall|store/i, 'Commercial', 'تجاري'],
+  [/loft/i, 'Loft', 'لوفت'],
+  [/cabin/i, 'Cabin', 'كابينة'],
+  [/vacation|coastal/i, 'Chalet', 'شاليه'],
+  [/mixed/i, 'Mixed-Use', 'متعدد الاستخدام'],
+];
 
-function labelTypeAr(t) {
-  const k = String(t || '').toLowerCase().replace(/_/g, ' ').trim();
-  return TYPE_AR[k] || t || 'وحدة عقارية';
-}
-
-function labelTypeEn(t) {
-  return String(t || 'Unit')
-    .replace(/_/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+function canonicalUnitType(raw, fallbackCat = 'residential') {
+  const s = String(raw || '').replace(/[_-]+/g, ' ').trim();
+  for (const [re, en, ar] of CANON_TYPE) {
+    if (re.test(s)) return { en, ar };
+  }
+  for (const [re, en, ar] of CANON_TYPE) {
+    if (re.test(String(fallbackCat || ''))) return { en, ar };
+  }
+  return { en: 'Apartment', ar: 'شقة' };
 }
 
 async function main() {
@@ -174,12 +174,12 @@ async function main() {
       if (!dr) continue;
       pfOk++;
 
-      const { dpPct, years } = extractBestPlanFromDetail(dr, p.paymentPlan);
+      const { dpPct, years, assumedTerms } = extractBestPlanFromDetail(dr, p.paymentPlan);
       const collected = [];
 
       for (const grp of dr.units || []) {
         for (const uBlock of grp.units || []) {
-          const propType = uBlock.propertyType || p.typeCategory || 'residential';
+          const propType = canonicalUnitType(uBlock.propertyType, p.typeCategory);
           for (const row of uBlock.list || []) {
             const price = typeof row.startingPrice === 'number' && row.startingPrice >= 300_000 ? Math.round(row.startingPrice) : null;
             if (!price) continue;
@@ -194,8 +194,8 @@ async function main() {
               developer: p.developer,
               areaEn: p.area.en,
               areaAr: p.area.ar || p.area.en,
-              unitTypeEn: labelTypeEn(propType),
-              unitTypeAr: labelTypeAr(propType),
+              unitTypeEn: propType.en,
+              unitTypeAr: propType.ar,
               bedrooms: typeof row.bedrooms === 'number' ? row.bedrooms : null,
               bathrooms: typeof row.bathroomsFrom === 'number' ? row.bathroomsFrom : null,
               areaSqm: typeof row.areaFrom === 'number' && row.areaFrom > 0 ? Math.round(row.areaFrom) : null,
@@ -207,6 +207,7 @@ async function main() {
               quarterlyEgp: sched.quarterlyEgp,
               deliveryYear: p.deliveryYear ?? null,
               statusCode: p.statusCode ?? 'selling',
+              assumedTerms,
               source: 'propertyfinder_unit',
               verifiedAt: TODAY,
               floorPlanUrl: floorPlan,
@@ -240,10 +241,10 @@ async function main() {
     }
     const price = parsePriceNumber(p.price?.display);
     if (!price) continue;
-    const dpPct = parseDownPaymentPct(p.paymentPlan);
-    const years = parseYears(p.paymentPlan);
-    const sched = calcSchedule(price, dpPct, years);
-    const baseType = (p.unitTypes || '').split(/,|;|\band\b|،/)[0]?.trim() || p.typeCategory || 'residential';
+    const dpInfo = parseDownPaymentPct(p.paymentPlan);
+    const yrInfo = parseYears(p.paymentPlan);
+    const sched = calcSchedule(price, dpInfo.val, yrInfo.val);
+    const baseType = canonicalUnitType((p.unitTypes || '').split(/,|;|\band\b|،/)[0]?.trim(), p.typeCategory);
 
     inventory.push({
       unitId: `${p.id}-1`,
@@ -254,19 +255,20 @@ async function main() {
       developer: p.developer,
       areaEn: p.area.en,
       areaAr: p.area.ar || p.area.en,
-      unitTypeEn: labelTypeEn(baseType),
-      unitTypeAr: labelTypeAr(baseType),
+      unitTypeEn: baseType.en,
+      unitTypeAr: baseType.ar,
       bedrooms: null,
       bathrooms: null,
       areaSqm: null,
       priceEgp: price,
-      downPaymentPct: dpPct,
+      downPaymentPct: dpInfo.val,
       downPaymentEgp: sched.downPaymentEgp,
-      years,
+      years: yrInfo.val,
       monthlyEgp: sched.monthlyEgp,
       quarterlyEgp: sched.quarterlyEgp,
       deliveryYear: p.deliveryYear ?? null,
       statusCode: p.statusCode ?? 'selling',
+      assumedTerms: dpInfo.assumed || yrInfo.assumed,
       source: 'project_starting_price',
       verifiedAt: p.source?.verifiedAt?.slice(0, 10) || TODAY,
       floorPlanUrl: null,
