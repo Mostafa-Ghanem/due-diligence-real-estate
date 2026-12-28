@@ -165,10 +165,10 @@ const t = ar
   .cf input:focus,.cf select:focus{outline:none;border-color:var(--gold-dark)}
   .cf-hint{font-size:.74rem;color:var(--gold-dark);font-weight:600;min-height:1.1em}
 
-  /* Monthly / Quarterly Segmented Pills */
-  .seg-pills{display:inline-flex;background:var(--warm);border:1px solid var(--line-strong);border-radius:10px;padding:3px;height:44px;align-self:end}
-  @media(max-width:700px){.seg-pills{grid-column:1/-1;width:100%}}
-  .seg-pill{flex:1;border:0;background:transparent;border-radius:7px;padding:0 12px;font-size:.84rem;font-weight:600;color:var(--muted);cursor:pointer;min-height:36px;white-space:nowrap}
+  /* Monthly / Quarterly Segmented Pills (aligned with inputs on desktop, 44px touch target) */
+  .seg-pills{display:inline-flex;background:var(--warm);border:1px solid var(--line-strong);border-radius:10px;padding:2px;height:48px;align-self:start;margin-top:20px}
+  @media(max-width:700px){.seg-pills{grid-column:1/-1;width:100%;margin-top:0}}
+  .seg-pill{flex:1;border:0;background:transparent;border-radius:8px;padding:0 12px;font-size:.84rem;font-weight:600;color:var(--muted);cursor:pointer;min-height:44px;white-space:nowrap}
   .seg-pill.is-on{background:#0F0F10;color:#E3CAA8}
 
   /* Primary Controls Row (Area + Search + Desktop Filters + More/Filters btn) */
@@ -186,7 +186,7 @@ const t = ar
   /* Single Horizontally Scrolling Presets Row */
   .calc-presets{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .calc-presets::-webkit-scrollbar{display:none}
-  .preset-btn{flex:none;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--warm);color:var(--ink);font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .preset-btn{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--warm);color:var(--ink);font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
   .preset-btn:hover,.preset-btn.is-on{background:#0F0F10;color:#E3CAA8;border-color:#0F0F10}
 
   /* Advisor Collapsed Bar */
@@ -203,17 +203,19 @@ const t = ar
 
   /* Sticky 48px Result Summary Bar */
   .sticky-summary{position:sticky;top:var(--header-h);z-index:25;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:12px}
-  .sticky-summary-in{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:6px;flex-wrap:wrap}
+  .sticky-summary-in{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:4px;flex-wrap:wrap}
   .sum-fact{font-size:.86rem;color:var(--ink);font-weight:600}
   .sum-fact small{color:var(--muted);font-weight:500}
   .sum-controls{display:flex;align-items:center;gap:8px}
-  .sum-controls select{height:38px;border:1px solid var(--line-strong);border-radius:8px;padding:0 10px;background:#fff;font-size:.84rem;color:var(--ink)}
+  .sum-controls select{height:44px;border:1px solid var(--line-strong);border-radius:8px;padding:0 10px;background:#fff;font-size:.84rem;color:var(--ink)}
+  #c-share{height:44px!important;padding:0 12px!important}
+  #open-sheet-sticky{display:none;height:44px;padding:0 10px;border-radius:8px}
 
   /* Active Filter Chips (scrolls with page, 44px touch targets) */
   .chips-row{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px}
   .chips-row:empty{display:none}
-  .f-chip{display:inline-flex;align-items:center;gap:4px;background:var(--warm);border:1px solid var(--line-strong);border-radius:999px;padding-inline-start:12px;padding-inline-end:4px;font-size:.8rem;font-weight:600;color:var(--ink);min-height:44px}
-  .f-chip button{width:36px;height:36px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:1rem;color:var(--muted);display:grid;place-items:center}
+  .f-chip{display:inline-flex;align-items:center;gap:2px;background:var(--warm);border:1px solid var(--line-strong);border-radius:999px;padding-inline-start:12px;padding-inline-end:0;font-size:.8rem;font-weight:600;color:var(--ink);min-height:44px}
+  .f-chip button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:1rem;color:var(--muted);display:grid;place-items:center}
   .f-chip button:hover{background:rgba(0,0,0,.07);color:var(--ink)}
   .f-chip-clear{background:transparent;border:0;color:var(--gold-dark);font-weight:700;font-size:.82rem;cursor:pointer;padding:0 10px;min-height:44px}
 
@@ -244,11 +246,32 @@ const t = ar
   .ucard-total b{color:var(--ink);font-size:.88rem}
   .ucard-actions{display:flex;gap:8px;margin-top:4px}
   .ucard-actions .btn{flex:1;height:44px;font-size:.84rem;padding:0 10px}
-  .group-expand{width:100%;height:38px;border:1px solid var(--line-strong);border-radius:8px;background:#FAF8F5;color:var(--ink);font-size:.8rem;font-weight:600;cursor:pointer;margin-top:4px}
+  .group-expand{width:100%;height:44px;border:1px solid var(--line-strong);border-radius:8px;background:#FAF8F5;color:var(--ink);font-size:.8rem;font-weight:600;cursor:pointer;margin-top:0}
   .group-expand:hover{border-color:var(--gold-dark);color:var(--gold-dark)}
   .group-extras{display:grid;gap:6px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line-strong)}
-  .extra-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;background:var(--warm);padding:6px 8px;border-radius:8px}
-  .u-select{position:absolute;top:8px;inset-inline-end:8px;background:#fff;color:var(--ink);border-radius:8px;padding:0 10px;min-height:36px;display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .extra-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;background:var(--warm);padding:6px 8px;border-radius:8px;flex-wrap:wrap}
+  .extra-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .extra-wa{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 10px;border-radius:7px;background:#1F7A4D;color:#fff;font-size:.76rem;font-weight:600;white-space:nowrap}
+  .extra-pick{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 8px;border-radius:7px;background:#fff;border:1px solid var(--line-strong);font-size:.76rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .u-select{position:absolute;top:8px;inset-inline-end:8px;background:#fff;color:var(--ink);border-radius:8px;padding:0 10px;min-height:44px;display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+
+  /* Verified Mobile Compact Overrides (cards <= 420px, sticky bar ~48px) */
+  @media(max-width:640px){
+    .ucard-media{aspect-ratio:auto;height:150px}
+    .ucard-body{padding:10px 12px 12px;gap:4px;line-height:1.35}
+    .ucard-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ucard-spec-line{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+    .ucard-nums{padding:6px 10px;gap:4px 8px}
+    .ucard-total{padding-top:4px}
+    .sticky-summary-in{flex-wrap:nowrap;min-height:48px;padding-block:2px}
+    .sum-fact{min-width:0;font-size:.8rem;line-height:1.25}
+    .sum-fact small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sum-controls{flex:none;gap:6px}
+    .sum-controls select{height:44px;max-width:112px}
+    #c-share{display:none!important}
+    #open-sheet-sticky{display:inline-flex}
+  }
+  body.is-modal-open{overflow:hidden}
 
   /* Bottom Sheet / Advanced Filters Drawer */
   .f-sheet-backdrop{position:fixed;inset:0;z-index:180;background:rgba(10,10,12,.6);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
@@ -331,8 +354,8 @@ const t = ar
         <span class="cf-hint" id="h-inst"></span>
       </div>
       <div class="seg-pills" role="group" aria-label={ar ? 'دورية القسط' : 'Installment frequency'}>
-        <button type="button" class="seg-pill is-on" data-period="monthly">{t.monthly}</button>
-        <button type="button" class="seg-pill" data-period="quarterly">{t.quarterly}</button>
+        <button type="button" class="seg-pill is-on" data-period="monthly" aria-pressed="true">{t.monthly}</button>
+        <button type="button" class="seg-pill" data-period="quarterly" aria-pressed="false">{t.quarterly}</button>
       </div>
     </div>
 
@@ -359,7 +382,7 @@ const t = ar
       </select>
       <button type="button" id="open-sheet" class="filter-trigger">
         <span>{t.filtersBtn}</span>
-        <span class="f-badge" id="f-count" hidden>0</span>
+        <span class="f-badge f-badge-sync" id="f-count" hidden>0</span>
       </button>
     </div>
 
@@ -410,7 +433,11 @@ const t = ar
         <option value="dp">{t.sortDp}</option>
         <option value="price">{t.sortPrice}</option>
       </select>
-      <button type="button" id="c-share" class="btn btn-outline btn-sm" style="height:38px;padding:0 10px">{t.shareLink}</button>
+      <button type="button" id="c-share" class="btn btn-outline btn-sm">{t.shareLink}</button>
+      <button type="button" id="open-sheet-sticky" class="filter-trigger">
+        <span>{t.filtersBtn}</span>
+        <span class="f-badge f-badge-sync" hidden>0</span>
+      </button>
     </div>
   </div>
 </div>
@@ -465,6 +492,7 @@ const t = ar
       </div>
       <label class="f-check-row"><input id="c-stretch" type="checkbox"/> {t.stretch}</label>
       <label class="f-check-row"><input id="c-group" type="checkbox" checked={!advisor}/> {t.groupLabel}</label>
+      <button type="button" id="c-share-sheet" class="btn btn-outline" style="height:44px;width:100%">{t.shareLink}</button>
     </div>
     <div class="f-sheet-foot">
       <button type="button" id="c-reset" class="btn btn-outline" style="flex:1">{t.reset}</button>
@@ -476,7 +504,7 @@ const t = ar
 {advisor && (
   <>
     <div class="quote-bar" id="q-bar">
-      <span style="font-size:.86rem;white-space:nowrap"><b id="q-count">0</b> {ar ? 'مختارة' : 'selected'}</span>
+      <span style="font-size:.86rem;white-space:nowrap"><b id="q-count">0</b> {ar ? 'مختارة' : 'selected'} <span id="q-toast" role="status" style="color:#E3CAA8;font-size:.78rem;margin-inline-start:6px"></span></span>
       <div class="q-btns">
         <a id="q-wa" class="btn btn-wa btn-sm" target="_blank" rel="noopener">{t.sendQuote}</a>
         <button type="button" id="q-preview" class="btn btn-primary btn-sm">{t.previewProposal}</button>
@@ -516,7 +544,7 @@ const t = ar
     isWithinBudget,
     overBudgetDelta,
     parseCsvStock,
-    parseNumericValue,
+    parseBudgetInput,
     formatMoney,
     buildClientQuote,
     escapeHtml,
@@ -542,8 +570,7 @@ const t = ar
   const getAllUnits = () => [...liveUnits, ...baseUnits];
   const parseInputMoney = (id: string) => {
     const raw = $<HTMLInputElement>(id)?.value || '';
-    const v = parseNumericValue(raw, true);
-    return v != null && v > 0 ? Math.round(v) : 0;
+    return parseBudgetInput(raw) ?? 0;
   };
 
   // Sync desktop quick selects with bottom-sheet selects
@@ -564,12 +591,16 @@ const t = ar
   for (const [a, b] of mirrorPairs) { const elA = $<HTMLSelectElement>(a); const elB = $<HTMLSelectElement>(b); if (elA && elB) elB.value = elA.value; }
   if (qs.get('period') === 'quarterly') {
     period = 'quarterly';
-    document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((b) => b.classList.toggle('is-on', b.dataset.period === 'quarterly'));
+    document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((b) => {
+      const on = b.dataset.period === 'quarterly';
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
   }
   const strEl = $<HTMLInputElement>('c-stretch');
   if (strEl) {
     if (qs.has('stretch')) strEl.checked = qs.get('stretch') === '1';
-    else strEl.checked = false; // OFF by default per Round 1 UX decision
+    else strEl.checked = !qs.has('group') && ['q', 'dp', 'inst', 'period', 'price', 'area', 'type', 'beds', 'del', 'dev', 'sort'].some((k) => qs.has(k));
   }
   const grpEl = $<HTMLInputElement>('c-group');
   if (grpEl && qs.has('group')) grpEl.checked = qs.get('group') === '1';
@@ -618,8 +649,10 @@ const t = ar
 
   function updateFilterBadge(c: ReturnType<typeof currentCriteria>) {
     const count = [c.priceMax > 0, !!c.type, c.beds > 0, c.readyOnly || c.deliveryMax > 0, !!c.developer, c.stretch].filter(Boolean).length;
-    const badge = $('f-count');
-    if (badge) { badge.textContent = String(count); badge.hidden = count === 0; }
+    document.querySelectorAll<HTMLElement>('.f-badge-sync').forEach((badge) => {
+      badge.textContent = String(count);
+      badge.hidden = count === 0;
+    });
   }
 
   function renderChips(c: ReturnType<typeof currentCriteria>) {
@@ -693,9 +726,19 @@ const t = ar
     const isExp = expandedGroups.has(u.projectId);
 
     const extrasHtml = extras.length && isExp
-      ? `<div class="group-extras">${extras.slice(0, 6).map((ex) => {
+      ? `<div class="group-extras">${extras.map((ex) => {
           const exInst = period === 'quarterly' ? ex.quarterlyEgp : ex.monthlyEgp;
-          return `<div class="extra-row"><span>${escapeHtml(ar ? ex.unitTypeAr : ex.unitTypeEn)}${ex.bedrooms ? ` · ${ex.bedrooms}BR` : ''}${ex.areaSqm ? ` · ${ex.areaSqm}m²` : ''}</span><b>${formatMoney(ex.priceEgp, ar)} (${formatMoney(exInst, ar)})</b></div>`;
+          const exTypeRaw = ar ? ex.unitTypeAr : ex.unitTypeEn;
+          const exEstNote = ex.assumedTerms ? (ar ? ' (خطة تقديرية)' : ' (est. plan)') : '';
+          const exWaMsg = ar
+            ? `مرحبًا، أريد تفاصيل وحدة (${exTypeRaw}) في مشروع ${rawPName} (${rawAName}) — السعر ${formatMoney(ex.priceEgp, true)}، مقدم ${ex.downPaymentPct}% (${formatMoney(ex.downPaymentEgp, true)})، ${instLbl} ${formatMoney(exInst, true)} على ${ex.years} سنوات${exEstNote}.`
+            : `Hi, I am interested in a ${exTypeRaw} at ${rawPName} (${rawAName}) — Price ${formatMoney(ex.priceEgp, false)}, ${ex.downPaymentPct}% down (${formatMoney(ex.downPaymentEgp, false)}), ${instLbl} ${formatMoney(exInst, false)} over ${ex.years} yrs${exEstNote}.`;
+          const exWaHref = `https://wa.me/${waNum}?text=${encodeURIComponent(exWaMsg)}`;
+          const exChecked = selectedIds.has(ex.unitId) ? 'checked' : '';
+          const exAction = advisor
+            ? `<label class="extra-pick"><input type="checkbox" data-pick="${escapeHtml(ex.unitId)}" ${exChecked}/> ${ar ? 'اختر' : 'Pick'}</label>`
+            : `<a class="extra-wa" href="${exWaHref}" target="_blank" rel="noopener" data-event="click_whatsapp">${ar ? 'واتساب' : 'WhatsApp'}</a>`;
+          return `<div class="extra-row"><div class="extra-info"><span>${escapeHtml(exTypeRaw)}${ex.bedrooms ? ` · ${ex.bedrooms}BR` : ''}${ex.areaSqm ? ` · ${ex.areaSqm}m²` : ''}</span><b>${formatMoney(ex.priceEgp, ar)} · ${formatMoney(exInst, ar)}</b></div>${exAction}</div>`;
         }).join('')}</div>`
       : '';
 
@@ -723,7 +766,7 @@ const t = ar
           <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener" data-event="click_whatsapp">${ar ? 'واتساب' : 'WhatsApp'}</a>
           ${fpSafe ? `<a class="btn btn-outline" href="${escapeHtml(fpSafe)}" target="_blank" rel="noopener">${ar ? 'المسقط' : 'Floor Plan'}</a>` : `<a class="btn btn-outline" href="${projHref}">${ar ? 'المشروع' : 'Project'}</a>`}
         </div>
-        ${extras.length ? `<button type="button" class="group-expand" data-expand-proj="${escapeHtml(u.projectId)}">${isExp ? (ar ? 'إخفاء الوحدات الأخرى' : 'Hide other units') : (ar ? `+${extras.length} وحدات أخرى مطابقة في المشروع` : `+${extras.length} more matching units`)}</button>` : ''}
+        ${extras.length ? `<button type="button" class="group-expand" data-expand-proj="${escapeHtml(u.projectId)}" aria-expanded="${isExp}">${isExp ? (ar ? 'إخفاء الوحدات الأخرى' : 'Hide other units') : (ar ? `+${extras.length} وحدات أخرى مطابقة في المشروع` : `+${extras.length} more matching units`)}</button>` : ''}
         ${extrasHtml}
       </div>
     </article>`;
@@ -736,22 +779,29 @@ const t = ar
     const inProjCount = new Set(inBudgetList.map((u) => u.projectId)).size;
     const maxInPrice = inBudgetList.length ? Math.max(...inBudgetList.map((u) => u.priceEgp)) : 0;
 
+    const inEntries = groupOn ? groupUnitsByProject(inBudgetList) : inBudgetList.map((u) => ({ lead: u, extras: [] as InventoryUnit[] }));
+    const overEntries = groupOn ? groupUnitsByProject(overBudgetList) : overBudgetList.map((u) => ({ lead: u, extras: [] as InventoryUnit[] }));
+    const totalCards = inEntries.length + overEntries.length;
+
     const sumEl = $('c-summary');
     if (sumEl) {
+      const overNote = overBudgetList.length
+        ? (ar ? ` · +${overBudgetList.length} أعلى من الميزانية` : ` · +${overBudgetList.length} over budget`)
+        : '';
       sumEl.innerHTML = ar
-        ? `${inProjCount} مشروع <small>(${filtered.length} وحدة${maxInPrice && (c.dpMax || c.instMax) ? ` · حتى ${formatMoney(maxInPrice, true)}` : ''})</small>`
-        : `${inProjCount} projects <small>(${filtered.length} units${maxInPrice && (c.dpMax || c.instMax) ? ` · up to ${formatMoney(maxInPrice, false)}` : ''})</small>`;
+        ? `${inProjCount} مشروع <small>(${inBudgetList.length} وحدة${maxInPrice && (c.dpMax || c.instMax) ? ` · حتى ${formatMoney(maxInPrice, true)}` : ''}${overNote})</small>`
+        : `${inProjCount} projects <small>(${inBudgetList.length} units${maxInPrice && (c.dpMax || c.instMax) ? ` · up to ${formatMoney(maxInPrice, false)}` : ''}${overNote})</small>`;
     }
     const applyBtn = $('apply-sheet');
-    if (applyBtn) applyBtn.textContent = ar ? `عرض ${filtered.length} نتيجة` : `Show ${filtered.length} results`;
+    if (applyBtn) {
+      applyBtn.textContent = groupOn
+        ? (ar ? `عرض ${totalCards} مشروع` : `Show ${totalCards} projects`)
+        : (ar ? `عرض ${filtered.length} وحدة` : `Show ${filtered.length} units`);
+    }
 
     const gridEl = $('c-grid');
     const moreBtn = $('c-more');
     if (!gridEl) return;
-
-    const inEntries = groupOn ? groupUnitsByProject(inBudgetList) : inBudgetList.map((u) => ({ lead: u, extras: [] as InventoryUnit[] }));
-    const overEntries = groupOn ? groupUnitsByProject(overBudgetList) : overBudgetList.map((u) => ({ lead: u, extras: [] as InventoryUnit[] }));
-    const totalCards = inEntries.length + overEntries.length;
 
     if (!totalCards) {
       gridEl.innerHTML = `<p style="grid-column:1/-1;padding:36px 0;color:var(--muted)">${ar ? 'لا توجد وحدات مطابقة لهذه الميزانية حاليًا — جرّب تعديل المقدم/القسط أو تفعيل خيار «حتى +10% أعلى من الميزانية» من الفلاتر.' : 'No units match this budget — try adjusting down payment/installment or enabling +10% stretch in Filters.'}</p>`;
@@ -777,6 +827,7 @@ const t = ar
         if (expandedGroups.has(pid)) expandedGroups.delete(pid);
         else expandedGroups.add(pid);
         render(c);
+        gridEl.querySelector<HTMLButtonElement>(`[data-expand-proj="${CSS.escape(pid)}"]`)?.focus();
       });
     });
 
@@ -829,9 +880,28 @@ const t = ar
   }
 
   let lastTrigger: HTMLElement | null = null;
+  function syncModalScrollLock() {
+    const anyOpen = $('f-sheet')?.classList.contains('is-open') || $('prop-modal')?.classList.contains('is-open');
+    document.body.classList.toggle('is-modal-open', Boolean(anyOpen));
+  }
+  function trapFocus(container: HTMLElement, e: KeyboardEvent) {
+    if (e.key !== 'Tab') return;
+    const focusables = Array.from(container.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+      .filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0]!;
+    const last = focusables[focusables.length - 1]!;
+    if (e.shiftKey) {
+      if (document.activeElement === first || !container.contains(document.activeElement)) { e.preventDefault(); last.focus(); }
+    } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
   function closeProposalModal() {
     $('prop-modal')?.classList.remove('is-open');
     document.body.classList.remove('is-printing-proposal');
+    syncModalScrollLock();
     lastTrigger?.focus();
   }
 
@@ -869,6 +939,7 @@ const t = ar
     }
     modal?.classList.add('is-open');
     document.body.classList.add('is-printing-proposal');
+    syncModalScrollLock();
     $('prop-close-btn')?.focus();
   }
 
@@ -880,7 +951,11 @@ const t = ar
       if (el) el.value = '';
     });
     period = 'monthly';
-    document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((b) => b.classList.toggle('is-on', b.dataset.period === 'monthly'));
+    document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((b) => {
+      const on = b.dataset.period === 'monthly';
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
     const srt = $<HTMLSelectElement>('c-sort'); if (srt) srt.value = 'best';
     const str = $<HTMLInputElement>('c-stretch'); if (str) str.checked = false;
     const grp = $<HTMLInputElement>('c-group'); if (grp) grp.checked = !advisor;
@@ -892,7 +967,11 @@ const t = ar
   document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((btn) => {
     btn.addEventListener('click', () => {
       period = btn.dataset.period === 'quarterly' ? 'quarterly' : 'monthly';
-      document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((b) => b.classList.toggle('is-on', b === btn));
+      document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
       applyFilters();
     });
   });
@@ -923,15 +1002,16 @@ const t = ar
   });
 
   // Bottom sheet controls
-  const openSheet = () => { lastTrigger = document.activeElement as HTMLElement | null; $('f-sheet')?.classList.add('is-open'); $('close-sheet')?.focus(); };
-  const closeSheet = () => { $('f-sheet')?.classList.remove('is-open'); lastTrigger?.focus(); };
+  const openSheet = () => { lastTrigger = document.activeElement as HTMLElement | null; $('f-sheet')?.classList.add('is-open'); syncModalScrollLock(); $('close-sheet')?.focus(); };
+  const closeSheet = () => { $('f-sheet')?.classList.remove('is-open'); syncModalScrollLock(); lastTrigger?.focus(); };
   $('open-sheet')?.addEventListener('click', openSheet);
+  $('open-sheet-sticky')?.addEventListener('click', openSheet);
   $('close-sheet')?.addEventListener('click', closeSheet);
   $('apply-sheet')?.addEventListener('click', closeSheet);
   $('f-sheet')?.addEventListener('click', (e) => { if (e.target === $('f-sheet')) closeSheet(); });
   $('c-reset')?.addEventListener('click', resetAll);
 
-  $('c-share')?.addEventListener('click', async () => {
+  async function copyShareLink(btn: HTMLElement | null) {
     const c = currentCriteria();
     const u = new URL(location.href);
     u.search = '';
@@ -951,12 +1031,15 @@ const t = ar
     if (c.sort !== 'best') u.searchParams.set('sort', c.sort);
     try {
       await navigator.clipboard.writeText(u.href);
-      const b = $('c-share')!;
-      const orig = b.textContent;
-      b.textContent = ar ? 'تم النسخ ✓' : 'Copied ✓';
-      setTimeout(() => (b.textContent = orig), 1800);
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = ar ? 'تم النسخ ✓' : 'Copied ✓';
+        setTimeout(() => (btn.textContent = orig), 1800);
+      }
     } catch {}
-  });
+  }
+  $('c-share')?.addEventListener('click', () => copyShareLink($('c-share')));
+  $('c-share-sheet')?.addEventListener('click', () => copyShareLink($('c-share-sheet')));
 
   $('c-more')?.addEventListener('click', () => { shownLimit += 24; render(currentCriteria()); });
 
@@ -966,22 +1049,38 @@ const t = ar
     const setAcc = (open: boolean) => { if (accBody && accBtn) { accBody.hidden = !open; accBtn.setAttribute('aria-expanded', String(open)); } };
     accBtn?.addEventListener('click', () => setAcc(Boolean(accBody?.hidden)));
 
-    $('q-more-btn')?.addEventListener('click', () => {
+    const closeQuoteMenu = () => {
+      $('q-menu')?.classList.remove('is-open');
+      $('q-more-btn')?.setAttribute('aria-expanded', 'false');
+    };
+    $('q-more-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
       const m = $('q-menu');
       const open = !m?.classList.contains('is-open');
       m?.classList.toggle('is-open', open);
       $('q-more-btn')?.setAttribute('aria-expanded', String(open));
     });
+    document.addEventListener('click', (e) => {
+      const m = $('q-menu');
+      if (m?.classList.contains('is-open') && !m.contains(e.target as Node) && e.target !== $('q-more-btn')) {
+        closeQuoteMenu();
+      }
+    });
     $('q-copy')?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(currentQuoteText());
-        $('q-menu')?.classList.remove('is-open');
+        closeQuoteMenu();
+        const toast = $('q-toast');
+        if (toast) {
+          toast.textContent = ar ? 'تم النسخ ✓' : 'Copied ✓';
+          setTimeout(() => { if (toast.textContent) toast.textContent = ''; }, 1800);
+        }
       } catch {}
     });
     $('q-preview')?.addEventListener('click', openProposalModal);
     $('prop-print-btn')?.addEventListener('click', () => { document.body.classList.add('is-printing-proposal'); window.print(); });
     $('prop-close-btn')?.addEventListener('click', closeProposalModal);
-    $('q-clear')?.addEventListener('click', () => { selectedIds.clear(); $('q-menu')?.classList.remove('is-open'); updateQuoteBar(); render(currentCriteria()); });
+    $('q-clear')?.addEventListener('click', () => { selectedIds.clear(); closeQuoteMenu(); updateQuoteBar(); render(currentCriteria()); });
     $('c-client-name')?.addEventListener('input', () => { updateQuoteBar(); updateAdvisorAccSummary(); });
     $('c-advisor-name')?.addEventListener('input', updateQuoteBar);
 
@@ -1019,10 +1118,16 @@ const t = ar
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if ($('prop-modal')?.classList.contains('is-open')) closeProposalModal();
-      else if ($('f-sheet')?.classList.contains('is-open')) closeSheet();
+    const propModal = $('prop-modal');
+    const sheetModal = $('f-sheet');
+    if (e.key === 'Tab') {
+      if (propModal?.classList.contains('is-open')) trapFocus(propModal, e);
+      else if (sheetModal?.classList.contains('is-open')) trapFocus(sheetModal, e);
+    } else if (e.key === 'Escape') {
+      if (propModal?.classList.contains('is-open')) closeProposalModal();
+      else if (sheetModal?.classList.contains('is-open')) closeSheet();
       $('q-menu')?.classList.remove('is-open');
+      $('q-more-btn')?.setAttribute('aria-expanded', 'false');
     }
   });
 

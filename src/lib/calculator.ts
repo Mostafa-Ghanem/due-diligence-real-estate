@@ -89,6 +89,27 @@ export function parseNumericValue(raw: unknown, allowMillions = false): number |
   return n;
 }
 
+/** Parse user-typed budget input: supports Arabic digits, spaces (1 000 000), dots as thousands (1.000.000), commas, k/ألف, m/مليون. */
+export function parseBudgetInput(raw: unknown): number | null {
+  const s = normalizeDigits(raw).trim();
+  if (!s) return null;
+  // Collapse internal spaces between digits (e.g. "1 000 000" -> "1000000")
+  const compact = s.replace(/(?<=\d)\s+(?=\d)/g, '');
+  const m = compact.match(/(-?[\d][\d,.]*)\s*(m\b|million|مليون|k\b|thousand|ألف|الف)?/i);
+  if (!m) return null;
+  let numStr = m[1]!.replace(/,/g, '');
+  // Repeated dots (e.g. 1.000.000) or single dot with 3 trailing digits and no multiplier (e.g. 500.000) are thousands separators
+  if ((numStr.match(/\./g)?.length ?? 0) > 1 || (!m[2] && /^\d{1,3}\.\d{3}$/.test(numStr))) {
+    numStr = numStr.replace(/\./g, '');
+  }
+  let n = parseFloat(numStr);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  const unit = (m[2] || '').toLowerCase();
+  if (unit === 'm' || unit === 'million' || unit === 'مليون') n *= 1_000_000;
+  else if (unit === 'k' || unit === 'thousand' || unit === 'ألف' || unit === 'الف') n *= 1_000;
+  return Math.round(n);
+}
+
 export function calcSchedule(priceEgp: number, dpPct: number, years: number) {
   const safePrice = Math.max(0, Number(priceEgp) || 0);
   const safeDpPct = Math.min(100, Math.max(0, Number(dpPct) || 0));

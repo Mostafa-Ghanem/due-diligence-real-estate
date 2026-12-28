@@ -9,6 +9,7 @@ import {
   overBudgetDelta,
   parseCsvStock,
   parseCsvRows,
+  parseBudgetInput,
   formatMoney,
   buildClientQuote,
   escapeHtml,
@@ -74,6 +75,18 @@ describe('Calculator Schedule Math & Formatting', () => {
     assert.equal(formatMoney(0, false), 'EGP 0');
     assert.equal(formatMoney(0, true), '0 ج.م');
     assert.equal(formatMoney(null, false), '—');
+  });
+
+  it('parses human budget formats including dots, spaces, k/ألف, m/مليون, and Arabic digits', () => {
+    assert.equal(parseBudgetInput('1.000.000'), 1_000_000);
+    assert.equal(parseBudgetInput('1 000 000'), 1_000_000);
+    assert.equal(parseBudgetInput('500.000'), 500_000);
+    assert.equal(parseBudgetInput('500k'), 500_000);
+    assert.equal(parseBudgetInput('65 ألف'), 65_000);
+    assert.equal(parseBudgetInput('1.5m'), 1_500_000);
+    assert.equal(parseBudgetInput('1.5 مليون'), 1_500_000);
+    assert.equal(parseBudgetInput('١٬٠٠٠٬٠٠٠'), 1_000_000);
+    assert.equal(parseBudgetInput(''), null);
   });
 });
 
