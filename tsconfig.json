@@ -2,6 +2,7 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "resolveJsonModule": true,
+    "allowArbitraryExtensions": true,
     "noUncheckedIndexedAccess": true,
     "baseUrl": ".",
     "paths": {
@@ -9,5 +10,6 @@
         "src/*"
       ]
     }
-  }
+  },
+  "exclude": ["dist", "data/pipeline"]
 }

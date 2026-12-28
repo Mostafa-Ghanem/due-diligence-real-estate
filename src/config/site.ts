@@ -6,8 +6,8 @@ export const site = {
   shortName: 'D.U.E Diligence',
   nameAr: 'D.U.E Diligence العقارية',
   url: 'https://duediligence-re.com',
-  whatsapp: '', // international format without "+", e.g. 2010XXXXXXXX
-  phone: '', // e.g. +2010XXXXXXXX
+  whatsapp: '201110146344', // international format without "+", e.g. 2010XXXXXXXX
+  phone: '+201110146344', // e.g. +2010XXXXXXXX
   leadEndpoint: '', // POST endpoint for the lead form (CRM / webhook)
 };
 

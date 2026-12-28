@@ -16,7 +16,8 @@
     "audit:pilot": "node scripts/pilot-audit.mjs",
     "normalize:content": "node scripts/normalize-content.mjs",
     "refresh:content": "node scripts/refresh-content.mjs",
-    "fetch:media": "node scripts/fetch-media.mjs"
+    "fetch:media": "node scripts/fetch-media.mjs",
+    "catalog:auto": "node scripts/auto-catalog.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.13",

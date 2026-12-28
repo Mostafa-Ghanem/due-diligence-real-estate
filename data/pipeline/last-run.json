@@ -1,0 +1,14 @@
+{
+  "ranAt": "2026-12-28T10:17:53.685Z",
+  "elapsedSec": 8.2,
+  "llmTokensUsed": 0,
+  "totalProjects": 331,
+  "newProjectsAdded": 200,
+  "baselineProjectsKept": 131,
+  "baselineMatchedLive": 94,
+  "baselinePricesOrPlansUpdated": 67,
+  "mediaDownloaded": 174,
+  "mediaFailed": 66,
+  "newestCompoundId": 2960,
+  "oldestNewCompoundId": 2760
+}

@@ -591,6 +591,420 @@
         "projects/park-sight/gallery/297ee32a45.webp",
         "projects/park-sight/gallery/4c67fa6a36.webp"
       ]
+    },
+    "DUE-018": {
+      "cover": "projects/2943-the-pylon/hero/30df4c9c74.jpg"
+    },
+    "DUE-030": {
+      "cover": "projects/2931-mada/hero/d6a40d9256.jpg"
+    },
+    "DUE-031": {
+      "cover": "projects/2930-everyday-stay/hero/9c78f11e18.png"
+    },
+    "DUE-032": {
+      "cover": "projects/2929-kazumi-ras-sedr/hero/c669d8bb17.png"
+    },
+    "DUE-047": {
+      "cover": "projects/2914-ainava-mall/hero/256a996113.jpg"
+    },
+    "DUE-050": {
+      "cover": "projects/2911-rock-capital-ii/hero/787f188a00.jpg"
+    },
+    "DUE-053": {
+      "cover": "projects/2908-tlake-west/hero/f6bcb6a5a0.jpg"
+    },
+    "DUE-082": {
+      "cover": "projects/2879-levora-tower/hero/daf67cbe74.png"
+    },
+    "DUE-093": {
+      "cover": "projects/2868-windora/hero/3073048da6.jpg"
+    },
+    "DUE-094": {
+      "cover": "projects/2867-gardens/hero/67a1c0e77c.jpg"
+    },
+    "DUE-095": {
+      "cover": "projects/2866-lush-valley-new-phase/hero/06cda7b2ee.png"
+    },
+    "DUE-133": {
+      "cover": "projects/2828-motion-collection/hero/df42fdf05f.png"
+    },
+    "DUE-154": {
+      "cover": "projects/2807-junction-business-park/hero/be5aa79909.jpg"
+    },
+    "DUE-160": {
+      "cover": "projects/2801-trophy-office-collection/hero/311a891f0b.png"
+    },
+    "DUE-165": {
+      "cover": "projects/2796-la-verde-signature/hero/cec778ae64.png"
+    },
+    "DUE-005": {
+      "cover": "projects/2956-monterra-bay/hero/9343cb8035.jpg"
+    },
+    "DUE-006": {
+      "cover": "projects/2955-one-26/hero/06716b1039.jpg"
+    },
+    "DUE-011": {
+      "cover": "projects/2950-b-hub/hero/673485ad5c.jpg"
+    },
+    "DUE-013": {
+      "cover": "projects/2948-mono-villa/hero/2626c60ee2.jpg"
+    },
+    "DUE-014": {
+      "cover": "projects/2947-avalon-new-cairo/hero/133ed4a458.jpg"
+    },
+    "DUE-015": {
+      "cover": "projects/2946-ozone-al-shorouk/hero/c3e5fcb1ae.jpg"
+    },
+    "DUE-016": {
+      "cover": "projects/2945-vessel-avenue-mall/hero/dd68cb8bf6.jpg"
+    },
+    "DUE-019": {
+      "cover": "projects/2942-cairo-plaza/hero/55e0deb432.jpg"
+    },
+    "DUE-020": {
+      "cover": "projects/2941-jadinah/hero/25b2fc5426.jpg"
+    },
+    "DUE-021": {
+      "cover": "projects/2940-park-valley-new-october/hero/07066a444a.png"
+    },
+    "DUE-022": {
+      "cover": "projects/2939-town-square/hero/9a166f6191.jpg"
+    },
+    "DUE-024": {
+      "cover": "projects/2937-the-avenue-boutique-residence/hero/add83f4d01.png"
+    },
+    "DUE-025": {
+      "cover": "projects/2936-eleve/hero/016d94cd99.png"
+    },
+    "DUE-026": {
+      "cover": "projects/2935-dayz-vil/hero/7f8844f8ea.png"
+    },
+    "DUE-028": {
+      "cover": "projects/2933-core-point/hero/04004abdbb.jpg"
+    },
+    "DUE-029": {
+      "cover": "projects/2932-eco-west-residence-2/hero/fbe7da9a2f.jpg"
+    },
+    "DUE-033": {
+      "cover": "projects/2928-palm-hills-one/hero/4e3ea7884b.png"
+    },
+    "DUE-034": {
+      "cover": "projects/2927-the-ritz-carlton-residences/hero/b4011f6de9.png"
+    },
+    "DUE-042": {
+      "cover": "projects/2919-sky-capital-view/hero/a18a532f1f.jpg"
+    },
+    "DUE-043": {
+      "cover": "projects/2918-sky-capital/hero/7cd0779bfa.jpg"
+    },
+    "DUE-044": {
+      "cover": "projects/2917-lakeside-villas/hero/acb975a917.png"
+    },
+    "DUE-045": {
+      "cover": "projects/2916-the-gio-villas/hero/8e7785cca4.jpg"
+    },
+    "DUE-051": {
+      "cover": "projects/2910-perla-gardens/hero/27778095ae.jpg"
+    },
+    "DUE-052": {
+      "cover": "projects/2909-rovan-palace/hero/39a89a93bf.jpg"
+    },
+    "DUE-054": {
+      "cover": "projects/2907-que-levard/hero/2aaeeb5aa9.jpg"
+    },
+    "DUE-055": {
+      "cover": "projects/2906-red-hills-sahl-hasheesh/hero/31c62be706.jpg"
+    },
+    "DUE-059": {
+      "cover": "projects/2902-o1-mall/hero/4086343911.jpg"
+    },
+    "DUE-060": {
+      "cover": "projects/2901-rosa-resort-ras-sudr/hero/f210a0723c.jpg"
+    },
+    "DUE-061": {
+      "cover": "projects/2900-nine-08-mall/hero/06ebb1b0b0.jpg"
+    },
+    "DUE-062": {
+      "cover": "projects/2899-terravibes/hero/1ad619cf7c.jpg"
+    },
+    "DUE-063": {
+      "cover": "projects/2898-avira-residence/hero/7e69b15308.jpg"
+    },
+    "DUE-064": {
+      "cover": "projects/2897-blue-hub-mall/hero/833aa2b16b.jpg"
+    },
+    "DUE-065": {
+      "cover": "projects/2896-solaya/hero/7f5e1d1b55.jpg"
+    },
+    "DUE-066": {
+      "cover": "projects/2895-nexora/hero/f8a16d7a46.jpg"
+    },
+    "DUE-067": {
+      "cover": "projects/2894-zaha-residence/hero/a7593ebc52.jpg"
+    },
+    "DUE-068": {
+      "cover": "projects/2893-the-square/hero/8e89f0761c.png"
+    },
+    "DUE-074": {
+      "cover": "projects/2887-mazeej/hero/b89f85b1a6.jpg"
+    },
+    "DUE-076": {
+      "cover": "projects/2885-collage-seasons/hero/79b867c234.png"
+    },
+    "DUE-078": {
+      "cover": "projects/2883-verona-north-coast/hero/550c547721.jpg"
+    },
+    "DUE-079": {
+      "cover": "projects/2882-canary-residence/hero/dffa113570.jpg"
+    },
+    "DUE-080": {
+      "cover": "projects/2881-the-central-park/hero/5f89723567.png"
+    },
+    "DUE-081": {
+      "cover": "projects/2880-sunray-lagoons-residences/hero/f53b90a97f.png"
+    },
+    "DUE-083": {
+      "cover": "projects/2878-u-icon/hero/5ae3cc267b.jpg"
+    },
+    "DUE-085": {
+      "cover": "projects/2876-cairo-capital-center/hero/5ea3fd6144.jpg"
+    },
+    "DUE-086": {
+      "cover": "projects/2875-ozone-mall/hero/67d8f73033.jpg"
+    },
+    "DUE-087": {
+      "cover": "projects/2874-elegantry-mall/hero/aa996dbbca.jpg"
+    },
+    "DUE-088": {
+      "cover": "projects/2873-north-plus/hero/a50cb70e84.jpg"
+    },
+    "DUE-090": {
+      "cover": "projects/2871-swiss-inn-tibia-hotel-residences/hero/d5096d6d3b.jpg"
+    },
+    "DUE-091": {
+      "cover": "projects/2870-kenan-tower/hero/0a11660abe.jpg"
+    },
+    "DUE-092": {
+      "cover": "projects/2869-gridline/hero/fa34668ed2.jpg"
+    },
+    "DUE-096": {
+      "cover": "projects/2865-steep-mall/hero/d128ccd02e.jpg"
+    },
+    "DUE-097": {
+      "cover": "projects/2864-valda-village/hero/45ca6ac6c1.jpg"
+    },
+    "DUE-098": {
+      "cover": "projects/2863-rove/hero/68df375b60.jpg"
+    },
+    "DUE-099": {
+      "cover": "projects/2862-napoli/hero/798ad0cb84.jpg"
+    },
+    "DUE-100": {
+      "cover": "projects/2861-my-dream/hero/363e14450d.jpg"
+    },
+    "DUE-101": {
+      "cover": "projects/2860-valora-residence/hero/4751eefb8e.jpg"
+    },
+    "DUE-102": {
+      "cover": "projects/2859-rio-villas/hero/567d1226b5.jpg"
+    },
+    "DUE-103": {
+      "cover": "projects/2858-pyramids-wales/hero/0e91ebad1a.jpg"
+    },
+    "DUE-106": {
+      "cover": "projects/2855-club-residence-o-west/hero/a8feeefeb7.png"
+    },
+    "DUE-107": {
+      "cover": "projects/2854-hillside-o-west/hero/18b0d3f6cd.png"
+    },
+    "DUE-113": {
+      "cover": "projects/2848-u-nurai/hero/ccc971ebcb.png"
+    },
+    "DUE-114": {
+      "cover": "projects/2847-retal-south-beach/hero/47fbbd14f0.jpg"
+    },
+    "DUE-115": {
+      "cover": "projects/2846-retal-north-beach/hero/9087c3dce2.jpg"
+    },
+    "DUE-116": {
+      "cover": "projects/2845-separate-buildings/hero/2ac5b9a434.jpg"
+    },
+    "DUE-117": {
+      "cover": "projects/2844-harmony-mall/hero/d7e4274c71.jpg"
+    },
+    "DUE-118": {
+      "cover": "projects/2843-horizon-canadian-hospital/hero/4454aeb55b.jpg"
+    },
+    "DUE-119": {
+      "cover": "projects/2842-maraya-plaza/hero/b4344f19ce.jpg"
+    },
+    "DUE-120": {
+      "cover": "projects/2841-pura-residence/hero/06a9df1424.jpg"
+    },
+    "DUE-121": {
+      "cover": "projects/2840-sky-gate-mall/hero/788beda800.jpg"
+    },
+    "DUE-123": {
+      "cover": "projects/2838-solo-residence/hero/1a1d9b839f.jpg"
+    },
+    "DUE-126": {
+      "cover": "projects/2835-rowaq-residence/hero/3d2f3d9614.jpg"
+    },
+    "DUE-127": {
+      "cover": "projects/2834-iona-residence/hero/0b865abdd5.jpg"
+    },
+    "DUE-128": {
+      "cover": "projects/2833-the-one/hero/1242c6de65.jpg"
+    },
+    "DUE-131": {
+      "cover": "projects/2830-elysium-compound/hero/04d2fd0c4e.jpg"
+    },
+    "DUE-132": {
+      "cover": "projects/2829-santorini-hills/hero/0a3dfdff8e.jpg"
+    },
+    "DUE-134": {
+      "cover": "projects/2827-katameya-40/hero/05a9808043.png"
+    },
+    "DUE-135": {
+      "cover": "projects/2826-the-villas-mountain-view-11/hero/b5594dd95b.png"
+    },
+    "DUE-137": {
+      "cover": "projects/2824-navy-26-mall/hero/9da220f239.png"
+    },
+    "DUE-139": {
+      "cover": "projects/2822-girona-4/hero/6e70248b4a.jpg"
+    },
+    "DUE-140": {
+      "cover": "projects/2821-girona-2/hero/e5683fbe40.jpg"
+    },
+    "DUE-141": {
+      "cover": "projects/2820-girona-1/hero/d5cc2588e1.jpg"
+    },
+    "DUE-145": {
+      "cover": "projects/2816-club-walk/hero/b082011671.png"
+    },
+    "DUE-146": {
+      "cover": "projects/2815-island-3-azha-sokhna/hero/b2f7d4723d.png"
+    },
+    "DUE-147": {
+      "cover": "projects/2814-jazeel-residences/hero/b6be2503d6.jpg"
+    },
+    "DUE-150": {
+      "cover": "projects/2811-sud-mall/hero/edcf6e4b6f.jpg"
+    },
+    "DUE-152": {
+      "cover": "projects/2809-eco-west/hero/17cdb79671.jpg"
+    },
+    "DUE-153": {
+      "cover": "projects/2808-o-riva/hero/6319b2089b.png"
+    },
+    "DUE-155": {
+      "cover": "projects/2806-creeks/hero/fdc2573b48.jpg"
+    },
+    "DUE-156": {
+      "cover": "projects/2805-turath-park/hero/3bb5356e87.jpg"
+    },
+    "DUE-158": {
+      "cover": "projects/2803-eden-walk/hero/88f9969097.jpg"
+    },
+    "DUE-159": {
+      "cover": "projects/2802-west-mark/hero/a74f70c77e.jpg"
+    },
+    "DUE-161": {
+      "cover": "projects/2800-apex90/hero/1c748eee39.jpg"
+    },
+    "DUE-166": {
+      "cover": "projects/2795-the-vie/hero/0ba06b25e8.jpg"
+    },
+    "DUE-167": {
+      "cover": "projects/2794-shams-soma/hero/7a6cf3d522.png"
+    },
+    "DUE-168": {
+      "cover": "projects/2793-assl-new-cairo/hero/390b1c4718.jpg"
+    },
+    "DUE-169": {
+      "cover": "projects/2792-orchard-villas-alburouj/hero/6153c19a38.png"
+    },
+    "DUE-170": {
+      "cover": "projects/2791-orb-towers/hero/dad53f9c6b.png"
+    },
+    "DUE-171": {
+      "cover": "projects/2790-vara-plaza/hero/14f513bed3.jpg"
+    },
+    "DUE-172": {
+      "cover": "projects/2789-lumia-malld/hero/c4481ac0c6.png"
+    },
+    "DUE-173": {
+      "cover": "projects/2788-lumia-grand-hotel/hero/41c48ba783.jpg"
+    },
+    "DUE-174": {
+      "cover": "projects/2787-lumia-crown-hotel/hero/bf3a44daef.jpg"
+    },
+    "DUE-175": {
+      "cover": "projects/2786-spade-mall/hero/fad2e6d791.jpg"
+    },
+    "DUE-176": {
+      "cover": "projects/2785-gardinn-solana-east/hero/1d2084ce67.png"
+    },
+    "DUE-178": {
+      "cover": "projects/2783-elm-tree-commercial-park-phase-2/hero/e65294cdcf.png"
+    },
+    "DUE-179": {
+      "cover": "projects/2782-central-gate/hero/d0212d5d08.jpg"
+    },
+    "DUE-180": {
+      "cover": "projects/2781-maydan/hero/80cd386007.jpg"
+    },
+    "DUE-181": {
+      "cover": "projects/2780-moment-community/hero/5673325abd.jpg"
+    },
+    "DUE-182": {
+      "cover": "projects/2779-select-mall/hero/fa71d740ae.jpg"
+    },
+    "DUE-183": {
+      "cover": "projects/2778-naseej-mall/hero/f73d944445.jpg"
+    },
+    "DUE-184": {
+      "cover": "projects/2777-opal/hero/ccd473f570.jpg"
+    },
+    "DUE-185": {
+      "cover": "projects/2776-first-mall/hero/0d11697bae.jpg"
+    },
+    "DUE-186": {
+      "cover": "projects/2775-o-jade-compound/hero/3264c2af40.jpg"
+    },
+    "DUE-187": {
+      "cover": "projects/2774-infinity-mall/hero/19ed0b7d61.jpg"
+    },
+    "DUE-188": {
+      "cover": "projects/2773-skies-beit-al-bahr/hero/f336ee9c63.png"
+    },
+    "DUE-189": {
+      "cover": "projects/2772-centria-and-verandas/hero/5aad19038a.jpg"
+    },
+    "DUE-190": {
+      "cover": "projects/2771-calista/hero/26d9401706.webp"
+    },
+    "DUE-191": {
+      "cover": "projects/2770-riseville/hero/40178a61fa.jpg"
+    },
+    "DUE-192": {
+      "cover": "projects/2769-hills-by-the-sea-beit-al-bahr/hero/49805dac07.png"
+    },
+    "DUE-193": {
+      "cover": "projects/2768-clan-residence/hero/bd2000a909.jpg"
+    },
+    "DUE-194": {
+      "cover": "projects/2767-najma-plaza-mall/hero/a36f601df4.jpg"
+    },
+    "DUE-198": {
+      "cover": "projects/2762-separate-buildings/hero/3c12023b49.jpg"
+    },
+    "DUE-199": {
+      "cover": "projects/2761-c-yard/hero/62281a7aea.png"
+    },
+    "DUE-200": {
+      "cover": "projects/2760-befit-living/hero/c2a9a81a74.png"
     }
   }
 }
