@@ -19,6 +19,7 @@
     "fetch:media": "node scripts/fetch-media.mjs",
     "catalog:auto": "node scripts/auto-catalog.mjs",
     "catalog:sync": "node scripts/sync-pf-nawy.mjs",
+    "catalog:new-capital": "node scripts/harvest-new-capital.mjs",
     "inventory:sync": "node scripts/sync-inventory.mjs",
     "logos:sync": "node scripts/sync-developer-logos.mjs",
     "media:enrich": "node scripts/enrich-media.mjs"

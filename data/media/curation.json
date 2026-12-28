@@ -1221,6 +1221,414 @@
     },
     "BM-079": {
       "cover": "projects/rixoz-mall-new-capital/hero/c5a305f9da.jpg"
+    },
+    "NC-222": {
+      "cover": "projects/capital-elite-developments/hero/6f09451e32.webp"
+    },
+    "NC-223": {
+      "cover": "projects/i-capital-developments/hero/e6520ea9e5.webp"
+    },
+    "NC-227": {
+      "cover": "projects/compound-botanica-new-capital-2026-prices-ngd-developments/hero/aa1263a890.webp"
+    },
+    "NC-224": {
+      "cover": "projects/cairo-capital-developments/hero/7ec92056e8.webp"
+    },
+    "NC-229": {
+      "cover": "projects/tycoon-tower-new-capital-2026-prices-nile-developments/hero/64c0571d4e.webp"
+    },
+    "NC-225": {
+      "cover": "projects/capital-link-developments/hero/037a239405.webp"
+    },
+    "NC-226": {
+      "cover": "projects/capital-hills-developments/hero/77132c5a61.webp"
+    },
+    "NC-228": {
+      "cover": "projects/mall-capital-hub-2-new-capital-2026-prices-sud-developments/hero/6c56a8c35e.webp"
+    },
+    "NC-231": {
+      "cover": "projects/compound-rosevil-residence-new-capital-2026-prices-sorouh-developments/hero/d13306b5e5.webp"
+    },
+    "NC-230": {
+      "cover": "projects/compound-sun-capital-october-2026-prices-arabia-holding/hero/04a3871da4.webp"
+    },
+    "NC-232": {
+      "cover": "projects/compound-grand-valleys-new-capital-2026-prices-mountain-view-developments/hero/74293eeb30.webp"
+    },
+    "NC-233": {
+      "cover": "projects/compound-sky-capital-view-new-capital-2026-prices-better-house-developments/hero/8d1b5527eb.webp"
+    },
+    "NC-234": {
+      "cover": "projects/compound-anakaji-new-capital-2026-prices-aqar-masr-developments/hero/8c3d50d152.webp"
+    },
+    "NC-235": {
+      "cover": "projects/compound-capital-gardens-mostakbal-city-2026-prices-palm-hills-developments/hero/9276e03083.webp"
+    },
+    "NC-237": {
+      "cover": "projects/vision-tower-new-capital-2026-prices-nig-developments/hero/30573b4b9c.webp"
+    },
+    "NC-236": {
+      "cover": "projects/mall-cairo-capital-center-new-cairo-2026-prices-catalyst-developments/hero/8d1543162c.webp"
+    },
+    "NC-238": {
+      "cover": "projects/mall-veni-new-capital-2026-prices-rayn-developments/hero/0e2953e0db.webp"
+    },
+    "NC-239": {
+      "cover": "projects/mall-vici-new-capital-2026-prices-rayn-developments/hero/4cfeb29c78.webp"
+    },
+    "NC-240": {
+      "cover": "projects/stone-capital-mall-new-capital-2026-prices-emerald-developments/hero/161e03cd15.webp"
+    },
+    "NC-241": {
+      "cover": "projects/compound-la-reva-new-capital-2026-prices-mag-developments/hero/4de294e56c.webp"
+    },
+    "NC-242": {
+      "cover": "projects/compound-hava-new-capital-2026-prices-qurtuba-developments/hero/e03c9f3e1b.webp"
+    },
+    "NC-243": {
+      "cover": "projects/compound-madai-new-capital-2026-prices-larz-developments/hero/284062a714.webp"
+    },
+    "NC-244": {
+      "cover": "projects/compound-chapters-new-capital-2026-prices-jadeer-group/hero/7edf7c7d6a.webp"
+    },
+    "NC-246": {
+      "cover": "projects/bloc-hub-tower-new-capital-2026-prices-bin-salem-developments/hero/62c442a2b8.webp"
+    },
+    "NC-245": {
+      "cover": "projects/regency-inn-hotel-new-capital-2026-prices-regency-urban-developments/hero/de7567f979.webp"
+    },
+    "NC-247": {
+      "cover": "projects/mall-blick-new-capital-2026-prices-hamat-properties/hero/6467bc2d32.webp"
+    },
+    "NC-248": {
+      "cover": "projects/mall-dao-tower-new-capital-2026-prices-aayan-developments/hero/cbc7b26f9e.webp"
+    },
+    "NC-249": {
+      "cover": "projects/long/hero/62c442a2b8.webp"
+    },
+    "NC-250": {
+      "cover": "projects/ready/hero/037a239405.webp"
+    },
+    "NC-251": {
+      "cover": "projects/ai-tower-new-capital-2026-prices-aliaa-investments-global/hero/a6355d387c.webp"
+    },
+    "NC-253": {
+      "cover": "projects/projects-under-5m-egp-in-new-capital/hero/037a239405.webp"
+    },
+    "NC-252": {
+      "cover": "projects/mall-9mc-new-capital-2026-prices-eliwah-group/hero/ee83a3b7c8.webp"
+    },
+    "NC-254": {
+      "cover": "projects/gt-business-city-new-capital-2026-prices-golden-town-development/hero/cbf43573fd.webp"
+    },
+    "NC-003": {
+      "cover": "projects/441-midtown-sky-mall/hero/d14db2be89.webp"
+    },
+    "NC-044": {
+      "cover": "projects/1463-jade-park/hero/d052fa5c77.webp"
+    },
+    "NC-078": {
+      "cover": "projects/755-moonreal-tower/hero/020f115b0f.webp"
+    },
+    "NC-119": {
+      "cover": "projects/463-festival-tower/hero/7dffdcff9e.webp"
+    },
+    "NC-118": {
+      "cover": "projects/447-pukka-l/hero/ac0d81a33c.webp"
+    },
+    "NC-131": {
+      "cover": "projects/748-taj-tower/hero/fa98441807.webp"
+    },
+    "NC-142": {
+      "cover": "projects/1253-swiss-belresidences/hero/3003cb14a0.webp"
+    },
+    "NC-153": {
+      "cover": "projects/1725-villa-mall-new-capital/hero/cc7e0bfb5a.webp"
+    },
+    "NC-158": {
+      "cover": "projects/1840-dejoya-4-strip-mall/hero/a51ac7ed76.webp"
+    },
+    "NC-183": {
+      "cover": "projects/781-talah/hero/ed58012655.webp"
+    },
+    "NC-255": {
+      "cover": "projects/hamat/hero/8529046341.webp"
+    },
+    "NC-257": {
+      "cover": "projects/chapters-residence/hero/9d25a0d79b.webp"
+    },
+    "NC-256": {
+      "cover": "projects/97-hills/hero/d392ca7921.webp"
+    },
+    "NC-195": {
+      "cover": "projects/1099-new-garden-city/hero/6ad94dabbd.webp"
+    },
+    "NC-258": {
+      "cover": "projects/al-maqsad-parks/hero/2ab1fa98ea.webp"
+    },
+    "NC-259": {
+      "cover": "projects/jadeer-r8/hero/f73221b79f.webp"
+    },
+    "NC-261": {
+      "cover": "projects/sage/hero/eb01e1e363.webp"
+    },
+    "NC-262": {
+      "cover": "projects/sky-capital-view/hero/5789f83ab4.webp"
+    },
+    "NC-260": {
+      "cover": "projects/canyon-8/hero/81fa8d2641.webp"
+    },
+    "NC-263": {
+      "cover": "projects/light-city/hero/fdf4fbf779.webp"
+    },
+    "NC-264": {
+      "cover": "projects/defaf/hero/2aac5d9187.webp"
+    },
+    "NC-056": {
+      "cover": "projects/2199-upmount/hero/d479b1b8e3.webp"
+    },
+    "NC-066": {
+      "cover": "projects/500-la-capitale/hero/7667845c00.webp"
+    },
+    "NC-265": {
+      "cover": "projects/mamsha-avenue/hero/9144c724d3.webp"
+    },
+    "NC-051": {
+      "cover": "projects/1830-40-square/hero/57ec790737.webp"
+    },
+    "NC-266": {
+      "cover": "projects/la-reva/hero/74a73f9f49.webp"
+    },
+    "NC-267": {
+      "cover": "projects/winter-park/hero/c8e3057527.webp"
+    },
+    "NC-268": {
+      "cover": "projects/madai/hero/8f24f979b6.webp"
+    },
+    "NC-107": {
+      "cover": "projects/1815-lagoons-new-capital/hero/898036979f.webp"
+    },
+    "NC-269": {
+      "cover": "projects/the-park-il-bosco/hero/f0a63956a4.webp"
+    },
+    "NC-200": {
+      "cover": "projects/1227-city-oval/hero/d610f783ac.webp"
+    },
+    "NC-091": {
+      "cover": "projects/1063-lumia-residence-new-capital/hero/c174713e62.webp"
+    },
+    "NC-270": {
+      "cover": "projects/qamari-residence/hero/a450094a6a.webp"
+    },
+    "NC-166": {
+      "cover": "projects/389-the-meadows-il-bosco/hero/da546e7b7a.webp"
+    },
+    "NC-151": {
+      "cover": "projects/1594-mamsha-vista/hero/4cb301a101.webp"
+    },
+    "NC-271": {
+      "cover": "projects/capital-prime-business-complex/hero/9ccf6c4a88.webp"
+    },
+    "NC-272": {
+      "cover": "projects/haven-business-tower/hero/18b89a6374.webp"
+    },
+    "NC-273": {
+      "cover": "projects/grand-valleys/hero/fe9ad862cc.webp"
+    },
+    "NC-104": {
+      "cover": "projects/1508-diplo-east/hero/f395a93c32.webp"
+    },
+    "NC-274": {
+      "cover": "projects/gusko-mall/hero/feb705c411.webp"
+    },
+    "NC-275": {
+      "cover": "projects/ravie/hero/0f55494491.webp"
+    },
+    "NC-018": {
+      "cover": "projects/684-modon-mega-towers/hero/241f833b3f.webp"
+    },
+    "NC-192": {
+      "cover": "projects/1012-mamsha-views/hero/29ad719d5d.webp"
+    },
+    "NC-276": {
+      "cover": "projects/genesis-tower/hero/6637542f80.webp"
+    },
+    "NC-277": {
+      "cover": "projects/rhodes/hero/744875ca41.webp"
+    },
+    "NC-138": {
+      "cover": "projects/1015-mamsha-gardens/hero/659e155f7a.webp"
+    },
+    "NC-165": {
+      "cover": "projects/385-oia-compound/hero/2bca264edc.webp"
+    },
+    "NC-060": {
+      "cover": "projects/372-al-maqsad-residences/hero/b3c0563996.webp"
+    },
+    "NC-144": {
+      "cover": "projects/1302-the-islands/hero/f6b768e8dc.webp"
+    },
+    "NC-278": {
+      "cover": "projects/dejoya-4/hero/99a696b23e.webp"
+    },
+    "NC-279": {
+      "cover": "projects/garden-city-heights/hero/da57125ef0.webp"
+    },
+    "NC-009": {
+      "cover": "projects/480-atika/hero/6c5caac8c7.webp"
+    },
+    "NC-280": {
+      "cover": "projects/tiba-rose/hero/f0c039c760.webp"
+    },
+    "NC-061": {
+      "cover": "projects/432-il-mondo/hero/fa629122d7.webp"
+    },
+    "NC-281": {
+      "cover": "projects/anakaji/hero/230729400b.webp"
+    },
+    "NC-282": {
+      "cover": "projects/ion/hero/c89e143fd2.webp"
+    },
+    "NC-186": {
+      "cover": "projects/867-ray-residence/hero/a81811d57b.webp"
+    },
+    "NC-283": {
+      "cover": "projects/mayadin-new-capital-compound/hero/8cc8b6bd36.webp"
+    },
+    "NC-146": {
+      "cover": "projects/1410-rosevil/hero/d8dfd49419.webp"
+    },
+    "NC-284": {
+      "cover": "projects/mak-light-city-3/hero/4d179d4cc4.webp"
+    },
+    "NC-204": {
+      "cover": "projects/1361-lumia-lagoons/hero/4e86998fd1.webp"
+    },
+    "NC-086": {
+      "cover": "projects/888-floria-5/hero/0fb592cbe6.webp"
+    },
+    "NC-285": {
+      "cover": "projects/suli-gulf-residence/hero/fce9e83ee5.webp"
+    },
+    "NC-127": {
+      "cover": "projects/602-d-square/hero/0191c8a433.webp"
+    },
+    "NC-135": {
+      "cover": "projects/952-golden-eagle/hero/170e18214b.webp"
+    },
+    "NC-141": {
+      "cover": "projects/1127-menorca/hero/7f69932ab8.webp"
+    },
+    "NC-286": {
+      "cover": "projects/park-lane/hero/0cec61c824.webp"
+    },
+    "NC-287": {
+      "cover": "projects/baroque/hero/80f98eca00.webp"
+    },
+    "NC-079": {
+      "cover": "projects/778-la-verde-casette/hero/07d1ce11c6.webp"
+    },
+    "NC-137": {
+      "cover": "projects/998-capital-heights-2/hero/ad3f4c3d0c.webp"
+    },
+    "NC-288": {
+      "cover": "projects/stau/hero/f8f0b06b0d.webp"
+    },
+    "NC-289": {
+      "cover": "projects/stella-park/hero/79e19d7cd3.webp"
+    },
+    "NC-290": {
+      "cover": "projects/roses/hero/e4803d3dd5.webp"
+    },
+    "NC-291": {
+      "cover": "projects/ri8-residence/hero/f493132102.webp"
+    },
+    "NC-292": {
+      "cover": "projects/town-gate/hero/3238ac63f1.webp"
+    },
+    "NC-293": {
+      "cover": "projects/moraya/hero/cba79eadb8.webp"
+    },
+    "NC-162": {
+      "cover": "projects/296-bleu-vert/hero/28395a3ad3.webp"
+    },
+    "NC-294": {
+      "cover": "projects/tycoon/hero/f47f20fbc1.webp"
+    },
+    "NC-295": {
+      "cover": "projects/green-avenue/hero/05f2157433.webp"
+    },
+    "NC-020": {
+      "cover": "projects/777-la-verde-new-capital/hero/0bdff9cd90.webp"
+    },
+    "NC-013": {
+      "cover": "projects/544-serrano/hero/c1973d2bf9.webp"
+    },
+    "NC-126": {
+      "cover": "projects/546-the-curve/hero/fbef9fb189.webp"
+    },
+    "NC-296": {
+      "cover": "projects/tonino-lamborghini-compound/hero/7d46def6b1.webp"
+    },
+    "NC-297": {
+      "cover": "projects/residence-eight/hero/53b89a21c7.webp"
+    },
+    "NC-090": {
+      "cover": "projects/1035-catalan-mall/hero/8ff930c07f.webp"
+    },
+    "NC-133": {
+      "cover": "projects/801-the-city-valley/hero/de083f7b61.webp"
+    },
+    "NC-025": {
+      "cover": "projects/845-capital-heights-1/hero/dea4b420d8.webp"
+    },
+    "NC-298": {
+      "cover": "projects/de-joya/hero/c8ddb57a0b.webp"
+    },
+    "NC-032": {
+      "cover": "projects/1025-elite-park/hero/0cb3fbeee9.webp"
+    },
+    "NC-171": {
+      "cover": "projects/494-entrada/hero/8e601043f2.webp"
+    },
+    "NC-073": {
+      "cover": "projects/673-oaks-egypt/hero/4ffae4e567.webp"
+    },
+    "NC-299": {
+      "cover": "projects/pukka-new-capital/hero/2cad4621f0.webp"
+    },
+    "NC-070": {
+      "cover": "projects/617-yaru/hero/307f415feb.webp"
+    },
+    "NC-085": {
+      "cover": "projects/878-venia/hero/d0e7cc86b8.webp"
+    },
+    "NC-300": {
+      "cover": "projects/botanica/hero/efb1ba6c82.webp"
+    },
+    "NC-181": {
+      "cover": "projects/691-oro-new-capital/hero/d61ca49462.webp"
+    },
+    "NC-075": {
+      "cover": "projects/726-kardia/hero/1230de1950.webp"
+    },
+    "NC-002": {
+      "cover": "projects/297-scenario/hero/14243c2913.webp"
+    },
+    "NC-117": {
+      "cover": "projects/443-midtown-new-capital-villa/hero/f0218259ec.webp"
+    },
+    "NC-001": {
+      "cover": "projects/264-la-vista-city/hero/483b067276.webp"
+    },
+    "NC-301": {
+      "cover": "projects/zad-residence/hero/597a516446.webp"
+    },
+    "NC-302": {
+      "cover": "projects/la-capitale-suite-lagoons/hero/be01e570be.webp"
+    },
+    "NC-059": {
+      "cover": "projects/281-armonia/hero/9438e08f42.webp"
     }
   }
 }

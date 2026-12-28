@@ -1,0 +1,17 @@
+{
+  "ranAt": "2026-12-28T11:38:04.611Z",
+  "elapsedSec": 33.9,
+  "llmTokensUsed": 0,
+  "totalSiteProjects": 584,
+  "totalNewCapitalProjects": 319,
+  "newCapitalAddedThisRun": 254,
+  "breakdown": {
+    "fromPF": 0,
+    "fromNawy": 221,
+    "fromCG": 33,
+    "soldOutCount": 102
+  },
+  "ncWithImages": 108,
+  "imagesDownloaded": 227,
+  "masterplansAdded": 19
+}
