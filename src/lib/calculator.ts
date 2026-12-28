@@ -69,17 +69,23 @@ export function safeUrl(u: unknown): string | null {
 }
 
 export function normalizeDigits(s: unknown): string {
-  return String(s ?? '').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+  return String(s ?? '')
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/٬/g, ',')
+    .replace(/٫/g, '.');
 }
 
-export function parseNumericValue(raw: unknown): number | null {
+export function parseNumericValue(raw: unknown, allowMillions = false): number | null {
   const s = normalizeDigits(raw).trim();
   if (!s) return null;
-  const m = s.match(/(-?[\d][\d,.]*)\s*(m\b|million|مليون)?/i);
+  const re = allowMillions
+    ? /(-?[\d][\d,.]*)\s*(m\b|million|مليون)?/i
+    : /(-?[\d][\d,.]*)/;
+  const m = s.match(re);
   if (!m) return null;
   let n = parseFloat(m[1]!.replace(/,/g, ''));
   if (!Number.isFinite(n)) return null;
-  if (m[2]) n *= 1_000_000;
+  if (allowMillions && m[2]) n *= 1_000_000;
   return n;
 }
 
@@ -104,11 +110,13 @@ export function normText(s: string): string {
 }
 
 const AREA_ALIASES: [RegExp, string, string][] = [
-  [/new\s*cairo|القاهرة\s*الجديد|التجمع|المستقبل|mostakbal|shorouk|الشروق/i, 'New Cairo', 'القاهرة الجديدة'],
-  [/new\s*capital|العاصم[ةه]\s*الاداري/i, 'New Capital City', 'العاصمة الإدارية'],
-  [/north\s*coast|الساحل\s*الشمالي|رأس\s*الحكم|راس\s*الحكم|العلمين/i, 'North Coast', 'الساحل الشمالي'],
+  [/new\s*cairo|القاهرة\s*الجديد|التجمع/i, 'New Cairo', 'القاهرة الجديدة'],
+  [/mostakbal|المستقبل/i, 'Mostakbal City', 'المستقبل سيتي'],
+  [/shorouk|الشروق/i, 'El Shorouk', 'الشروق'],
+  [/new\s*(?:administrative\s*)?capital|العاصم[ةه]\s*ال[إا]داري/i, 'New Capital City', 'العاصمة الإدارية'],
+  [/north\s*coast|الساحل\s*الشمالي|ر[أا]س\s*الحكم|العلمين/i, 'North Coast', 'الساحل الشمالي'],
   [/zayed|زايد/i, 'Sheikh Zayed', 'الشيخ زايد'],
-  [/october|اكتوبر|أكتوبر/i, '6th of October City', 'السادس من أكتوبر'],
+  [/october|[أا]كتوبر/i, '6th of October City', 'السادس من أكتوبر'],
   [/sokhna|السخن[ةه]/i, 'Ain Sokhna', 'العين السخنة'],
 ];
 
@@ -231,7 +239,7 @@ export function parseCsvStock(csvText: string, today = new Date().toISOString().
   const iType = findCol(hdr, ['type', 'unit type', 'property type', 'النوع', 'نوع الوحده'], [/\btype\b|نوع/], [/price|سعر/]);
   const iBeds = findCol(hdr, ['bedrooms', 'beds', 'br', 'غرف', 'عدد الغرف'], [/bed|غرف/]);
   const iSqm = findCol(hdr, ['sqm', 'area sqm', 'bua', 'size', 'المساحه', 'مساحه'], [/sqm|bua|size|m2|مساح/], [/price|per|سعر/]);
-  const iPrice = findCol(hdr, ['price', 'total price', 'unit price', 'السعر', 'سعر الوحده', 'اجمالي السعر'], [/price|سعر/], [/per\s*sqm|per\s*m|meter|متر|down|مقدم/]);
+  const iPrice = findCol(hdr, ['price', 'total price', 'unit price', 'السعر', 'سعر الوحده', 'اجمالي السعر'], [/price|سعر/], [/(?:per|\/)\s*(?:sqm|m2|m\b|meter)|متر|down|مقدم/]);
   const iDp = findCol(hdr, ['dp pct', 'dp', 'down payment', 'down payment pct', 'المقدم', 'نسبه المقدم'], [/\bdp\b|down\s*payment|مقدم/]);
   const iYrs = findCol(hdr, ['years', 'installment years', 'term', 'سنوات', 'سنوات التقسيط'], [/year|term|سنوات|سنه/], [/deliv|handover|تسليم/]);
   const iDel = findCol(hdr, ['delivery', 'delivery year', 'handover', 'التسليم', 'سنه التسليم'], [/deliv|handover|تسليم/]);
@@ -246,25 +254,30 @@ export function parseCsvStock(csvText: string, today = new Date().toISOString().
 
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i]!;
-    const price = parseNumericValue(r[iPrice]);
+    const price = parseNumericValue(r[iPrice], true);
     if (price == null || price < 300_000) {
       skipped++;
       continue;
     }
 
-    // Down payment: preserve explicit 0%, detect EGP amount (>100), default to 10% only when blank/invalid
+    // Down payment: preserve explicit 0%, reject >100% or implausible amounts (<1% of price or >price)
     const dpRaw = iDp >= 0 ? normalizeDigits(r[iDp] ?? '').trim() : '';
     let dpPct = 10;
+    let exactDpEgp: number | null = null;
     let assumedDp = false;
     if (dpRaw === '') {
       assumedDp = true;
     } else {
-      const parsedDp = parseNumericValue(dpRaw);
+      const hasPctSign = dpRaw.includes('%');
+      const parsedDp = parseNumericValue(dpRaw, !hasPctSign);
       if (parsedDp == null || parsedDp < 0) {
         assumedDp = true;
+      } else if (hasPctSign) {
+        if (parsedDp > 100) { skipped++; continue; }
+        dpPct = parsedDp;
       } else if (parsedDp > 100) {
-        // Treated as EGP amount only if <= price; otherwise invalid row
-        if (parsedDp > price) { skipped++; continue; }
+        if (parsedDp > price || parsedDp < price * 0.01) { skipped++; continue; }
+        exactDpEgp = Math.round(parsedDp);
         dpPct = Math.round((parsedDp / price) * 1000) / 10;
       } else {
         dpPct = parsedDp;
@@ -278,7 +291,7 @@ export function parseCsvStock(csvText: string, today = new Date().toISOString().
     if (yrsRaw === '') {
       assumedYrs = true;
     } else {
-      const parsedYrs = parseNumericValue(yrsRaw);
+      const parsedYrs = parseNumericValue(yrsRaw, false);
       if (parsedYrs == null || parsedYrs < 1 || parsedYrs > 25) {
         assumedYrs = true;
       } else {
@@ -287,11 +300,16 @@ export function parseCsvStock(csvText: string, today = new Date().toISOString().
     }
 
     const sched = calcSchedule(price, dpPct, years);
+    if (exactDpEgp != null) {
+      sched.downPaymentEgp = exactDpEgp;
+      sched.monthlyEgp = Math.round(Math.max(0, price - exactDpEgp) / (sched.years * 12));
+      sched.quarterlyEgp = Math.round(sched.monthlyEgp * 3);
+    }
     const pName = (iProj >= 0 && r[iProj]) || `Live Unit ${i}`;
     const areaObj = normalizeArea(iArea >= 0 ? r[iArea] || '' : '');
-    const bedsVal = iBeds >= 0 ? parseNumericValue(r[iBeds]) : null;
-    const sqmVal = iSqm >= 0 ? parseNumericValue(r[iSqm]) : null;
-    const delVal = iDel >= 0 ? parseNumericValue(r[iDel]) : null;
+    const bedsVal = iBeds >= 0 ? parseNumericValue(r[iBeds], false) : null;
+    const sqmVal = iSqm >= 0 ? parseNumericValue(r[iSqm], false) : null;
+    const delVal = iDel >= 0 ? parseNumericValue(r[iDel], false) : null;
     const unitType = (iType >= 0 && r[iType]) || 'Unit';
 
     out.push({

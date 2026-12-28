@@ -123,7 +123,7 @@ const CANON_TYPE = [
   [/studio/i, 'Studio', 'استوديو'],
   [/villa|stand\s*alone/i, 'Villa', 'فيلا مستقلة'],
   [/hotel|serviced/i, 'Serviced Apartment', 'شقة فندقية'],
-  [/apart|flat|resid/i, 'Apartment', 'شقة'],
+  [/apart|flat/i, 'Apartment', 'شقة'],
   [/office|admin/i, 'Office', 'مكتب إداري'],
   [/clinic|medical/i, 'Clinic', 'عيادة طبية'],
   [/retail|shop|commercial|mall|store/i, 'Commercial', 'تجاري'],
@@ -131,17 +131,22 @@ const CANON_TYPE = [
   [/cabin/i, 'Cabin', 'كابينة'],
   [/vacation|coastal/i, 'Chalet', 'شاليه'],
   [/mixed/i, 'Mixed-Use', 'متعدد الاستخدام'],
+  [/resid/i, 'Residential', 'وحدة سكنية'],
 ];
 
-function canonicalUnitType(raw, fallbackCat = 'residential') {
+function canonicalUnitType(raw, fallbackCat = 'residential', projectName = '') {
   const s = String(raw || '').replace(/[_-]+/g, ' ').trim();
   for (const [re, en, ar] of CANON_TYPE) {
     if (re.test(s)) return { en, ar };
   }
+  const pn = String(projectName || '');
+  for (const [re, en, ar] of CANON_TYPE.slice(0, 12)) {
+    if (re.test(pn)) return { en, ar };
+  }
   for (const [re, en, ar] of CANON_TYPE) {
     if (re.test(String(fallbackCat || ''))) return { en, ar };
   }
-  return { en: 'Apartment', ar: 'شقة' };
+  return { en: 'Residential', ar: 'وحدة سكنية' };
 }
 
 async function main() {
@@ -244,7 +249,7 @@ async function main() {
     const dpInfo = parseDownPaymentPct(p.paymentPlan);
     const yrInfo = parseYears(p.paymentPlan);
     const sched = calcSchedule(price, dpInfo.val, yrInfo.val);
-    const baseType = canonicalUnitType((p.unitTypes || '').split(/,|;|\band\b|،/)[0]?.trim(), p.typeCategory);
+    const baseType = canonicalUnitType((p.unitTypes || '').split(/,|;|\band\b|،/)[0]?.trim(), p.typeCategory, p.name.en);
 
     inventory.push({
       unitId: `${p.id}-1`,

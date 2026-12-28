@@ -131,6 +131,25 @@ describe('RFC-4180 CSV Import Edge Cases (Opus Audit Regressions)', () => {
     assert.equal(parseCsvRows('a,b\rc,d').length, 2);
   });
 
+  it('rejects >100% down payments, parses "165 m²" without multiplying by 1M, and keeps El Shorouk distinct from New Cairo', () => {
+    const csv = [
+      'project,area,sqm,price,dp_pct,years',
+      'BadPct1,New Cairo,165 m²,14500000,150%,8',
+      'BadPct2,New Cairo,165 m²,14500000,150,8',
+      'GoodRow,El Shorouk,"165 m²","١٤٬٥٠٠٬٠٠٠",10,8',
+      'CapRow,"العاصمة الإدارية",120 m,7300000,1000000,8',
+    ].join('\n');
+    const res = parseCsvStock(csv, '2026-12-28');
+    assert.equal(res.units.length, 2);
+    assert.equal(res.skipped, 2);
+    assert.equal(res.units[0].areaEn, 'El Shorouk');
+    assert.equal(res.units[0].areaSqm, 165);
+    assert.equal(res.units[0].priceEgp, 14_500_000);
+    assert.equal(res.units[1].areaEn, 'New Capital City');
+    assert.equal(res.units[1].areaSqm, 120);
+    assert.equal(res.units[1].downPaymentEgp, 1_000_000);
+  });
+
   it('returns an explicit error when 0 valid units import', () => {
     const res = parseCsvStock('project,price\nTooCheap,500\n');
     assert.equal(res.units.length, 0);
