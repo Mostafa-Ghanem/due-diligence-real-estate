@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import { contentRepository } from '../lib/data/repository';
+import { projectMedia } from '../lib/media';
+import { priceNumber } from '../lib/facts';
+import { developerHref, type AreaInfo } from '../lib/taxonomy';
+import { site } from '../config/site';
+interface Props { area: AreaInfo; lang: 'en' | 'ar' }
+const { area, lang } = Astro.props;
+const ar = lang === 'ar';
+const arrow = ar ? '←' : '→';
+const p = ar ? '/ar' : '';
+const name = ar ? area.ar : area.en;
+const c = area.content[lang];
+const all = contentRepository.all().filter((x) => x.area.en === area.en);
+const withImg = (l: typeof all) => [...l].sort((a, b) => (projectMedia(a.id).cover ? 0 : 1) - (projectMedia(b.id).cover ? 0 : 1));
+const residential = all.filter((x) => x.typeCategory !== 'commercial');
+const prices = residential.map(priceNumber).filter((n): n is number => n != null).sort((a, b) => a - b);
+const median = prices.length ? prices[Math.floor(prices.length / 2)] : null;
+const fmt = (n: number) => { const m = Math.round((n / 1e6) * 10) / 10; return ar ? `${m} مليون ج.م` : `EGP ${m}M`; };
+const ready = withImg(all.filter((x) => x.statusCode === 'ready'));
+const launches = withImg(all.filter((x) => x.statusCode === 'new-launch'));
+const devs = Object.entries(all.reduce((a, x) => ((a[x.developer] = (a[x.developer] || 0) + 1), a), {} as Record<string, number>)).sort((a, b) => b[1] - a[1]).slice(0, 8);
+const coverProject = withImg(residential)[0];
+const hero = coverProject ? projectMedia(coverProject.id).cover : null;
+const t = ar
+  ? { title: `مشروعات ${name} 2026 — الأسعار وخطط السداد | D.U.E Diligence العقارية`, desc: `دليل ${name}: ${all.length} مشروع بأسعار منشورة وخطط سداد ومواعيد تسليم ومطورين.`, crumbs: 'المناطق', projects: 'مشروع', from: 'أقل سعر منشور', median: 'متوسط السعر المبدئي', devs: 'مطور', sub: 'أهم المناطق الفرعية', allH: `كل مشروعات ${name}`, readyH: 'جاهز للاستلام', launchH: 'إطلاقات جديدة', devH: `أشهر المطورين في ${name}`, map: 'الخريطة', faq: 'أسئلة شائعة', note: 'المؤشرات محسوبة من الأسعار المبدئية المنشورة للمشروعات السكنية والساحلية المدرجة على D.U.E Diligence العقارية، وليست متوسط سوق رسمي.', view: 'عرض بالفلاتر' }
+  : { title: `${name} projects 2026 — prices & payment plans | D.U.E Diligence Real Estate`, desc: `${name} guide: ${all.length} projects with published prices, payment plans, delivery dates and developers.`, crumbs: 'Areas', projects: 'projects', from: 'Lowest published price', median: 'Median starting price', devs: 'developers', sub: 'Key sub-areas', allH: `All projects in ${name}`, readyH: 'Ready to move', launchH: 'New launches', devH: `Leading developers in ${name}`, map: 'Map', faq: 'Frequently asked questions', note: 'Indicators are calculated from the published starting prices of residential and coastal projects listed on D.U.E Diligence Real Estate, not an official market average.', view: 'Open with filters' };
+const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<BaseLayout title={t.title} description={t.desc} lang={lang} canonical={`${site.url}${p}/areas/${area.slug}/`} alternate={`${site.url}${ar ? '' : '/ar'}/areas/${area.slug}/`} image={hero?.url}>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)}/>
+<section class="hero hero-area">
+  {hero && <div class="hero-media"><img src={hero.url} alt={name} fetchpriority="high"/></div>}
+  <div class="container hero-inner">
+    <nav class="crumbs crumbs-light"><a href={`${p}/`}>{ar ? 'الرئيسية' : 'Home'}</a><span>/</span><span>{t.crumbs}</span><span>/</span><span>{name}</span></nav>
+    <h1 class="display">{name}</h1>
+    <div class="stat-row">
+      <div><strong>{all.length}</strong><span>{t.projects}</span></div>
+      {prices.length > 0 && <div><strong>{fmt(prices[0]!)}</strong><span>{t.from}</span></div>}
+      {median && <div><strong>{fmt(median)}</strong><span>{t.median}</span></div>}
+      <div><strong>{new Set(all.map((x) => x.developer)).size}</strong><span>{t.devs}</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight"><div class="container area-intro">
+  <p class="lead" style="color:var(--text);max-width:75ch">{c.intro}</p>
+  <div><span class="label">{t.sub}</span><div class="pills" style="margin-top:12px">{c.subAreas.map((s) => <span class="pill">{s}</span>)}</div></div>
+  <p class="area-note">{t.note}</p>
+</div></section>
+
+{launches.length > 0 && <section class="section section-warm" style="padding-top:var(--s12)"><div class="container"><div class="section-head"><h2 class="h2">{t.launchH}</h2><a class="link-arrow" href={`${p}/projects/?area=${encodeURIComponent(area.en)}&status=new-launch`}>{t.view} {arrow}</a></div><div class="cards rail">{launches.slice(0, 3).map((x) => <ProjectCard project={x} lang={lang}/>)}</div></div></section>}
+{ready.length > 0 && <section class="section"><div class="container"><div class="section-head"><h2 class="h2">{t.readyH}</h2><a class="link-arrow" href={`${p}/projects/?area=${encodeURIComponent(area.en)}&status=ready`}>{t.view} {arrow}</a></div><div class="cards rail">{ready.slice(0, 3).map((x) => <ProjectCard project={x} lang={lang}/>)}</div></div></section>}
+
+<section class="section" id="developers" style="padding-top:0"><div class="container"><div class="section-head"><h2 class="h2">{t.devH}</h2></div>
+  <div class="devs">{devs.map(([d, n]) => <a class="dev" href={developerHref(d, lang)}><strong>{d}</strong><span>{n} {t.projects}</span></a>)}</div>
+</div></section>
+
+<section class="section section-warm"><div class="container"><div class="section-head"><h2 class="h2">{t.allH} ({all.length})</h2><a class="link-arrow" href={`${p}/projects/?area=${encodeURIComponent(area.en)}`}>{t.view} {arrow}</a></div>
+  <div class="cards">{withImg(all).map((x) => <ProjectCard project={x} lang={lang}/>)}</div>
+</div></section>
+
+<section class="section"><div class="container area-bottom">
+  <div><h2 class="h2" style="margin-bottom:20px">{t.map}</h2><div class="map"><iframe title={t.map} loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(area.en + ' Egypt')}&z=11&output=embed`}></iframe></div></div>
+  <div class="faq"><h2 class="h2" style="margin-bottom:12px">{t.faq}</h2>{c.faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</div></section>
+</BaseLayout>

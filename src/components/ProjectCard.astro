@@ -1,0 +1,27 @@
+---
+import type { Project } from '../lib/data/schema';
+import { projectMedia } from '../lib/media';
+import { editorial } from '../lib/editorial';
+import { formatPrice, paymentSummary, deliveryLabel, statusLabel } from '../lib/facts';
+interface Props { project: Project; lang: 'en' | 'ar'; eager?: boolean }
+const { project: p, lang, eager = false } = Astro.props;
+const ar = lang === 'ar';
+const media = projectMedia(p.id);
+const price = formatPrice(p, lang);
+const pay = paymentSummary(p, lang);
+const delivery = deliveryLabel(p, lang);
+const status = statusLabel(p, lang);
+const name = ar ? editorial(p.id, 'ar').name || p.name.ar || p.name.en : p.name.en;
+const href = `${ar ? '/ar' : ''}/projects/${p.slug}/`;
+---
+<a class="card" href={href}>
+  <div class="card-media">
+    {media.cover ? <img src={media.cover.url} alt={name} loading={eager ? 'eager' : 'lazy'} width={media.cover.width ?? undefined} height={media.cover.height ?? undefined}/> : <div class="card-empty">{ar ? 'الصور قريبًا' : 'Photos coming soon'}</div>}
+    {status && <span class={`card-tag${p.statusCode === 'new-launch' ? ' is-new' : ''}`}>{status}</span>}
+    {media.count > 1 && <span class="card-count">{media.count} {ar ? 'صورة' : 'photos'}</span>}
+  </div>
+  <div class="card-meta"><span>{ar ? p.area.ar || p.area.en : p.area.en}</span><span aria-hidden="true">·</span><span>{p.developer}</span></div>
+  <div class="card-title">{name}</div>
+  {price && <div class="card-price"><span>{ar ? 'يبدأ من' : 'From'}</span><span class="price">{price}</span></div>}
+  {(pay || delivery) && <div class="card-specs">{pay && <span class="spec">{pay}</span>}{delivery && <span class="spec">{delivery}</span>}</div>}
+</a>

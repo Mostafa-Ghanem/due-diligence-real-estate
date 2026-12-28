@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import { contentRepository } from '../lib/data/repository';
+import { projectMedia } from '../lib/media';
+import { priceNumber, installmentYears } from '../lib/facts';
+import { site } from '../config/site';
+interface Props { lang: 'en' | 'ar' }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const p = ar ? '/ar' : '';
+const q = Astro.url.searchParams;
+const text = (q.get('q') ?? '').trim();
+const norm = (v: string) => v.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+const f = { area: q.get('area') ?? '', type: q.get('type') ?? '', budget: q.get('budget') ?? '', delivery: q.get('delivery') ?? '', status: q.get('status') ?? '', developer: q.get('developer') ?? '', years: q.get('years') ?? '', sort: q.get('sort') ?? '' };
+const all = contentRepository.all();
+let list = all.filter((x) => {
+  if (text) { const hay = norm([x.name.en, x.name.ar, x.area.en, x.area.ar, x.developer].join(' ')); if (!norm(text).split(/\s+/).every((w) => hay.includes(w))) return false; }
+  if (f.area && x.area.en !== f.area) return false;
+  if (f.type && x.typeCategory !== f.type) return false;
+  if (f.developer && x.developer !== f.developer) return false;
+  if (f.status && x.statusCode !== f.status) return false;
+  if (f.budget) { const [lo, hi] = f.budget.split('-').map((n) => (n ? Number(n) * 1e6 : null)); const n = priceNumber(x); if (n == null || (lo != null && n < lo) || (hi != null && n > hi)) return false; }
+  if (f.delivery) { if (f.delivery === 'ready') { if (x.statusCode !== 'ready') return false; } else if (f.delivery === '2027') { if (!x.deliveryYear || x.deliveryYear > 2027) return false; } else if (!x.deliveryYear || x.deliveryYear < 2028) return false; }
+  if (f.years && (installmentYears(x) ?? 0) < Number(f.years)) return false;
+  return true;
+});
+// Default sort: newest to oldest (by launchDate / launchOrder when set), with photographed projects prioritized on ties.
+const hasImg = (x: typeof all[number]) => (projectMedia(x.id).cover ? 0 : 1);
+const launchKey = (x: typeof all[number]) => x.launchDate ?? '';
+const launchRank = (x: typeof all[number]) => x.launchOrder ?? Number.MAX_SAFE_INTEGER;
+const compareNewest = (a: typeof all[number], b: typeof all[number]) =>
+  launchKey(b).localeCompare(launchKey(a)) || launchRank(a) - launchRank(b) || hasImg(a) - hasImg(b);
+if (f.sort === 'price-asc') list.sort((a, b) => (priceNumber(a) ?? 9e12) - (priceNumber(b) ?? 9e12));
+else if (f.sort === 'price-desc') list.sort((a, b) => (priceNumber(b) ?? 0) - (priceNumber(a) ?? 0));
+else if (f.sort === 'oldest') list.sort((a, b) => launchKey(a).localeCompare(launchKey(b)) || launchRank(b) - launchRank(a) || hasImg(a) - hasImg(b));
+else list.sort(compareNewest);
+const areas = [...new Set(all.map((x) => x.area.en))].map((en) => [en, all.find((x) => x.area.en === en)!.area.ar]);
+const devs = [...new Set(all.map((x) => x.developer))].sort();
+const filtered = !!text || Object.entries(f).some(([k, v]) => v && k !== 'sort');
+const t = ar
+  ? { title: 'المشروعات العقارية في مصر 2026 | D.U.E Diligence العقارية', h1: 'المشروعات', lead: 'ابحث وقارن بالمنطقة والمطور والسعر والتسليم.', area: 'كل المناطق', type: 'كل الأنواع', budget: 'أي ميزانية', delivery: 'أي موعد تسليم', status: 'أي حالة', dev: 'كل المطورين', years: 'أي مدة تقسيط', sort: 'الترتيب: الأحدث أولاً', apply: 'تطبيق', clear: 'مسح الفلاتر', results: 'مشروع', none: 'لا توجد مشروعات تطابق هذه الفلاتر.', types: [['residential', 'سكني'], ['vacation', 'ساحلي'], ['mixed', 'متعدد الاستخدامات'], ['commercial', 'تجاري وإداري']], statuses: [['selling', 'متاح للبيع'], ['new-launch', 'إطلاق جديد'], ['under-construction', 'تحت الإنشاء'], ['ready', 'جاهز للاستلام']], budgets: [['0-5', 'حتى 5 مليون'], ['5-10', '5 – 10 مليون'], ['10-20', '10 – 20 مليون'], ['20-', '+20 مليون']], deliveries: [['ready', 'استلام فوري'], ['2027', 'حتى 2027'], ['2028', '2028+']], yearsOpts: [['5', '5+ سنوات'], ['8', '8+ سنوات'], ['10', '10+ سنوات']], sorts: [['newest', 'الأحدث إلى الأقدم'], ['oldest', 'الأقدم إلى الأحدث'], ['price-asc', 'السعر: من الأقل'], ['price-desc', 'السعر: من الأعلى']] }
+  : { title: 'Real-estate projects in Egypt 2026 | D.U.E Diligence Real Estate', h1: 'Projects', lead: 'Search and compare by area, developer, price and delivery.', area: 'All areas', type: 'All types', budget: 'Any budget', delivery: 'Any delivery', status: 'Any status', dev: 'All developers', years: 'Any installment term', sort: 'Sort: newest first', apply: 'Apply', clear: 'Clear filters', results: 'projects', none: 'No projects match these filters.', types: [['residential', 'Residential'], ['vacation', 'Coastal'], ['mixed', 'Mixed-use'], ['commercial', 'Commercial & office']], statuses: [['selling', 'Now selling'], ['new-launch', 'New launch'], ['under-construction', 'Under construction'], ['ready', 'Ready to move']], budgets: [['0-5', 'Up to EGP 5M'], ['5-10', 'EGP 5–10M'], ['10-20', 'EGP 10–20M'], ['20-', 'EGP 20M+']], deliveries: [['ready', 'Ready to move'], ['2027', 'By 2027'], ['2028', '2028+']], yearsOpts: [['5', '5+ years'], ['8', '8+ years'], ['10', '10+ years']], sorts: [['newest', 'Newest to oldest'], ['oldest', 'Oldest to newest'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low']] };
+const sel = (name: keyof typeof f, label: string, opts: string[][]) => ({ name, label, opts });
+const selects = [sel('area', t.area, areas.map(([e, a]) => [e!, ar ? a || e! : e!])), sel('type', t.type, t.types), sel('budget', t.budget, t.budgets), sel('delivery', t.delivery, t.deliveries), sel('status', t.status, t.statuses), sel('years', t.years, t.yearsOpts), sel('developer', t.dev, devs.map((d) => [d, d])), sel('sort', t.sort, t.sorts)];
+---
+<BaseLayout title={t.title} description={t.lead} lang={lang} canonical={`${site.url}${p}/projects/`} alternate={`${site.url}${ar ? '' : '/ar'}/projects/`}>
+{filtered && <meta slot="head" name="robots" content="noindex,follow"/>}
+<div class="container">
+  <div class="list-head">
+    <h1 class="h2">{t.h1}</h1><p class="lead" style="margin-top:8px">{t.lead}</p>
+    <form class="filters" method="get">
+      <label class="filter-q"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input name="q" value={text} placeholder={ar ? 'ابحث بالاسم أو المنطقة أو المطور' : 'Search name, area or developer'} enterkeyhint="search"/></label>
+      <div class="filter-row">
+      {selects.map((s) => <select name={s.name} aria-label={s.label} onchange="this.form.submit()"><option value="">{s.label}</option>{s.opts.map(([v, l]) => <option value={v} selected={f[s.name] === v}>{l}</option>)}</select>)}
+      </div>
+      <noscript><button class="btn btn-dark btn-sm" type="submit">{t.apply}</button></noscript>
+      {filtered && <a class="btn btn-outline btn-sm" href={`${p}/projects/`}>{t.clear}</a>}
+    </form>
+  </div>
+  <div class="result-bar"><span><b style="color:var(--ink)">{list.length}</b> {t.results}</span></div>
+  {list.length ? <div class="cards" style="padding-bottom:80px">{list.map((x, i) => <ProjectCard project={x} lang={lang} eager={i < 3}/>)}</div> : <p style="padding:60px 0">{t.none}</p>}
+</div>
+</BaseLayout>

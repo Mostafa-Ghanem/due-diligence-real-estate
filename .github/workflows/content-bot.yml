@@ -1,0 +1,54 @@
+name: Content bot
+# Runs data refresh and media collection on GitHub's servers and commits the results.
+# Trigger manually from the Actions tab, or weekly for the data refresh report.
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: refresh (data report) / media (download images) / both
+        type: choice
+        options: [refresh, media, both]
+        default: both
+      scope:
+        description: "pilot, all, or comma-separated IDs (e.g. BM-030,BM-033)"
+        default: pilot
+      max_per_project:
+        description: Max media assets per project
+        default: "25"
+  schedule:
+    - cron: "17 5 * * 1"
+permissions: { contents: write }
+concurrency: { group: content-bot, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Resolve scope
+        id: s
+        run: |
+          SCOPE="${{ github.event.inputs.scope || 'pilot' }}"
+          case "$SCOPE" in pilot) echo "flags=--pilot" ;; all) echo "flags=" ;; *) echo "flags=--ids $SCOPE" ;; esac >> "$GITHUB_OUTPUT"
+      - name: Refresh data report
+        if: github.event_name == 'schedule' || github.event.inputs.task != 'media'
+        run: node scripts/refresh-content.mjs ${{ steps.s.outputs.flags }}
+      - name: Fetch media
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.task != 'refresh'
+        env:
+          GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}
+          GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
+        run: |
+          npm install --no-save --no-audit --no-fund sharp
+          node scripts/fetch-media.mjs ${{ steps.s.outputs.flags }} --max ${{ github.event.inputs.max_per_project || 25 }}
+          node scripts/pilot-audit.mjs
+      - name: Commit
+        run: |
+          git config user.name "bemarker-content-bot"
+          git config user.email "content-bot@users.noreply.github.com"
+          git add docs media
+          git diff --cached --quiet && exit 0
+          git commit -m "content-bot: ${{ github.event.inputs.task || 'refresh' }} (${{ github.event.inputs.scope || 'pilot' }})"
+          git push

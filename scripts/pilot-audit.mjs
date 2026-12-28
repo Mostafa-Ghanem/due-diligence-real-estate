@@ -1,0 +1,99 @@
+// Scores every project's data completeness and proposes a 10-project pilot
+// with area diversity. Writes docs/pilot/audit.json and docs/pilot/AUDIT.md.
+import fs from 'node:fs';
+import { inventoryFor } from './lib/media-inventory.mjs';
+
+const projects = JSON.parse(fs.readFileSync('src/data/projects.json', 'utf8'));
+const mediaManifest = fs.existsSync('media/manifest.json')
+  ? JSON.parse(fs.readFileSync('media/manifest.json', 'utf8'))
+  : {};
+
+const VERIFICATION = { HIGH: 20, MEDIUM: 12, LOW: 0 };
+const DECISION = { KEEP_CURRENT: 15, READY_TO_ADD: 12, KEEP_REFERENCE: 0, KEEP_RESale_REFERENCE: 0 };
+const AREA_ALIASES = { 'New Capital': 'New Capital City' };
+const has = (v) => typeof v === 'string' && v.trim() !== '' && !/^unknown$/i.test(v.trim());
+
+function score(p) {
+  const gaps = [];
+  let s = 0;
+  s += VERIFICATION[p.verification] ?? 0;
+  s += DECISION[p.publishDecision] ?? 0;
+  if (p.statusCode === 'unknown') gaps.push('statusCode');
+  if (p.dataState === 'CURRENT VERIFIED') s += 10;
+  else if (p.dataState === 'PHASE 4/5 VERIFIED') s += 6;
+  const fields = {
+    price: [p.price?.display, 12], paymentPlan: [p.paymentPlan, 10], delivery: [p.delivery, 8],
+    status: [p.status, 6], unitTypes: [p.unitTypes, 6], projectArea: [p.projectArea, 4],
+    secondarySource: [p.source?.secondary, 4],
+  };
+  for (const [k, [v, w]] of Object.entries(fields)) has(v) ? (s += w) : gaps.push(k);
+  const year = Number((p.source?.date || '').slice(0, 4));
+  if (year >= 2025) s += 5; else if (year && year < 2024) { s -= 5; gaps.push('staleSource'); }
+  const media = mediaManifest[p.id];
+  const stored = media ? Object.entries(media).filter(([k]) => k !== 'brochure').flatMap(([, v]) => v).filter((a) => a.stored !== 'external') : [];
+  const mediaCount = stored.length;
+  const brochures = media?.brochure?.length ?? 0;
+  const inv = inventoryFor(p);
+  const images = inv.filter((c) => !c.pdf);
+  const official = inv.filter((c) => c.sourceType !== 'LEGACY_WORDPRESS').length;
+  const maxWidth = Math.max(0, ...images.map((c) => c.width));
+  const large = images.filter((c) => c.width >= 1600).length;
+  // Media is the main design input: up to 25 points.
+  s += Math.min(10, images.length) + Math.min(10, large * 2) + Math.min(5, official * 2);
+  s += Math.min(12, mediaCount);
+  if (!mediaCount) gaps.push('media');
+  else if (mediaCount < 4) gaps.push('weakMedia');
+  if (!brochures) gaps.push('brochure');
+  return { id: p.id, slug: p.slug, name: p.name.en, nameAr: p.name.ar, developer: p.developer,
+    area: AREA_ALIASES[p.area.en] ?? p.area.en, typeCategory: p.typeCategory, statusCode: p.statusCode, status: p.status, verification: p.verification,
+    sourceDate: p.source?.date, score: s, mediaCount, inventory: { downloaded: mediaCount, brochures, images: images.length, large, official, maxWidth, brochure: inv.some((c) => c.pdf) }, gaps };
+}
+
+// Pilot is residential/vacation/mixed only; commercial (malls, towers, business parks) is excluded.
+const rows = projects.map(score).sort((a, b) => b.score - a.score);
+
+// Pilot: best per area first (diversity), then fill by score; max 1 project per developer.
+const pilot = [];
+const usedDev = new Set();
+const eligible = (r) => r.typeCategory !== 'commercial';
+const devKey = (d) => d.toLowerCase().replace(/\b(developments?|group|misr)\b/g, '').trim();
+const pick = (r) => { pilot.push(r); usedDev.add(devKey(r.developer)); };
+for (const area of ['New Cairo', 'New Capital City', 'North Coast', 'Sheikh Zayed', 'Ain Sokhna', '6th of October City']) {
+  const r = rows.find((x) => eligible(x) && x.area === area && !usedDev.has(devKey(x.developer)));
+  if (r) pick(r);
+}
+for (const r of rows) {
+  if (pilot.length >= 10) break;
+  if (eligible(r) && !pilot.includes(r) && !usedDev.has(devKey(r.developer))) pick(r);
+}
+pilot.sort((a, b) => b.score - a.score);
+
+// An approved list in docs/pilot/pilot.json wins over the automatic suggestion.
+const PINNED = 'docs/pilot/pilot.json';
+const approved = fs.existsSync(PINNED) ? JSON.parse(fs.readFileSync(PINNED, 'utf8')).projects : null;
+const finalPilot = approved ? approved.map((id) => rows.find((r) => r.id === id)) : pilot;
+
+const count = (k) => rows.filter((r) => r.gaps.includes(k)).length;
+fs.mkdirSync('docs/pilot', { recursive: true });
+fs.writeFileSync('docs/pilot/audit.json', JSON.stringify({ approved: !!approved, pilot: finalPilot.map((r) => r.id), rows }, null, 2));
+
+const line = (r, i) => `| ${i + 1} | ${r.id} | ${r.name} | ${r.nameAr} | ${r.developer} | ${r.area} | ${r.typeCategory} | ${r.statusCode} | ${r.verification} | ${r.sourceDate} | ${r.inventory.downloaded} | ${r.inventory.brochures} | ${r.score} | ${r.gaps.join(', ') || '—'} |`;
+const head = '| # | ID | Project | المشروع | Developer | Area | Category | Status | Verif. | Source date | Images | Brochures | Score | Gaps |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|';
+fs.writeFileSync('docs/pilot/AUDIT.md', `# Pilot Audit — generated by scripts/pilot-audit.mjs
+
+Do not edit by hand. Re-run \`npm run audit:pilot\` after media or data changes.
+
+## Dataset gaps (${rows.length} projects)
+| Gap | Projects |
+|---|---|
+${['media', 'weakMedia', 'brochure', 'price', 'paymentPlan', 'delivery', 'status', 'unitTypes', 'projectArea', 'secondarySource', 'staleSource'].map((k) => `| ${k} | ${count(k)} |`).join('\n')}
+
+## Pilot (${approved ? 'approved — docs/pilot/pilot.json' : 'auto-suggested'})
+${head}
+${finalPilot.map(line).join('\n')}
+
+## Full ranking
+${head}
+${rows.map(line).join('\n')}
+`);
+console.log(`audited ${rows.length} projects; pilot: ${finalPilot.map((r) => r.id).join(', ')}`);

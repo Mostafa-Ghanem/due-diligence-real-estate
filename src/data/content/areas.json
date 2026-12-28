@@ -1,0 +1,294 @@
+{
+  "new-cairo": {
+    "en": "New Cairo",
+    "ar": "القاهرة الجديدة",
+    "content": {
+      "en": {
+        "intro": "New Cairo is the eastern extension of Greater Cairo and one of Egypt's most established residential destinations. Its best-known districts include the Fifth Settlement and the North and South 90th Street corridors, with schools, universities, malls and business parks already operating. Most projects here are gated compounds offering apartments, townhouses and villas, alongside a growing number of new launches on the city's eastern edge.",
+        "subAreas": [
+          "Fifth Settlement",
+          "North 90th Street",
+          "South 90th Street",
+          "Golden Square",
+          "New Cairo east (Mostakbal City side)"
+        ],
+        "faqs": [
+          [
+            "Is New Cairo a good place to live?",
+            "New Cairo is an established district with operating schools, universities, hospitals and malls, which is why many families choose it over newer cities. Compare projects on delivery date and payment plan, as both vary widely."
+          ],
+          [
+            "What types of units are available in New Cairo?",
+            "Apartments, duplexes, townhouses, twin houses and standalone villas, mostly inside gated compounds. Each project page lists the unit types and sizes published by the developer."
+          ],
+          [
+            "How do payment plans in New Cairo compare?",
+            "Published plans on D.U.E Diligence range from 5% down payments to installments of 10 years or more. Check each project page for the plan as published and its last-verified date."
+          ]
+        ]
+      },
+      "ar": {
+        "intro": "القاهرة الجديدة هي الامتداد الشرقي للقاهرة الكبرى، ومن أكثر المناطق السكنية رسوخًا في مصر. أشهر أحيائها التجمع الخامس ومحورا شارع التسعين الشمالي والجنوبي، بمدارس وجامعات ومولات ومجمعات أعمال تعمل بالفعل. أغلب المشروعات هنا كمبوندات مغلقة تقدم شققًا وتاون هاوس وفيلات، مع عدد متزايد من الإطلاقات الجديدة في الأطراف الشرقية للمدينة.",
+        "subAreas": [
+          "التجمع الخامس",
+          "شارع التسعين الشمالي",
+          "شارع التسعين الجنوبي",
+          "المربع الذهبي",
+          "شرق القاهرة الجديدة (ناحية مدينة المستقبل)"
+        ],
+        "faqs": [
+          [
+            "هل القاهرة الجديدة مكان مناسب للسكن؟",
+            "القاهرة الجديدة منطقة قائمة بمدارس وجامعات ومستشفيات ومولات تعمل بالفعل، ولهذا تختارها عائلات كثيرة مقارنة بالمدن الأحدث. قارن بين المشروعات في موعد التسليم وخطة السداد لأنهما يختلفان بشكل كبير."
+          ],
+          [
+            "ما أنواع الوحدات المتاحة في القاهرة الجديدة؟",
+            "شقق ودوبلكس وتاون هاوس وتوين هاوس وفيلات مستقلة، أغلبها داخل كمبوندات مغلقة. كل صفحة مشروع تعرض أنواع الوحدات والمساحات كما نشرها المطور."
+          ],
+          [
+            "كيف تختلف خطط السداد في القاهرة الجديدة؟",
+            "الخطط المنشورة على D.U.E Diligence العقارية تتراوح من مقدم 5% حتى تقسيط 10 سنوات أو أكثر. راجع صفحة كل مشروع لمعرفة الخطة كما نُشرت وتاريخ آخر تحقق."
+          ]
+        ]
+      }
+    }
+  },
+  "new-capital": {
+    "en": "New Capital City",
+    "ar": "العاصمة الإدارية",
+    "content": {
+      "en": {
+        "intro": "The New Administrative Capital is Egypt's new government and business city east of Cairo. It combines a government district, a Central Business District and Downtown with numbered residential districts (R1–R8). Residential compounds here typically offer apartments with long installment plans, while Downtown and the CBD host commercial, administrative and serviced-apartment towers.",
+        "subAreas": [
+          "R7 residential district",
+          "R8 residential district",
+          "Downtown",
+          "Central Business District (CBD)",
+          "Government district"
+        ],
+        "faqs": [
+          [
+            "Which districts are residential in the New Capital?",
+            "The numbered R districts (such as R7 and R8) are the main residential areas. Downtown and the CBD are mainly commercial and administrative."
+          ],
+          [
+            "Are New Capital projects ready to move?",
+            "Some projects are in handover and many are still under construction. Each project page shows its published delivery date and construction status."
+          ],
+          [
+            "What should investors check in the New Capital?",
+            "Check whether a project is residential or commercial, its published delivery date, and the length of the installment plan — commercial towers often have shorter plans."
+          ]
+        ]
+      },
+      "ar": {
+        "intro": "العاصمة الإدارية الجديدة هي المدينة الحكومية ومدينة الأعمال الجديدة في مصر شرق القاهرة. تجمع بين الحي الحكومي وحي المال والأعمال والداون تاون، إلى جانب أحياء سكنية مرقمة (R1–R8). الكمبوندات السكنية هنا تقدم غالبًا شققًا بخطط تقسيط طويلة، بينما يضم الداون تاون وحي المال والأعمال أبراجًا تجارية وإدارية وشققًا فندقية.",
+        "subAreas": [
+          "الحي السكني R7",
+          "الحي السكني R8",
+          "الداون تاون",
+          "حي المال والأعمال (CBD)",
+          "الحي الحكومي"
+        ],
+        "faqs": [
+          [
+            "ما الأحياء السكنية في العاصمة الإدارية؟",
+            "الأحياء المرقمة R (مثل R7 وR8) هي المناطق السكنية الرئيسية. الداون تاون وحي المال والأعمال تجاري وإداري في الأساس."
+          ],
+          [
+            "هل مشروعات العاصمة الإدارية جاهزة للاستلام؟",
+            "بعض المشروعات في مرحلة التسليم وكثير منها ما زال تحت الإنشاء. كل صفحة مشروع تعرض موعد التسليم المنشور وحالة الإنشاءات."
+          ],
+          [
+            "ما الذي يجب أن يراجعه المستثمر في العاصمة الإدارية؟",
+            "تأكد إن كان المشروع سكنيًا أم تجاريًا، وموعد التسليم المنشور، ومدة التقسيط — الأبراج التجارية غالبًا خططها أقصر."
+          ]
+        ]
+      }
+    }
+  },
+  "north-coast": {
+    "en": "North Coast",
+    "ar": "الساحل الشمالي",
+    "content": {
+      "en": {
+        "intro": "Egypt's North Coast stretches west from Alexandria along the Mediterranean and is the country's main summer-home destination. Development has moved westward over the years, with Sidi Abdel Rahman, New Alamein and Ras El Hekma now home to many of the newest projects. Most communities offer chalets, townhouses, twin houses and villas, often with lagoons, beach clubs and hotel services.",
+        "subAreas": [
+          "Ras El Hekma",
+          "Sidi Abdel Rahman",
+          "New Alamein",
+          "El Dabaa",
+          "Marsa Matrouh road"
+        ],
+        "faqs": [
+          [
+            "Where are the newest North Coast projects?",
+            "Most new launches are further west, around Ras El Hekma and Sidi Abdel Rahman. Each project page shows its exact kilometre or location as published."
+          ],
+          [
+            "What unit types are common on the North Coast?",
+            "Chalets are the entry point, followed by townhouses, twin houses and standalone villas. Some projects also offer serviced or hotel-managed units."
+          ],
+          [
+            "Are North Coast projects ready to use this summer?",
+            "Some villages are already operating and delivered; others hand over in coming years. Use the 'Ready to move' filter to see delivered projects."
+          ]
+        ]
+      },
+      "ar": {
+        "intro": "يمتد الساحل الشمالي غرب الإسكندرية على البحر المتوسط، وهو الوجهة الأولى لبيوت المصيف في مصر. اتجه التطوير غربًا على مدار السنوات، وأصبحت سيدي عبد الرحمن والعلمين الجديدة ورأس الحكمة موطنًا لكثير من أحدث المشروعات. أغلب القرى تقدم شاليهات وتاون هاوس وتوين هاوس وفيلات، وغالبًا مع لاجونات ونوادٍ شاطئية وخدمات فندقية.",
+        "subAreas": [
+          "رأس الحكمة",
+          "سيدي عبد الرحمن",
+          "العلمين الجديدة",
+          "الضبعة",
+          "طريق مرسى مطروح"
+        ],
+        "faqs": [
+          [
+            "أين توجد أحدث مشروعات الساحل الشمالي؟",
+            "أغلب الإطلاقات الجديدة في الغرب، حول رأس الحكمة وسيدي عبد الرحمن. كل صفحة مشروع تعرض الكيلو أو الموقع كما نُشر."
+          ],
+          [
+            "ما أنواع الوحدات الشائعة في الساحل الشمالي؟",
+            "الشاليهات هي نقطة البداية، ثم التاون هاوس والتوين هاوس والفيلات المستقلة. بعض المشروعات تقدم أيضًا وحدات فندقية أو بخدمة فندقية."
+          ],
+          [
+            "هل يمكن استخدام وحدات الساحل هذا الصيف؟",
+            "بعض القرى قائمة وتم تسليمها، وبعضها يُسلَّم في السنوات القادمة. استخدم فلتر «جاهز للاستلام» لرؤية المشروعات المسلمة."
+          ]
+        ]
+      }
+    }
+  },
+  "sheikh-zayed": {
+    "en": "Sheikh Zayed",
+    "ar": "الشيخ زايد",
+    "content": {
+      "en": {
+        "intro": "Sheikh Zayed City sits west of Cairo in Giza Governorate, next to 6th of October City. It is a mature residential city with established compounds, schools, clubs and malls, and is popular with families who work in West Cairo. Projects range from apartments in mid-rise compounds to large villa communities.",
+        "subAreas": [
+          "Sheikh Zayed districts",
+          "Beverly Hills area",
+          "New Zayed",
+          "Cairo–Alexandria Desert Road corridor"
+        ],
+        "faqs": [
+          [
+            "Is Sheikh Zayed mainly ready projects?",
+            "Sheikh Zayed has many delivered compounds, plus new phases and launches in New Zayed. Check each project's published delivery date."
+          ],
+          [
+            "What budgets suit Sheikh Zayed?",
+            "Published starting prices vary widely by project and unit type. Use the budget filter on the projects page to narrow down."
+          ]
+        ]
+      },
+      "ar": {
+        "intro": "تقع مدينة الشيخ زايد غرب القاهرة في محافظة الجيزة بجوار مدينة 6 أكتوبر. هي مدينة سكنية مكتملة بكمبوندات قائمة ومدارس ونوادٍ ومولات، وتفضلها العائلات التي تعمل في غرب القاهرة. تتنوع المشروعات من شقق في كمبوندات متوسطة الارتفاع إلى مجتمعات فيلات كبيرة.",
+        "subAreas": [
+          "أحياء الشيخ زايد",
+          "منطقة بيفرلي هيلز",
+          "زايد الجديدة",
+          "محور طريق مصر–إسكندرية الصحراوي"
+        ],
+        "faqs": [
+          [
+            "هل أغلب مشروعات الشيخ زايد جاهزة؟",
+            "في الشيخ زايد كمبوندات كثيرة مسلمة، بالإضافة إلى مراحل وإطلاقات جديدة في زايد الجديدة. راجع موعد التسليم المنشور لكل مشروع."
+          ],
+          [
+            "ما الميزانيات المناسبة للشيخ زايد؟",
+            "الأسعار المبدئية المنشورة تختلف كثيرًا حسب المشروع ونوع الوحدة. استخدم فلتر الميزانية في صفحة المشروعات."
+          ]
+        ]
+      }
+    }
+  },
+  "ain-sokhna": {
+    "en": "Ain Sokhna",
+    "ar": "العين السخنة",
+    "content": {
+      "en": {
+        "intro": "Ain Sokhna is on the Red Sea coast in Suez Governorate and is the closest sea destination to Cairo, which makes it popular for weekend and year-round use. Many projects sit along the Galala road, combining sea views with mountain backdrops, and offer chalets, townhouses and villas.",
+        "subAreas": [
+          "Galala",
+          "Ain Sokhna road coast",
+          "Zafarana road"
+        ],
+        "faqs": [
+          [
+            "Why do buyers choose Ain Sokhna over the North Coast?",
+            "Its main advantage is distance — it is the closest coast to Cairo, so it is used for weekends and outside the summer season."
+          ],
+          [
+            "What should I check in Ain Sokhna projects?",
+            "Check whether the project has direct beach access, its published delivery date and the unit sizes offered."
+          ]
+        ]
+      },
+      "ar": {
+        "intro": "تقع العين السخنة على ساحل البحر الأحمر في محافظة السويس، وهي أقرب وجهة بحرية للقاهرة، ولهذا تُستخدم في عطلات نهاية الأسبوع وعلى مدار العام. تقع مشروعات كثيرة على طريق الجلالة وتجمع بين إطلالات البحر وخلفية الجبل، وتقدم شاليهات وتاون هاوس وفيلات.",
+        "subAreas": [
+          "الجلالة",
+          "ساحل طريق العين السخنة",
+          "طريق الزعفرانة"
+        ],
+        "faqs": [
+          [
+            "لماذا يختار المشترون العين السخنة بدلًا من الساحل الشمالي؟",
+            "الميزة الأساسية هي القرب — فهي أقرب ساحل للقاهرة، ولذلك تُستخدم في عطلات نهاية الأسبوع وخارج موسم الصيف."
+          ],
+          [
+            "ما الذي يجب مراجعته في مشروعات السخنة؟",
+            "تأكد من وجود شاطئ مباشر، وموعد التسليم المنشور، ومساحات الوحدات المتاحة."
+          ]
+        ]
+      }
+    }
+  },
+  "6th-of-october": {
+    "en": "6th of October City",
+    "ar": "السادس من أكتوبر",
+    "content": {
+      "en": {
+        "intro": "6th of October City is a large city west of Cairo in Giza Governorate, neighbouring Sheikh Zayed. It combines established residential districts with universities, industrial zones and newer compounds. Use the published prices below to compare it with neighbouring Sheikh Zayed.",
+        "subAreas": [
+          "October Gardens",
+          "Waslet Dahshur road",
+          "Juhayna Square area",
+          "New October"
+        ],
+        "faqs": [
+          [
+            "How do 6th of October prices compare with Sheikh Zayed?",
+            "Compare the published starting prices shown on this page and on the Sheikh Zayed page; both are calculated from the projects listed on D.U.E Diligence."
+          ],
+          [
+            "Which roads matter in 6th of October?",
+            "Projects are often described by their access roads, such as Waslet Dahshur and the area around Juhayna Square."
+          ]
+        ]
+      },
+      "ar": {
+        "intro": "مدينة السادس من أكتوبر مدينة كبيرة غرب القاهرة في محافظة الجيزة بجوار الشيخ زايد. تجمع بين أحياء سكنية قائمة وجامعات ومناطق صناعية وكمبوندات أحدث. استخدم الأسعار المنشورة أدناه للمقارنة مع الشيخ زايد المجاورة.",
+        "subAreas": [
+          "حدائق أكتوبر",
+          "وصلة دهشور",
+          "منطقة ميدان جهينة",
+          "أكتوبر الجديدة"
+        ],
+        "faqs": [
+          [
+            "كيف تقارن أسعار 6 أكتوبر بالشيخ زايد؟",
+            "قارن الأسعار المبدئية المنشورة في هذه الصفحة وفي صفحة الشيخ زايد؛ وكلاهما محسوب من المشروعات المدرجة على D.U.E Diligence العقارية."
+          ],
+          [
+            "ما أهم المحاور في 6 أكتوبر؟",
+            "كثيرًا ما توصف المشروعات بمحاور الوصول إليها، مثل وصلة دهشور والمنطقة حول ميدان جهينة."
+          ]
+        ]
+      }
+    }
+  }
+}

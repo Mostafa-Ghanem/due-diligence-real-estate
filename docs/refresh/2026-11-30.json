@@ -1,0 +1,484 @@
+[
+  {
+    "id": "BM-002",
+    "name": "31 North Tower",
+    "current": {
+      "price": "7,300,000 EGP per unit",
+      "paymentPlan": "10% down payment with installments over 5 years",
+      "delivery": "2027",
+      "sourceDate": "2026-10-06"
+    },
+    "pages": [
+      {
+        "url": "https://niledevelopmentegy.com/",
+        "status": 0,
+        "error": "fetch failed",
+        "found": null
+      },
+      {
+        "url": "https://gprproperty.com/en/project/31-north-tower-new-capital/",
+        "status": 200,
+        "found": {
+          "price": [
+            "Prices 2026",
+            "prices 2026",
+            "price 7.3 Million",
+            "start from 7,300,000 EGP",
+            "start at 25"
+          ],
+          "downPayment": [
+            "down payment 10%",
+            "Down payment 10%",
+            "down payment 10 %",
+            "10% down payment",
+            "down payment 5%"
+          ],
+          "installmentYears": [
+            "installment 8 years",
+            "installment 10 years",
+            "up to 5 years",
+            "over 5 years",
+            "over 25 years"
+          ],
+          "delivery": [
+            "Delivery date 2027",
+            "delivered? Units are scheduled for delivery in 2029"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "BM-004",
+    "name": "Allegria SODIC Sheikh Zayed",
+    "current": {
+      "price": "25,500,000 EGP",
+      "paymentPlan": "No down payment and up to 8 years; alternatively, 5% down payment and 8 years.",
+      "delivery": "Handed over in December 2024",
+      "sourceDate": "2026-10-06"
+    },
+    "pages": [
+      {
+        "url": "https://compoundgate.com/en/sheikh-zayed/allegria-residence",
+        "status": 200,
+        "found": {
+          "price": [
+            "From 25,500,000 EGP",
+            "Prices from 25,500,000 EGP",
+            "start from 25,500,000",
+            "prices.",
+            "from 6"
+          ],
+          "downPayment": [
+            "Down payment 10%",
+            "Down Payment 10%"
+          ],
+          "installmentYears": [
+            "Installments up to 7 years",
+            "Installments up to 7 Years",
+            "Up to 8 Yrs",
+            "Up to 7 Yrs"
+          ],
+          "delivery": [
+            "Delivery 2024",
+            "delivery Majarrah Delivery 2022",
+            "delivery expected in 2026",
+            "Delivery? Ready now 2026"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "BM-018",
+    "name": "Carnelia Sokhna",
+    "current": {
+      "price": "EGP 4,900,000",
+      "paymentPlan": "5% down payment, with payment plans over 10 years; further installment details are not stated.",
+      "delivery": "Within 2 to 4 years.",
+      "sourceDate": "2026-10-06"
+    },
+    "pages": [
+      {
+        "url": "https://ajnadevelopments.com/carnelia/",
+        "status": 200,
+        "found": {
+          "price": [],
+          "downPayment": [],
+          "installmentYears": [],
+          "delivery": []
+        }
+      },
+      {
+        "url": "https://viewsinvestments.com/en/projects/carnelia-ain-sokhna-village/",
+        "status": 200,
+        "found": {
+          "price": [
+            "Price 4,900,000LE",
+            "Starts From 60 m",
+            "Starts From 4,900,000LE",
+            "start from 60",
+            "start from 4,900,000"
+          ],
+          "downPayment": [
+            "down payment of 5%",
+            "5% down payment",
+            "Down Payment 10%",
+            "Down Payment 5%"
+          ],
+          "installmentYears": [
+            "over 10 years",
+            "installments 10 years",
+            "Installment 10 years",
+            "Installment 8 years"
+          ],
+          "delivery": [
+            "Delivery Date 2028"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "BM-019",
+    "name": "Castle Landmark Compound",
+    "current": {
+      "price": "4,800,000 EGP",
+      "paymentPlan": "10% down payment, installments up to 10 years, zero-interest",
+      "delivery": "Earlier phases scheduled for delivery through 2026; final-phase units are scheduled to hand over shortly after.",
+      "sourceDate": "2026-10-06"
+    },
+    "pages": [
+      {
+        "url": "https://compoundgate.com/en/new-capital/castle-landmark",
+        "status": 200,
+        "found": {
+          "price": [
+            "From 4,800,000 EGP",
+            "Prices from 4,800,000 EGP",
+            "start from 4,800,000",
+            "prices.",
+            "from 35,000"
+          ],
+          "downPayment": [
+            "10% down payment"
+          ],
+          "installmentYears": [
+            "Installments up to 10 years",
+            "installments up to 10 years",
+            "Installments up to 10 Years",
+            "up to 10 years",
+            "Up to 10 Yrs"
+          ],
+          "delivery": [
+            "Delivery 2026",
+            "Delivery is scheduled through 2026",
+            "delivery Mamsha Gardens Delivery 2025",
+            "Delivery? Ready now 2026"
+          ]
+        }
+      },
+      {
+        "url": "https://nawaproperty.homes/en/property/castle-landmark-compound-new-administrative-capital/",
+        "status": 0,
+        "error": "fetch failed",
+        "found": null
+      }
+    ]
+  },
+  {
+    "id": "BM-020",
+    "name": "Coast 82 North Coast",
+    "current": {
+      "price": "16,000,000 EGP",
+      "paymentPlan": "5% down payment; remaining balance in installments over 8 years.",
+      "delivery": "2026",
+      "sourceDate": "2026-10-06"
+    },
+    "pages": [
+      {
+        "url": "https://korastsherot.com/project/coast-82-north-coast/",
+        "status": 200,
+        "found": {
+          "price": [],
+          "downPayment": [
+            "مقدم 5%",
+            "مقدم 20%",
+            "مقدم 10%"
+          ],
+          "installmentYears": [],
+          "delivery": [
+            "التسليم إستلام فوري آخر تحديث 16 October 2026",
+            "استلام الفوري ليه ولإيه؟ 8 September 2026"
+          ]
+        }
+      },
+      {
+        "url": "https://manazil.com.eg/project/coast-82-north-coast/",
+        "status": 200,
+        "found": {
+          "price": [],
+          "downPayment": [
+            "مقدم 5%",
+            "5% مقدم"
+          ],
+          "installmentYears": [],
+          "delivery": [
+            "استلام في المشروع 2026"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "BM-022",
+    "name": "De Joya 2 New Capital",
+    "current": {
+      "price": "4,260,000 EGP",
+      "paymentPlan": "5% down payment, another 5% after 3 months, and installments over up to 10 years",
+      "delivery": "Handovers are in progress; no specific delivery date is stated on the developer site.",
+      "sourceDate": "2026-10-06"
+    },
+    "pages": [
+      {
+        "url": "https://www.tajmisr.com/projects/dejoya-2",
+        "status": 200,
+        "found": {
+          "price": [],
+          "downPayment": [],
+          "installmentYears": [],
+          "delivery": []
+        }
+      },
+      {
+        "url": "https://www.deeproperties.com/en/projects/de-joya-2-new-capital/",
+        "status": 200,
+        "found": {
+          "price": [
+            "Prices,",
+            "Price 4,260,000 EGP",
+            "From 68",
+            "Starting from EGP 4,260,000",
+            "from 68"
+          ],
+          "downPayment": [
+            "5% Down Payment",
+            "Down Payment 5%"
+          ],
+          "installmentYears": [
+            "Up to 10 Years",
+            "up to 10 years",
+            "Up to 10 years"
+          ],
+          "delivery": [
+            "Delivery 2027"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "BM-030",
+    "name": "Fouka Bay",
+    "current": {
+      "price": "EGP 15.51 million",
+      "paymentPlan": "5% down with terms from 5 to 11 years, or 10% over 15 years by unit",
+      "delivery": "Developer units hand over between November 2028 and December 2030",
+      "sourceDate": "2026-10-06"
+    },
+    "pages": [
+      {
+        "url": "https://tatweermisrdevelopment.com/en/fouka-bay/",
+        "status": 200,
+        "found": {
+          "price": [
+            "Starts EGP 15.51M",
+            "from 80",
+            "from 5",
+            "from EGP 15,505,000."
+          ],
+          "downPayment": [
+            "10% down payment"
+          ],
+          "installmentYears": [
+            "over 15 years",
+            "up to 10 years"
+          ],
+          "delivery": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "BM-044",
+    "name": "Keeva 6 October Compound",
+    "current": {
+      "price": "EGP 22,800,000",
+      "paymentPlan": "10% down payment; installments over 8 years.",
+      "delivery": "2029",
+      "sourceDate": "2026-10-06"
+    },
+    "pages": [
+      {
+        "url": "https://www.alahlysabbour.com/en/project/keeva",
+        "status": 200,
+        "found": {
+          "price": [],
+          "downPayment": [],
+          "installmentYears": [],
+          "delivery": []
+        }
+      },
+      {
+        "url": "https://gprproperty.com/en/project/keeva-6-october/",
+        "status": 200,
+        "found": {
+          "price": [
+            "Prices 2026",
+            "prices 2026",
+            "price 22.8 Million",
+            "start from 22,800,000 EGP",
+            "Starts from 7725000 EGP"
+          ],
+          "downPayment": [
+            "down payment 10%",
+            "Down payment 10%",
+            "down payment 10 %",
+            "5% down payment",
+            "down payment 5%"
+          ],
+          "installmentYears": [
+            "installment 8 years",
+            "installment 10 years",
+            "up to 8 years",
+            "installment 7 years",
+            "installment 9 years"
+          ],
+          "delivery": [
+            "Delivery date 2029",
+            "delivery dates for offered units extend to 2028"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "NEW::ivoire-east",
+    "name": "Ivoire East",
+    "current": {
+      "price": "EGP 3,900,000",
+      "paymentPlan": "5% down payment with installments over 10 years",
+      "delivery": "2029",
+      "sourceDate": "2026-10-06"
+    },
+    "pages": [
+      {
+        "url": "https://gprproperty.com/en/project/ivoire-east-new-cairo/",
+        "status": 200,
+        "found": {
+          "price": [
+            "Prices 2026",
+            "price 3.9 Million",
+            "start from 3,900,000 EGP",
+            "starting at 109",
+            "starting at 225"
+          ],
+          "downPayment": [
+            "down payment 5%",
+            "Down payment 5%",
+            "down payment 5 %",
+            "5% down payment",
+            "down payment 10%"
+          ],
+          "installmentYears": [
+            "installment 7 years",
+            "installment 10 years",
+            "over 10 years",
+            "up to 10 years",
+            "over 5 years"
+          ],
+          "delivery": [
+            "Delivery date 2029",
+            "delivery in the fourth quarter of 2028"
+          ]
+        }
+      },
+      {
+        "url": "https://www.propertyfinder.eg/en/new-projects/pre-developments/ivoire-east",
+        "status": 200,
+        "found": {
+          "price": [
+            "price 14M EGP",
+            "Prices,",
+            "from 14M EGP"
+          ],
+          "downPayment": [
+            "5% Down payment",
+            "5% down payment"
+          ],
+          "installmentYears": [
+            "installments over 10 years"
+          ],
+          "delivery": [
+            "Delivery Date: Q4 2028",
+            "Delivery date November 2028",
+            "Completion November 30, 2028",
+            "delivery in the fourth quarter of 2028"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "NEW::amara-residence",
+    "name": "Amara Residence",
+    "current": {
+      "price": "7,300,000 EGP",
+      "paymentPlan": "Payment facilities extending up to 8 years; down payment not stated.",
+      "delivery": "By 2027",
+      "sourceDate": "2026-10-06"
+    },
+    "pages": [
+      {
+        "url": "https://newplandevelopments.com/projects/amara-residence",
+        "status": 200,
+        "found": {
+          "price": [],
+          "downPayment": [],
+          "installmentYears": [],
+          "delivery": []
+        }
+      },
+      {
+        "url": "https://compoundgate.com/en/new-cairo/amara-residence",
+        "status": 200,
+        "found": {
+          "price": [
+            "From 4,950,000 EGP",
+            "Prices from 4,950,000 EGP",
+            "Prices 2026",
+            "from 128",
+            "start from 4,950,000"
+          ],
+          "downPayment": [
+            "Down payment 5%"
+          ],
+          "installmentYears": [
+            "Installments up to 10 years",
+            "up to 10 years",
+            "Installments up to 8 years",
+            "Installments up to 10 Years",
+            "Up to 15 Yrs"
+          ],
+          "delivery": [
+            "Delivery 2028",
+            "Delivery 2029",
+            "delivery timeline through 2029",
+            "delivery Safa Medi Plex Delivery 2027",
+            "delivery is set for 2029"
+          ]
+        }
+      }
+    ]
+  }
+]

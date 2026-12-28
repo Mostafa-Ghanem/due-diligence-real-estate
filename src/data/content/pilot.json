@@ -1,0 +1,223 @@
+{
+  "_note": "Editorial content for the pilot projects. Every fact here comes from projects[].latest (cited sources, verified 2026-10-06). Highlights / watch-outs / suited-for are editorial readings of those facts, not new facts. Review before launch.",
+  "NEW::ivoire-east": {
+    "ar": {
+      "name": "آيفوري إيست",
+      "overview": "آيفوري إيست مشروع سكني من تطوير PRE Developments في التجمع الخامس بالقاهرة الجديدة، على مساحة 104 أفدنة. يقدم شققًا ودوبلكسات وبنتهاوس وفيلات مستقلة، بنظام سداد يبدأ بمقدم 5% وتقسيط حتى 10 سنوات.",
+      "location": "شارع التسعين الجنوبي، التجمع الخامس، القاهرة الجديدة — أمام هايد بارك وبجوار سولانا",
+      "unitTypes": ["شقق", "دوبلكس", "بنتهاوس", "فيلات مستقلة"],
+      "unitAreas": "ستوديو 48–54 م² · شقة غرفة 80–89 م² · شقة غرفتين 125 م² · شقة 3 غرف 160–185 م² · روف دوبلكس 3 غرف 226–289 م² · روف دوبلكس 4 غرف 298 م²",
+      "projectArea": "104 أفدنة",
+      "amenities": ["مساحات خضراء ولاندسكيب", "مسطحات مائية", "أماكن تجمع مفتوحة", "كلوب هاوس", "نادي رياضي", "أمن 24 ساعة"],
+      "paymentPlan": "مقدم 5% وتقسيط على 10 سنوات.",
+      "delivery": "2029",
+      "status": "متاح للبيع",
+      "highlights": ["موقع على شارع التسعين الجنوبي أمام هايد بارك", "مقدم 5% فقط وتقسيط حتى 10 سنوات", "تنوع كبير في المساحات من الستوديو حتى الروف دوبلكس"],
+      "watch": ["التسليم المعلن 2029 — مدة انتظار أطول من المشروعات الجاهزة", "السعر المنشور يخص أصغر الوحدات؛ اطلب سعر المساحة المناسبة لك"],
+      "suitedFor": "مناسب لمن يبحث عن سكن في التجمع الخامس بمقدم منخفض، أو كاستثمار طويل المدى بخطة سداد ممتدة."
+    },
+    "en": {
+      "highlights": ["South 90th Street, opposite Hyde Park", "5% down payment and up to 10 years of installments", "Wide range of sizes, from studios to roof duplexes"],
+      "watch": ["Published delivery is 2029 — a longer wait than ready projects", "The published price is for the smallest units; ask for the price of your size"],
+      "suitedFor": "Suits buyers who want Fifth Settlement with a low down payment, or a long-horizon investment on an extended plan."
+    }
+  },
+  "NEW::amara-residence": {
+    "ar": {
+      "name": "أمارا ريزيدنس",
+      "overview": "أمارا ريزيدنس مشروع سكني من تطوير New Plan Developments على شارع التسعين الشمالي بالقاهرة الجديدة، على مساحة تزيد عن 27 فدانًا. يضم 27 عمارة و600 وحدة كاملة التشطيب بأشكال متعددة من شقق غرفتين حتى 4 غرف، بالإضافة إلى وحدات Alto Casa والتريبلكس.",
+      "location": "شارع التسعين الشمالي، القاهرة الجديدة",
+      "unitTypes": ["شقق 2–4 غرف", "دوبلكس", "Alto Casa", "تريبلكس"],
+      "unitAreas": "غرفتين 128–140 م² · 3 غرف 160–185 م² · 4 غرف 200–230 م² · دوبلكس 250–320 م² · Alto Casa 230–280 م² · تريبلكس 290–380 م²",
+      "projectArea": "أكثر من 27 فدانًا",
+      "amenities": ["مركز تجاري", "منطقة أطفال", "مسطحات مائية", "مسارات جري ودراجات", "مطاعم", "علامات تجارية عالمية", "ملاعب رياضية", "حدائق ومساحات خضراء", "سبا ومساحات للتأمل"],
+      "paymentPlan": "تقسيط حتى 8 سنوات. المقدم غير منشور في المصدر.",
+      "delivery": "بحلول 2027",
+      "status": "إطلاق جديد",
+      "highlights": ["وحدات كاملة التشطيب", "موقع على شارع التسعين الشمالي", "تسليم معلن بحلول 2027"],
+      "watch": ["المقدم غير منشور — اطلب تأكيده قبل الحجز", "نطاق الأسعار واسع (7.3 – 35 مليون ج.م) حسب نوع الوحدة"],
+      "suitedFor": "مناسب للعائلات التي تريد وحدة كاملة التشطيب في القاهرة الجديدة بتسليم قريب نسبيًا."
+    },
+    "en": {
+      "highlights": ["Fully finished homes", "North 90th Street location", "Published delivery by 2027"],
+      "watch": ["Down payment is not published — confirm it before booking", "Wide price range (EGP 7.3M – 35M) depending on unit type"],
+      "suitedFor": "Suits families who want a fully finished home in New Cairo with relatively near delivery."
+    }
+  },
+  "BM-004": {
+    "ar": {
+      "name": "أليجريا — سوديك الشيخ زايد",
+      "overview": "أليجريا ريزيدنس مرحلة سكنية داخل مخطط أليجريا في سوديك ويست بالشيخ زايد، وتضم شققًا وبنتهاوس، منها وحدات مطلة على ملعب الجولف Greg Norman Signature. تم تسليم المرحلة في ديسمبر 2024.",
+      "location": "الطريق A داخل مخطط أليجريا، الشيخ زايد",
+      "unitTypes": ["شقق", "بنتهاوس"],
+      "unitAreas": "شقة غرفتين 130–180 م² · شقة 3 غرف 200–260 م² · بنتهاوس 280–350 م²",
+      "projectArea": "",
+      "amenities": ["كلوب هاوس", "مدارس", "نادي رياضي", "ملعب جولف"],
+      "paymentPlan": "بدون مقدم وتقسيط حتى 8 سنوات، أو مقدم 5% وتقسيط 8 سنوات.",
+      "delivery": "تم التسليم في ديسمبر 2024",
+      "status": "جاهز للاستلام",
+      "highlights": ["جاهز — تم التسليم في ديسمبر 2024", "إطلالات على ملعب جولف", "خيار سداد بدون مقدم"],
+      "watch": ["فئة سعرية مرتفعة (من 25.5 حتى 80 مليون ج.م)"],
+      "suitedFor": "مناسب لمن يريد السكن فورًا في مجتمع متكامل بالشيخ زايد ويقبل فئة سعرية مرتفعة."
+    },
+    "en": {
+      "highlights": ["Ready — handed over in December 2024", "Golf course views", "A zero-down-payment option"],
+      "watch": ["Premium price bracket (EGP 25.5M – 80M)"],
+      "suitedFor": "Suits buyers who want to move in now in an established Sheikh Zayed community and accept a premium price."
+    }
+  },
+  "BM-002": {
+    "ar": {
+      "name": "31 نورث تاور",
+      "overview": "31 نورث تاور مشروع في داون تاون العاصمة الإدارية الجديدة، مباشرة على محور بن زايد الشمالي. يقدم وحدات تجارية وطبية وإدارية وشققًا فندقية مخدومة.",
+      "location": "حي داون تاون، العاصمة الإدارية الجديدة — مباشرة على محور بن زايد الشمالي بإطلالة على النهر الأخضر",
+      "unitTypes": ["وحدات تجارية", "وحدات طبية", "وحدات إدارية", "شقق فندقية مخدومة"],
+      "unitAreas": "إداري 25–60 م² · تجاري وطبي من 31 م² · شقق فندقية حوالي 50 م²",
+      "projectArea": "حوالي 18,000 م²",
+      "amenities": ["شقق فندقية", "قاعات اجتماعات", "أفنية وتراسات مفتوحة", "جراج تحت الأرض", "مصاعد بانورامية"],
+      "paymentPlan": "مقدم 10% وتقسيط على 5 سنوات.",
+      "delivery": "2027",
+      "status": "الحجز متاح",
+      "highlights": ["موقع على محور بن زايد الشمالي بإطلالة على النهر الأخضر", "مساحات صغيرة تبدأ من 25 م²", "تسليم معلن 2027"],
+      "watch": ["مشروع تجاري وإداري وليس سكنيًا", "مدة التقسيط 5 سنوات فقط — أقصر من المشروعات السكنية"],
+      "suitedFor": "مناسب للمستثمر الذي يبحث عن وحدة إدارية أو طبية أو فندقية في قلب العاصمة الإدارية."
+    },
+    "en": {
+      "highlights": ["Directly on the Ben Zayed North Axis, overlooking the Green River", "Small units from 25 m²", "Published delivery 2027"],
+      "watch": ["Commercial and administrative, not residential", "Only 5 years of installments — shorter than residential projects"],
+      "suitedFor": "Suits investors looking for an office, clinic or serviced unit in the heart of the New Capital."
+    }
+  },
+  "BM-030": {
+    "ar": {
+      "name": "فوكا باي — الساحل الشمالي",
+      "overview": "فوكا باي قرية ساحلية قائمة ومأهولة عند الكيلو 211 في رأس الحكمة، مخططة كـ12 جزيرة سكنية حول بحيرات Crystal Lagoons، بشاطئ مباشر بطول حوالي 800 متر، مع خدمات فندقية وكلوب هاوس ومطاعم وأنشطة مائية.",
+      "location": "الكيلو 211، رأس الحكمة، الساحل الشمالي",
+      "unitTypes": ["شاليهات", "شقق فندقية", "تاون هاوس", "تاون فيلا", "فيلات مستقلة", "وحدات على اللاجون"],
+      "unitAreas": "الشاليهات من 80 م²؛ باقي المساحات غير منشورة في المصدر",
+      "projectArea": "",
+      "amenities": ["شاطئ مباشر", "Crystal Lagoons", "وحدات فندقية", "كلوب هاوس", "Beach hub", "مطاعم وكافيهات", "أنشطة مائية"],
+      "paymentPlan": "مقدم 5% وتقسيط من 5 إلى 11 سنة، أو مقدم 10% وتقسيط 15 سنة حسب الوحدة.",
+      "delivery": "وحدات المطور المتاحة تُسلَّم بين نوفمبر 2028 وديسمبر 2030",
+      "status": "قرية قائمة — المراحل الأربع الأولى تم تسليمها بين 2020 و2022",
+      "highlights": ["قرية قائمة ومأهولة بالفعل في رأس الحكمة", "حوالي 800 متر شاطئ مباشر", "تقسيط حتى 15 سنة"],
+      "watch": ["الوحدات المتاحة حاليًا تُسلَّم بين 2028 و2030", "مساحات الوحدات غير الشاليهات غير منشورة"],
+      "suitedFor": "مناسب لمن يريد بيت مصيف في قرية قائمة بخدمات فندقية، مع خطة سداد طويلة."
+    },
+    "en": {
+      "highlights": ["An established, operating village in Ras El Hekma", "About 800 m of direct beachfront", "Installments up to 15 years"],
+      "watch": ["Units on sale now hand over between 2028 and 2030", "Sizes other than chalets are not published"],
+      "suitedFor": "Suits buyers who want a summer home in an established village with hotel services, on a long plan."
+    }
+  },
+  "BM-018": {
+    "ar": {
+      "name": "كارنيليا العين السخنة",
+      "overview": "كارنيليا مشروع ساحلي من تطوير Ajna Developments في العين السخنة، على ارتفاع 160 مترًا فوق سطح البحر. يصف الموقع الرسمي شاطئًا خاصًا وبحيرات صالحة للسباحة وثلاثة كلوب هاوس.",
+      "location": "طريق الجلالة، طريق العين السخنة، محافظة السويس",
+      "unitTypes": ["لوفت", "تاون هاوس", "تاون هاوس جديد", "فيلات مستقلة", "توين هاوس", "شاليهات"],
+      "unitAreas": "60–178 م²",
+      "projectArea": "100 فدان",
+      "amenities": ["شاطئ خاص", "بحيرات صالحة للسباحة", "3 كلوب هاوس", "منطقة تجارية", "فندق بوتيك 5 نجوم"],
+      "paymentPlan": "مقدم 5% وتقسيط على 10 سنوات. تفاصيل الأقساط الأخرى غير منشورة.",
+      "delivery": "خلال 2 إلى 4 سنوات",
+      "status": "متاح للبيع",
+      "highlights": ["على ارتفاع 160 مترًا بإطلالات على البحر", "يبدأ من 4.9 مليون ج.م", "مقدم 5% وتقسيط 10 سنوات"],
+      "watch": ["موعد التسليم منشور كمدة (2–4 سنوات) وليس تاريخًا محددًا"],
+      "suitedFor": "مناسب لمن يريد بيت مصيف قريب من القاهرة بميزانية متوسطة."
+    },
+    "en": {
+      "highlights": ["160 m above sea level with sea views", "From EGP 4.9M", "5% down payment and 10 years"],
+      "watch": ["Delivery is published as a range (2–4 years), not a fixed date"],
+      "suitedFor": "Suits buyers who want a holiday home close to Cairo on a mid-range budget."
+    }
+  },
+  "BM-020": {
+    "ar": {
+      "name": "كوست 82 — الساحل الشمالي",
+      "overview": "كوست 82 مشروع من تطوير Hyde Park Developments في رأس الحكمة بالساحل الشمالي، عند الكيلو 208 على طريق الإسكندرية–مطروح، على مساحة حوالي 240 فدانًا، ويقدم شاليهات ودوبلكسات وتاون هاوس وتوين هاوس وفيلات.",
+      "location": "رأس الحكمة، الساحل الشمالي — الكيلو 208 طريق الإسكندرية–مطروح",
+      "unitTypes": ["شاليهات", "تاون هاوس", "توين هاوس", "دوبلكس", "فيلات"],
+      "unitAreas": "شاليهات 73–120 م² · دوبلكس حوالي 132 م² · تاون هاوس من 360 م² · توين هاوس من 470 م² · فيلات حتى 600 م²",
+      "projectArea": "حوالي 240 فدانًا",
+      "amenities": ["أمن ومراقبة", "جراجات", "حدائق ومساحات خضراء", "حمامات سباحة", "مركز تجاري", "مسارات جري", "منطقة ألعاب أطفال"],
+      "paymentPlan": "مقدم 5% والباقي على 8 سنوات.",
+      "delivery": "2026",
+      "status": "جاهز / تم التسليم",
+      "highlights": ["جاهز للاستلام", "موقع في رأس الحكمة عند الكيلو 208", "مقدم 5% فقط رغم أنه جاهز"],
+      "watch": ["السعر يبدأ من 16 مليون ج.م — راجع سعر الشاليه مقابل الفيلا"],
+      "suitedFor": "مناسب لمن يريد بيت مصيف جاهز في رأس الحكمة دون انتظار سنوات."
+    },
+    "en": {
+      "highlights": ["Ready to move", "Ras El Hekma, km 208", "Only 5% down despite being ready"],
+      "watch": ["Prices start at EGP 16M — compare chalet vs villa pricing"],
+      "suitedFor": "Suits buyers who want a ready summer home in Ras El Hekma without waiting years."
+    }
+  },
+  "BM-019": {
+    "ar": {
+      "name": "كاسل لاندمارك — العاصمة الإدارية",
+      "overview": "كاسل لاندمارك مشروع سكني في الحي السكني R7 بالعاصمة الإدارية الجديدة، وتمثل المسطحات الزرقاء والخضراء 81% من مساحته حسب المصدر. المخزون المتاح من المطور حاليًا محدود بشقق المرحلة الأخيرة بمساحات 152–175 م².",
+      "location": "الحي السكني R7، العاصمة الإدارية الجديدة",
+      "unitTypes": ["شقق", "شقق أرضي بحديقة"],
+      "unitAreas": "152–175 م² لشقق المرحلة الأخيرة المتاحة",
+      "projectArea": "43 فدانًا",
+      "amenities": ["مسطحات خضراء ومائية", "كلوب هاوس بجيم وحمامات سباحة", "منطقة تجارية بمحلات ومطاعم وكافيهات"],
+      "paymentPlan": "مقدم 10% وتقسيط حتى 10 سنوات بدون فوائد.",
+      "delivery": "المراحل الأولى تُسلَّم حتى 2026، ووحدات المرحلة الأخيرة بعدها بفترة قصيرة",
+      "status": "المرحلة الأخيرة — المرحلتان الأولى والثانية مباعتان بالكامل",
+      "highlights": ["81% من المساحة مسطحات خضراء ومائية", "تقسيط حتى 10 سنوات بدون فوائد", "يبدأ من 4.8 مليون ج.م"],
+      "watch": ["المتاح من المطور محدود بالمرحلة الأخيرة فقط", "موعد تسليم المرحلة الأخيرة غير محدد بدقة"],
+      "suitedFor": "مناسب لمن يبحث عن شقة عائلية في R7 قريبة من الاستلام بميزانية متوسطة."
+    },
+    "en": {
+      "highlights": ["81% of the land is green and water space", "Up to 10 years interest-free", "From EGP 4.8M"],
+      "watch": ["Developer inventory is limited to the final phase", "Final-phase delivery date is not precise"],
+      "suitedFor": "Suits families looking for an R7 apartment close to handover on a mid-range budget."
+    }
+  },
+  "BM-022": {
+    "ar": {
+      "name": "دي جويا 2 — العاصمة الإدارية",
+      "overview": "دي جويا 2 مشروع سكني في العاصمة الإدارية الجديدة، وهو الثاني في سلسلة دي جويا. يذكر المطور أن نسبة الإنشاءات وصلت 90%، وأن التسليمات جارية، وأن عدد الوحدات المتبقية محدود.",
+      "location": "الحي السكني R8، العاصمة الإدارية الجديدة",
+      "unitTypes": ["شقق غرفة حتى 4 غرف", "دوبلكس"],
+      "unitAreas": "الشقق 68–300 م²؛ مساحات الدوبلكس غير منشورة",
+      "projectArea": "33 فدانًا",
+      "amenities": ["ستريب مول", "أحزمة خضراء", "مناطق أطفال", "مسار جري ودراجات", "أمن 24 ساعة"],
+      "paymentPlan": "مقدم 5% + 5% بعد 3 أشهر، وتقسيط حتى 10 سنوات.",
+      "delivery": "التسليمات جارية؛ لا يوجد تاريخ محدد منشور",
+      "status": "تحت الإنشاء — 90% إنشاءات، والوحدات المتبقية محدودة",
+      "highlights": ["90% إنشاءات والتسليم جارٍ", "يبدأ من 4.26 مليون ج.م", "مقدم 5% وتقسيط حتى 10 سنوات"],
+      "watch": ["الوحدات المتبقية محدودة", "مساحات الدوبلكس غير منشورة"],
+      "suitedFor": "مناسب لمن يريد شقة في العاصمة الإدارية قريبة جدًا من الاستلام بمقدم منخفض."
+    },
+    "en": {
+      "highlights": ["90% built and handovers in progress", "From EGP 4.26M", "5% down and up to 10 years"],
+      "watch": ["Limited units remain", "Duplex sizes are not published"],
+      "suitedFor": "Suits buyers who want a New Capital apartment very close to handover with a low down payment."
+    }
+  },
+  "BM-044": {
+    "ar": {
+      "name": "كيفا — الأهلي صبور 6 أكتوبر",
+      "overview": "كيفا مجتمع متعدد الاستخدامات في مدينة 6 أكتوبر على وصلة دهشور بالقرب من ميدان جهينة، ويضم وحدات تجارية ومكاتب وعيادات وفندقًا بالإضافة إلى الخدمات السكنية.",
+      "location": "وصلة دهشور، بالقرب من ميدان جهينة، مدينة 6 أكتوبر",
+      "unitTypes": ["شقق", "توين هاوس", "تاون هاوس", "فيلات"],
+      "unitAreas": "112–360 م²",
+      "projectArea": "144 فدانًا",
+      "amenities": ["كلوب هاوس", "منشآت رياضية", "حمام سباحة", "مطعم", "ستريب تجاري", "مكاتب", "عيادات", "فندق", "مناطق ألعاب مفتوحة"],
+      "paymentPlan": "مقدم 10% وتقسيط على 8 سنوات.",
+      "delivery": "2029",
+      "status": "متاح للبيع",
+      "highlights": ["مجتمع متكامل على 144 فدانًا", "موقع بالقرب من ميدان جهينة", "تنوع من الشقق حتى الفيلات"],
+      "watch": ["السعر المنشور يبدأ من 22.8 مليون ج.م — راجع سعر الشقة مقابل الفيلا", "التسليم 2029"],
+      "suitedFor": "مناسب للعائلات التي تريد مجتمعًا متكاملًا في غرب القاهرة بخطة سداد 8 سنوات."
+    },
+    "en": {
+      "highlights": ["A complete community on 144 acres", "Near Juhayna Square", "From apartments to villas"],
+      "watch": ["Published price starts at EGP 22.8M — compare apartment vs villa pricing", "Delivery 2029"],
+      "suitedFor": "Suits families who want an integrated West Cairo community on an 8-year plan."
+    }
+  }
+}

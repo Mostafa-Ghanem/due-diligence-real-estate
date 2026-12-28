@@ -1,0 +1,596 @@
+{
+  "_note": "Manual art direction: cover (null = no usable cover yet) and excluded assets (logos, ads, maps) per project.",
+  "projects": {
+    "NEW::ivoire-east": {
+      "cover": "projects/ivoire-east/gallery/2b88d594e8.webp",
+      "exclude": [
+        "projects/ivoire-east/gallery/80b241c53f.webp"
+      ]
+    },
+    "NEW::amara-residence": {
+      "cover": "projects/amara-residence/hero/2fc45f6287.webp",
+      "exclude": []
+    },
+    "BM-004": {
+      "cover": "projects/allegria-sodic-sheikh-zayed/gallery/f542e60d2f.webp",
+      "exclude": [
+        "projects/allegria-sodic-sheikh-zayed/gallery/3c6f3bbff9.webp"
+      ]
+    },
+    "BM-002": {
+      "cover": "projects/31-north-tower/exterior/54cecabfef.webp",
+      "exclude": []
+    },
+    "BM-030": {
+      "cover": "projects/fouka-bay-north-coast/hero/5fe9c5c4f8.webp",
+      "exclude": []
+    },
+    "BM-018": {
+      "cover": "projects/carnelia-al-ain-sokhna/hero/3202c96607.webp",
+      "exclude": []
+    },
+    "BM-020": {
+      "cover": "projects/coast-82-north-coast/gallery/bfcd965270.webp",
+      "exclude": []
+    },
+    "BM-019": {
+      "cover": "projects/castle-landmark/gallery/8e1c401f60.webp",
+      "exclude": [
+        "projects/castle-landmark/hero/46ee0065d2.webp"
+      ]
+    },
+    "BM-022": {
+      "cover": "projects/de-joya-2-compound/hero/97080e03ca.webp",
+      "exclude": [
+        "projects/de-joya-2-compound/gallery/933d10c40e.webp"
+      ]
+    },
+    "BM-044": {
+      "cover": "projects/keeva-sabbour/gallery/a1df06be82.webp",
+      "exclude": []
+    },
+    "BM-001": {
+      "cover": "projects/1-ninety-sabbour/gallery/6601293199.webp",
+      "exclude": [
+        "projects/1-ninety-sabbour/hero/6c74492c40.webp",
+        "projects/1-ninety-sabbour/gallery/f2a12193b9.webp"
+      ]
+    },
+    "BM-003": {
+      "cover": "projects/77-business-complex-new-capital/exterior/fb7742b465.webp",
+      "exclude": []
+    },
+    "BM-005": {
+      "cover": "projects/alma-compound-sheikh-zayed/gallery/ec99d12bdc.webp",
+      "exclude": []
+    },
+    "BM-006": {
+      "cover": "projects/aroma-sokhna/gallery/390ef99b9f.webp",
+      "exclude": [
+        "projects/aroma-sokhna/hero/33f4a1439d.webp"
+      ]
+    },
+    "BM-007": {
+      "cover": "projects/audaz-mall-new-capital/gallery/495a1d426f.webp",
+      "exclude": []
+    },
+    "BM-008": {
+      "cover": "projects/aurora-new-capital-mall/exterior/c65035630b.webp",
+      "exclude": []
+    },
+    "BM-009": {
+      "cover": "projects/avalon-new-capital/gallery/9f41b1b6ad.webp",
+      "exclude": []
+    },
+    "BM-010": {
+      "cover": "projects/azha-ain-sokhna/hero/217456e910.webp",
+      "exclude": []
+    },
+    "BM-011": {
+      "cover": "projects/badya-palm-hills-compound/gallery/656d9a71e4.webp",
+      "exclude": [
+        "projects/badya-palm-hills-compound/gallery/4522bce685.webp",
+        "projects/badya-palm-hills-compound/gallery/4935df7610.webp"
+      ]
+    },
+    "BM-012": {
+      "cover": "projects/baymount-sokhna/gallery/62ee324f16.webp",
+      "exclude": []
+    },
+    "BM-013": {
+      "cover": "projects/blue-mall-new-capital/gallery/cfafc3bb15.webp",
+      "exclude": [
+        "projects/blue-mall-new-capital/hero/b243bd6b99.webp",
+        "projects/blue-mall-new-capital/gallery/d4b64a777e.webp",
+        "projects/blue-mall-new-capital/gallery/519306ed66.webp"
+      ]
+    },
+    "BM-014": {
+      "cover": "projects/bo-islands-north-coast/gallery/49e35d3ec3.webp",
+      "exclude": [
+        "projects/bo-islands-north-coast/hero/e8dae801f4.webp"
+      ]
+    },
+    "BM-015": {
+      "cover": "projects/cairo-business-plaza-new-capital/gallery/6446169342.webp",
+      "exclude": [
+        "projects/cairo-business-plaza-new-capital/hero/77131a44f0.webp"
+      ]
+    },
+    "BM-016": {
+      "cover": "projects/cairo-gate-emaar-sheikh-zayed/exterior/83dd09eace.webp",
+      "exclude": [
+        "projects/cairo-gate-emaar-sheikh-zayed/hero/843d79ab8f.webp"
+      ]
+    },
+    "BM-017": {
+      "cover": "projects/cali-coast-north-coast/gallery/4c671e2fcb.webp",
+      "exclude": [
+        "projects/cali-coast-north-coast/gallery/fb09a5bc5a.webp"
+      ]
+    },
+    "BM-021": {
+      "cover": "projects/compound-azzar-2-new-cairo/gallery/9b7fcd05d4.webp",
+      "exclude": [
+        "projects/compound-azzar-2-new-cairo/gallery/220f584724.webp"
+      ]
+    },
+    "BM-023": {
+      "cover": "projects/de-joya-3-new-capital/gallery/1c0db50479.webp",
+      "exclude": []
+    },
+    "BM-024": {
+      "cover": null,
+      "exclude": [
+        "projects/dorado-mall-new-capital/gallery/3e78333502.webp"
+      ]
+    },
+    "BM-025": {
+      "cover": "projects/double-two-tower-new-capital/gallery/5aa8fec298.webp",
+      "exclude": [
+        "projects/double-two-tower-new-capital/gallery/6d44320168.webp",
+        "projects/double-two-tower-new-capital/gallery/843f65d9d7.webp"
+      ]
+    },
+    "BM-026": {
+      "cover": "projects/east-tower-project/hero/48fba10c44.webp",
+      "exclude": []
+    },
+    "BM-027": {
+      "cover": "projects/ein-hills-sokhna-resort/gallery/dfc9fca2bc.webp",
+      "exclude": []
+    },
+    "BM-028": {
+      "cover": null,
+      "exclude": [
+        "projects/evira-mall-new-capital/hero/a91a483e36.webp",
+        "projects/evira-mall-new-capital/gallery/dd8458193d.webp",
+        "projects/evira-mall-new-capital/gallery/750e05079e.webp"
+      ]
+    },
+    "BM-029": {
+      "cover": "projects/fifth-square-new-cairo/exterior/7dee9e3d7c.webp",
+      "exclude": []
+    },
+    "BM-032": {
+      "cover": "projects/grand-square-mall-new-capital/hero/31cfd42b9a.webp",
+      "exclude": []
+    },
+    "BM-033": {
+      "cover": null,
+      "exclude": []
+    },
+    "BM-035": {
+      "cover": "projects/il-bosco-mostakbal-city-compound/hero/a596a306d1.webp",
+      "exclude": [
+        "projects/il-bosco-mostakbal-city-compound/gallery/afbdb1d9cc.webp"
+      ]
+    },
+    "BM-036": {
+      "cover": "projects/il-monte-galala-ain-sokhna/gallery/9f2ecd8672.webp",
+      "exclude": [
+        "projects/il-monte-galala-ain-sokhna/gallery/9137a25e4e.webp"
+      ]
+    },
+    "BM-037": {
+      "cover": "projects/infinity-tower-new-capital/hero/e9b84a1191.webp",
+      "exclude": []
+    },
+    "BM-038": {
+      "cover": "projects/jaya-business-complex-new-capital/hero/782c74cb4e.webp",
+      "exclude": [
+        "projects/jaya-business-complex-new-capital/gallery/8fc3811b85.webp"
+      ]
+    },
+    "BM-039": {
+      "cover": "projects/jebal-el-sokhna-resort/gallery/6ba7dc0691.webp",
+      "exclude": []
+    },
+    "BM-040": {
+      "cover": "projects/jedar-compound-6-october/gallery/9f66060d28.webp",
+      "exclude": []
+    },
+    "BM-042": {
+      "cover": "projects/jnoub-compound-new-capital/gallery/e9c74d8d28.webp",
+      "exclude": [
+        "projects/jnoub-compound-new-capital/hero/1f25cd9a66.webp"
+      ]
+    },
+    "BM-045": {
+      "cover": "projects/kernel-business-hub-new-cairo/gallery/de4cecdd54.webp",
+      "exclude": []
+    },
+    "BM-046": {
+      "cover": "projects/la-mirada-compound-new-cairo/hero/c0bbc8effe.webp",
+      "exclude": [
+        "projects/la-mirada-compound-new-cairo/gallery/2ad66ee319.webp"
+      ]
+    },
+    "BM-047": {
+      "cover": "projects/la-vista-bay-east-north-coast/gallery/7df75f5c75.webp",
+      "exclude": [
+        "projects/la-vista-bay-east-north-coast/exterior/3457541f5e.webp"
+      ]
+    },
+    "BM-048": {
+      "cover": "projects/la-vista-ras-el-hekma/hero/685844505c.webp",
+      "exclude": []
+    },
+    "BM-049": {
+      "cover": "projects/la-vista-topaz-ain-sokhna/gallery/ba7534ac95.webp",
+      "exclude": [
+        "projects/la-vista-topaz-ain-sokhna/exterior/9c933cb634.webp",
+        "projects/la-vista-topaz-ain-sokhna/gallery/566e16a794.webp"
+      ]
+    },
+    "BM-050": {
+      "cover": "projects/lafayette-mall-new-capital/gallery/02619e1318.webp",
+      "exclude": [
+        "projects/lafayette-mall-new-capital/hero/8dd23e6525.webp",
+        "projects/lafayette-mall-new-capital/gallery/e91c2bdc2c.webp"
+      ]
+    },
+    "BM-051": {
+      "cover": "projects/lake-view-residence/hero/10ade50736.webp",
+      "exclude": []
+    },
+    "BM-052": {
+      "cover": "projects/lakefront-october-compound/gallery/678cfde7b5.webp",
+      "exclude": [
+        "projects/lakefront-october-compound/gallery/286d256468.webp"
+      ]
+    },
+    "BM-053": {
+      "cover": "projects/majada-sokhna/gallery/26de79b5d7.webp",
+      "exclude": [
+        "projects/majada-sokhna/gallery/9d894b103d.webp",
+        "projects/majada-sokhna/gallery/5fc8d3af1d.webp"
+      ]
+    },
+    "BM-054": {
+      "cover": "projects/marassi-north-coast/hero/2a8ae402f0.webp",
+      "exclude": [
+        "projects/marassi-north-coast/gallery/52f2202d39.webp"
+      ]
+    },
+    "BM-055": {
+      "cover": "projects/marseilia-beach-4-north-coast/hero/a114469e1c.webp",
+      "exclude": []
+    },
+    "BM-056": {
+      "cover": "projects/milano-tower-new-capital/exterior/066e73a163.webp",
+      "exclude": [
+        "projects/milano-tower-new-capital/gallery/9a5458ca1c.webp"
+      ]
+    },
+    "BM-057": {
+      "cover": "projects/mivida-new-cairo/exterior/589ae6a5d5.webp",
+      "exclude": []
+    },
+    "BM-058": {
+      "cover": "projects/mountain-park-compound-ocotber/amenities/8402d049f4.webp",
+      "exclude": []
+    },
+    "BM-060": {
+      "cover": "projects/mountain-view-north-coast-ras-el-hekma/hero/d20933d0eb.webp",
+      "exclude": [
+        "projects/mountain-view-north-coast-ras-el-hekma/gallery/3a5467814a.webp"
+      ]
+    },
+    "BM-061": {
+      "cover": "projects/mountain-view-sheikh-zayed/hero/f0eb67bd2b.webp",
+      "exclude": [
+        "projects/mountain-view-sheikh-zayed/gallery/3f9e8887a5.webp"
+      ]
+    },
+    "BM-062": {
+      "cover": "projects/nile-business-city-new-capital/gallery/136dab8875.webp",
+      "exclude": [
+        "projects/nile-business-city-new-capital/gallery/17640ebe23.webp"
+      ]
+    },
+    "BM-063": {
+      "cover": "projects/north-edge-new-alamein-north-coast/hero/42a6e9b87d.webp",
+      "exclude": []
+    },
+    "BM-064": {
+      "cover": "projects/o-west-compound-6-october/exterior/93483bbeab.webp",
+      "exclude": []
+    },
+    "BM-065": {
+      "cover": "projects/october-plaza-sodic-compound/exterior/6964f03392.webp",
+      "exclude": [
+        "projects/october-plaza-sodic-compound/exterior/edbb5b349d.webp"
+      ]
+    },
+    "BM-066": {
+      "cover": "projects/ozone-medical-center-new-cairo/gallery/f25a5198ff.webp",
+      "exclude": [
+        "projects/ozone-medical-center-new-cairo/gallery/74e7f996e4.webp"
+      ]
+    },
+    "BM-067": {
+      "cover": "projects/palm-hills-6-october/gallery/7d64636eb9.webp",
+      "exclude": [
+        "projects/palm-hills-6-october/gallery/aebf17e1b8.webp",
+        "projects/palm-hills-6-october/gallery/d53bac22cf.webp"
+      ]
+    },
+    "BM-068": {
+      "cover": "projects/palm-hills-new-alamein/gallery/6a78f1f830.webp",
+      "exclude": []
+    },
+    "BM-069": {
+      "cover": "projects/palm-hills-sokhna/gallery/2d0c346fc2.webp",
+      "exclude": []
+    },
+    "BM-070": {
+      "cover": "projects/paragon-mall-new-capital/exterior/4465a31c39.webp",
+      "exclude": [
+        "projects/paragon-mall-new-capital/exterior/9a671f794c.webp"
+      ]
+    },
+    "BM-071": {
+      "cover": "projects/pavo-tower-new-capital/exterior/21ec77833a.webp",
+      "exclude": [
+        "projects/pavo-tower-new-capital/hero/b36164691c.webp",
+        "projects/pavo-tower-new-capital/gallery/f260b8b309.webp"
+      ]
+    },
+    "BM-072": {
+      "cover": "projects/pavo-tower-new-capital-2/gallery/bf49f0efe1.webp",
+      "exclude": [
+        "projects/pavo-tower-new-capital-2/gallery/f260b8b309.webp"
+      ]
+    },
+    "BM-073": {
+      "cover": "projects/podia-towermenassat-downtown/exterior/63630722c8.webp",
+      "exclude": [
+        "projects/podia-towermenassat-downtown/hero/b67d164b96.webp"
+      ]
+    },
+    "BM-074": {
+      "cover": "projects/pyramids-business-tower/exterior/42a4f7fbef.webp",
+      "exclude": []
+    },
+    "BM-075": {
+      "cover": "projects/pyramids-mall-new-capital/gallery/5aaa88a1bc.webp",
+      "exclude": []
+    },
+    "BM-076": {
+      "cover": "projects/quan-tower-new-capital/exterior/a09bcdcb2e.webp",
+      "exclude": []
+    },
+    "BM-077": {
+      "cover": "projects/ramatan-new-capital/gallery/0f867b7a0a.webp",
+      "exclude": [
+        "projects/ramatan-new-capital/hero/763a27cfec.webp"
+      ]
+    },
+    "BM-078": {
+      "cover": "projects/rivan-new-capital-compound/gallery/69164a8a5b.webp",
+      "exclude": []
+    },
+    "BM-081": {
+      "cover": "projects/ryan-tower-new-capital/gallery/8bb06067d2.webp",
+      "exclude": [
+        "projects/ryan-tower-new-capital/hero/35038292a0.webp",
+        "projects/ryan-tower-new-capital/gallery/d2177217a5.webp"
+      ]
+    },
+    "BM-082": {
+      "cover": "projects/sarai-compound-new-cairo/gallery/7729143af3.webp",
+      "exclude": []
+    },
+    "BM-083": {
+      "cover": "projects/scene-7-compound/gallery/d29936c3bd.webp",
+      "exclude": [
+        "projects/scene-7-compound/hero/43c4754fcc.webp"
+      ]
+    },
+    "BM-084": {
+      "cover": "projects/sea-view-north-coast/exterior/d5533711e4.webp",
+      "exclude": []
+    },
+    "BM-085": {
+      "cover": "projects/senet-3-downtown-new-capital/gallery/87db3881ff.webp",
+      "exclude": []
+    },
+    "BM-086": {
+      "cover": "projects/seventy-mall-new-capital/gallery/66ed84b402.webp",
+      "exclude": []
+    },
+    "BM-087": {
+      "cover": "projects/sky-condo-new-cairo/exterior/520a28ac31.webp",
+      "exclude": [
+        "projects/sky-condo-new-cairo/gallery/4384ba5174.webp"
+      ]
+    },
+    "BM-089": {
+      "cover": "projects/sodic-eastown-new-cairo/hero/b74a2b31f9.webp",
+      "exclude": []
+    },
+    "BM-090": {
+      "cover": "projects/sodic-westown-sheikh-zayed-compound/hero/36f02ec0a7.webp",
+      "exclude": []
+    },
+    "BM-092": {
+      "cover": "projects/strip-mall-new-cairo-sarai-mall/hero/bf920f5e8d.webp",
+      "exclude": []
+    },
+    "BM-093": {
+      "cover": "projects/sueno-new-capital-compound/gallery/2b40e2e233.webp",
+      "exclude": []
+    },
+    "BM-094": {
+      "cover": "projects/sun-capital-compound-6-october/hero/dee91ac175.webp",
+      "exclude": [
+        "projects/sun-capital-compound-6-october/gallery/84a1ff09e9.webp"
+      ]
+    },
+    "BM-095": {
+      "cover": "projects/swan-lake-residence/hero/8fdad977a4.webp",
+      "exclude": [
+        "projects/swan-lake-residence/gallery/580f076253.webp"
+      ]
+    },
+    "BM-096": {
+      "cover": "projects/taj-city-new-cairo-compound/hero/5a6b342ebc.webp",
+      "exclude": []
+    },
+    "BM-098": {
+      "cover": "projects/the-crown-palm-hills-6th-of-october/gallery/18c7d6ac4f.webp",
+      "exclude": []
+    },
+    "BM-099": {
+      "cover": "projects/the-groove-ain-sokhna/gallery/1fcd01e765.webp",
+      "exclude": []
+    },
+    "BM-100": {
+      "cover": null,
+      "exclude": []
+    },
+    "BM-101": {
+      "cover": "projects/the-marq-ville-new-cairo/gallery/bd05249177.webp",
+      "exclude": []
+    },
+    "BM-102": {
+      "cover": "projects/the-walk-mall-new-capital/hero/53ff85abd1.webp",
+      "exclude": []
+    },
+    "BM-103": {
+      "cover": "projects/three-sixty-mall-new-cairo/gallery/b56fe1afd5.webp",
+      "exclude": [
+        "projects/three-sixty-mall-new-cairo/gallery/66615f1746.webp"
+      ]
+    },
+    "BM-104": {
+      "cover": "projects/v-business-tower-new-capital/exterior/7dd75c3f11.webp",
+      "exclude": [
+        "projects/v-business-tower-new-capital/hero/bcbb6ca835.webp",
+        "projects/v-business-tower-new-capital/exterior/b4c8677a0a.webp",
+        "projects/v-business-tower-new-capital/exterior/48618bb83b.webp"
+      ]
+    },
+    "BM-105": {
+      "cover": "projects/villette-sodic-new-cairo/gallery/d4e0554248.webp",
+      "exclude": []
+    },
+    "BM-106": {
+      "cover": "projects/vinci-new-capital/gallery/71d7cdc08b.webp",
+      "exclude": []
+    },
+    "BM-107": {
+      "cover": "projects/vye-sodic-new-zayed-compound/hero/4a1ad8ee84.webp",
+      "exclude": []
+    },
+    "BM-108": {
+      "cover": "projects/white-14-downtown-business-complex/gallery/ad94c0f844.webp",
+      "exclude": []
+    },
+    "BM-109": {
+      "cover": "projects/white-sand-north-coast/gallery/defc6c1b64.webp",
+      "exclude": [
+        "projects/white-sand-north-coast/gallery/a4c278b11b.webp"
+      ]
+    },
+    "BM-110": {
+      "cover": "projects/x-business-complex-new-capital/gallery/e73d98847f.webp",
+      "exclude": []
+    },
+    "BM-111": {
+      "cover": "projects/zed-east-new-cairo/hero/a728514484.webp",
+      "exclude": []
+    },
+    "BM-112": {
+      "cover": "projects/compound-zed-towers-el-sheikh-zayed-apartment-and-penthouses-prices/exterior/ebe5dad9e1.webp",
+      "exclude": []
+    },
+    "BM-114": {
+      "cover": "projects/oia-towers-new-capital/exterior/a29675083f.webp",
+      "exclude": []
+    },
+    "NEW::grand-lane": {
+      "cover": "projects/grand-lane/gallery/f5d561129c.webp",
+      "exclude": [
+        "projects/grand-lane/hero/b224db4f71.webp",
+        "projects/grand-lane/gallery/34f44ce122.webp",
+        "projects/grand-lane/gallery/9611a9a44e.webp"
+      ]
+    },
+    "NEW::new-kairo": {
+      "cover": "projects/new-kairo/exterior/361c79a1a2.webp",
+      "exclude": []
+    },
+    "NEW::q-bay": {
+      "cover": null,
+      "exclude": []
+    },
+    "NEW::pause-north-coast": {
+      "cover": "projects/pause-north-coast/gallery/4e06f7364f.webp",
+      "exclude": []
+    },
+    "NEW::nammos-ras-el-hekma": {
+      "cover": "projects/nammos-ras-el-hekma/gallery/2ec2d09a40.webp",
+      "exclude": [
+        "projects/nammos-ras-el-hekma/gallery/e4b2f57736.webp"
+      ]
+    },
+    "NEW::steigenberger-resort-ayalora-al-sokhna": {
+      "cover": "projects/steigenberger-resort-ayalora-al-sokhna/exterior/1e4ecb8a03.webp",
+      "exclude": []
+    },
+    "NEW::montania-gate": {
+      "cover": null,
+      "exclude": []
+    },
+    "NEW::unoia": {
+      "cover": "projects/unoia/exterior/cc5018275b.webp",
+      "exclude": [
+        "projects/unoia/hero/788ad5dcce.webp"
+      ]
+    },
+    "NEW::westrict": {
+      "cover": "projects/westrict/gallery/db194d591b.webp",
+      "exclude": []
+    },
+    "NEW::the-hillage": {
+      "cover": "projects/the-hillage/gallery/6b6fdcdb9c.webp",
+      "exclude": []
+    },
+    "NEW::village-de-la-capitale": {
+      "cover": null,
+      "exclude": [
+        "projects/village-de-la-capitale/gallery/102b5fffdc.webp",
+        "projects/village-de-la-capitale/gallery/94c768ffba.webp"
+      ]
+    },
+    "NEW::park-sight": {
+      "cover": null,
+      "exclude": [
+        "projects/park-sight/gallery/297ee32a45.webp",
+        "projects/park-sight/gallery/4c67fa6a36.webp"
+      ]
+    }
+  }
+}

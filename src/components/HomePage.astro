@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import { contentRepository } from '../lib/data/repository';
+import { projectMedia } from '../lib/media';
+import { formatPrice, installmentYears } from '../lib/facts';
+import { areaHref, developerHref } from '../lib/taxonomy';
+import { site } from '../config/site';
+import pilot from '../../docs/pilot/pilot.json';
+interface Props { lang: 'en' | 'ar' }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const arrow = ar ? '←' : '→';
+const p = ar ? '/ar' : '';
+const all = contentRepository.all();
+const visual = all.filter((x) => projectMedia(x.id).cover);
+const residential = visual.filter((x) => x.typeCategory !== 'commercial');
+const byId = (id: string) => all.find((x) => x.id === id)!;
+const featured = pilot.projects.map(byId).filter(Boolean).slice(0, 6);
+const heroProject = byId('BM-030');
+const hero = projectMedia(heroProject.id).cover!;
+const take = (list: typeof all, n: number, skip: string[] = []) => list.filter((x) => !skip.includes(x.id)).slice(0, n);
+const shown = new Set(featured.map((x) => x.id));
+const launches = take(residential.filter((x) => x.statusCode === 'new-launch'), 4, [...shown]);
+launches.forEach((x) => shown.add(x.id));
+const ready = take(residential.filter((x) => x.statusCode === 'ready'), 4, [...shown]);
+ready.forEach((x) => shown.add(x.id));
+const longPlans = take([...residential].filter((x) => (installmentYears(x) ?? 0) >= 8).sort((a, b) => (installmentYears(b) ?? 0) - (installmentYears(a) ?? 0)), 4, [...shown]);
+
+const AREAS: [string, string][] = [['New Cairo', 'القاهرة الجديدة'], ['North Coast', 'الساحل الشمالي'], ['New Capital City', 'العاصمة الإدارية'], ['Sheikh Zayed', 'الشيخ زايد'], ['Ain Sokhna', 'العين السخنة'], ['6th of October City', 'السادس من أكتوبر']];
+const AREA_COVER: Record<string, string> = { 'New Cairo': 'NEW::amara-residence', 'North Coast': 'BM-020', 'New Capital City': 'BM-019', 'Sheikh Zayed': 'BM-004', 'Ain Sokhna': 'BM-018', '6th of October City': 'BM-044' };
+const areas = AREAS.map(([en, arName]) => ({ en, ar: arName, count: all.filter((x) => x.area.en === en).length, img: projectMedia(AREA_COVER[en] ?? '').cover ?? projectMedia(residential.find((x) => x.area.en === en)?.id ?? '').cover }));
+const devCounts = Object.entries(all.reduce((a, x) => ((a[x.developer] = (a[x.developer] || 0) + 1), a), {} as Record<string, number>)).sort((a, b) => b[1] - a[1]).slice(0, 12);
+const coast = residential.filter((x) => x.area.en === 'North Coast').slice(0, 4);
+const capital = residential.filter((x) => x.area.en === 'New Capital City').slice(0, 4);
+const areaName = (en: string) => (ar ? AREAS.find((a) => a[0] === en)?.[1] ?? en : en);
+const budgets = ar ? [['0-5', 'حتى 5 مليون'], ['5-10', '5 – 10 مليون'], ['10-20', '10 – 20 مليون'], ['20-', 'أكثر من 20 مليون']] : [['0-5', 'Up to EGP 5M'], ['5-10', 'EGP 5M – 10M'], ['10-20', 'EGP 10M – 20M'], ['20-', 'EGP 20M+']];
+const t = ar ? {
+  title: 'D.U.E Diligence العقارية — اكتشف مشروعات عقارية في مصر بأسعار وخطط سداد 2026', desc: 'ابحث في مشروعات القاهرة الجديدة والعاصمة الإدارية والساحل الشمالي وغيرها — أسعار وخطط سداد ومواعيد تسليم موثقة من مصادرها عبر D.U.E Diligence العقارية.',
+  h1: 'قرارك العقاري، بأرقام موثقة.', lead: 'أسعار وخطط سداد ومواعيد تسليم 2026 لأهم مشروعات مصر — كل رقم ومعه مصدره وتاريخ آخر تحقق.',
+  area: 'المنطقة', anyArea: 'كل المناطق', type: 'نوع الوحدة', anyType: 'كل الأنواع', budget: 'الميزانية', anyBudget: 'أي ميزانية', delivery: 'التسليم', anyDelivery: 'أي موعد', search: 'ابحث',
+  types: [['residential', 'سكني'], ['vacation', 'ساحلي / مصيفي'], ['mixed', 'متعدد الاستخدامات'], ['commercial', 'تجاري وإداري']], deliveries: [['ready', 'استلام فوري'], ['2027', 'حتى 2027'], ['2028', '2028 وما بعدها']],
+  featuredL: 'مختارات D.U.E Diligence', featuredH: 'مشروعات تستحق الزيارة', all: 'كل المشروعات',
+  launchesL: 'جديد في السوق', launchesH: 'إطلاقات جديدة', areasL: 'تصفح حسب المنطقة', areasH: 'أين تريد أن تسكن؟', projects: 'مشروع',
+  coastL: 'الساحل الشمالي', coastH: 'الصيف يبدأ من هنا', coastP: 'قرى ساحلية من رأس الحكمة إلى العلمين الجديدة، بأسعار وخطط سداد منشورة لعام 2026.',
+  capitalL: 'العاصمة الإدارية', capitalH: 'السكن بجوار مركز الأعمال الجديد', capitalP: 'كمبوندات سكنية في الأحياء السكنية R7 وR8 وما حولها، بمقدمات تبدأ من 5%.',
+  readyL: 'بدون انتظار', readyH: 'جاهز للاستلام', plansL: 'فرص استثمارية', plansH: 'أطول خطط سداد', devL: 'تصفح حسب المطور', devH: 'أكبر المطورين على D.U.E Diligence',
+  trustH: 'لا نكتب رقمًا لا نعرف مصدره.', trust: [['من المصدر', 'كل سعر وخطة سداد مرتبط برابط المصدر الذي نُشر فيه.'], ['بتاريخ واضح', 'كل صفحة تعرض تاريخ آخر تحقق — والمعلومة غير المؤكدة لا تُنشر.'], ['مستشار حقيقي', 'فريقنا يؤكد لك آخر سعر وتوافر الوحدات قبل أي قرار.']],
+  ctaA: 'اطلب ترشيحات مناسبة لميزانيتك', ctaB: 'تصفح كل المشروعات', heroCredit: 'في الصورة', from: 'يبدأ من',
+} : {
+  title: 'D.U.E Diligence Real Estate — Discover Egypt real-estate projects with 2026 prices & payment plans', desc: 'Search projects in New Cairo, the New Capital, North Coast and more — published prices, payment plans and delivery dates verified by D.U.E Diligence Real Estate.',
+  h1: 'Your next property, verified.', lead: '2026 prices, payment plans and delivery dates for Egypt’s leading projects — every figure linked to its source and last-verified date.',
+  area: 'Area', anyArea: 'All areas', type: 'Property type', anyType: 'All types', budget: 'Budget', anyBudget: 'Any budget', delivery: 'Delivery', anyDelivery: 'Any time', search: 'Search',
+  types: [['residential', 'Residential'], ['vacation', 'Coastal / holiday'], ['mixed', 'Mixed-use'], ['commercial', 'Commercial & office']], deliveries: [['ready', 'Ready to move'], ['2027', 'By 2027'], ['2028', '2028 and later']],
+  featuredL: 'D.U.E Diligence selection', featuredH: 'Projects worth a visit', all: 'All projects',
+  launchesL: 'New to the market', launchesH: 'New launches', areasL: 'Browse by area', areasH: 'Where do you want to live?', projects: 'projects',
+  coastL: 'North Coast', coastH: 'Summer starts here', coastP: 'Coastal communities from Ras El Hekma to New Alamein, with published 2026 prices and payment plans.',
+  capitalL: 'New Capital', capitalH: 'Living next to the new business district', capitalP: 'Residential compounds in R7, R8 and surrounding districts, with down payments from 5%.',
+  readyL: 'No waiting', readyH: 'Ready to move', plansL: 'Investment opportunities', plansH: 'Longest payment plans', devL: 'Browse by developer', devH: 'Leading developers on D.U.E Diligence',
+  trustH: 'We don’t publish a number we can’t source.', trust: [['From the source', 'Every price and payment plan links to the page that published it.'], ['Clearly dated', 'Each page shows its last-verified date — unconfirmed facts are not published.'], ['A real advisor', 'Our team confirms the latest price and availability before you decide.']],
+  ctaA: 'Get options for your budget', ctaB: 'Browse all projects', heroCredit: 'Pictured', from: 'From',
+};
+---
+<BaseLayout title={t.title} description={t.desc} lang={lang} alternate={ar ? `${site.url}/` : `${site.url}/ar/`} image={hero.url}>
+<section class="hero">
+  <div class="hero-media"><img src={hero.url} alt={heroProject.name.en} fetchpriority="high" width={hero.width ?? undefined} height={hero.height ?? undefined}/></div>
+  <a class="hero-credit" href={`${p}/projects/${heroProject.slug}/`}>{t.heroCredit}: <span style="text-decoration:underline">{ar ? heroProject.name.ar : heroProject.name.en}</span> · {heroProject.developer}</a>
+  <div class="container hero-inner">
+    <h1 class="display">{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <form class="search" action={`${p}/projects/`} method="get" role="search">
+      <div class="search-field"><label for="s-area">{t.area}</label><select id="s-area" name="area"><option value="">{t.anyArea}</option>{AREAS.map(([en, a]) => <option value={en}>{ar ? a : en}</option>)}</select></div>
+      <div class="search-field"><label for="s-type">{t.type}</label><select id="s-type" name="type"><option value="">{t.anyType}</option>{t.types.map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+      <div class="search-field"><label for="s-budget">{t.budget}</label><select id="s-budget" name="budget"><option value="">{t.anyBudget}</option>{budgets.map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+      <div class="search-field"><label for="s-del">{t.delivery}</label><select id="s-del" name="delivery"><option value="">{t.anyDelivery}</option>{t.deliveries.map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+      <button class="btn btn-primary" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>{t.search}</button>
+    </form>
+    <div class="hero-quick">{AREAS.slice(0, 4).map(([en, a]) => <a href={areaHref(en, lang)}>{ar ? a : en}</a>)}<a href={`${p}/projects/?status=new-launch`}>{t.launchesH}</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="label">{t.featuredL}</span><h2 class="h2">{t.featuredH}</h2></div><a class="link-arrow" href={`${p}/projects/`}>{t.all} ({all.length}) {arrow}</a></div>
+    <div class="cards rail">{featured.map((x, i) => <ProjectCard project={x} lang={lang} eager={i < 3}/>)}</div>
+  </div>
+</section>
+
+{launches.length > 0 && <section class="section section-warm">
+  <div class="container">
+    <div class="section-head"><div><span class="label">{t.launchesL}</span><h2 class="h2">{t.launchesH}</h2></div><a class="link-arrow" href={`${p}/projects/?status=new-launch`}>{t.all} {arrow}</a></div>
+    <div class="cards cards-4 rail">{launches.map((x) => <ProjectCard project={x} lang={lang}/>)}</div>
+  </div>
+</section>}
+
+<section class="section" id="areas">
+  <div class="container">
+    <div class="section-head"><div><span class="label">{t.areasL}</span><h2 class="h2">{t.areasH}</h2></div></div>
+    <div class="areas">{areas.map((a) => <a class="area" href={areaHref(a.en, lang)}>{a.img && <img src={a.img.url} alt="" loading="lazy"/>}<div><strong>{ar ? a.ar : a.en}</strong><span>{a.count} {t.projects}</span></div></a>)}</div>
+  </div>
+</section>
+
+{[{ list: coast, l: t.coastL, h: t.coastH, d: t.coastP, area: 'North Coast', img: projectMedia('BM-030').gallery[1] ?? hero }, { list: capital, l: t.capitalL, h: t.capitalH, d: t.capitalP, area: 'New Capital City', img: projectMedia('BM-019').cover }].map((s, i) => (
+<section class={`section${i === 0 ? ' section-warm' : ''}`}>
+  <div class="container split" style={i === 1 ? 'direction:inherit' : ''}>
+    <div class="split-media" style={i === 1 ? 'order:2' : ''}>{s.img && <img src={s.img.url} alt="" loading="lazy"/>}</div>
+    <div>
+      <span class="label">{s.l}</span><h2 class="h2" style="margin-top:8px">{s.h}</h2><p class="lead" style="margin-top:12px">{s.d}</p>
+      <div class="split-list">{s.list.map((x) => { const c = projectMedia(x.id).cover; const pr = formatPrice(x, lang); return (
+        <a class="split-item" href={`${p}/projects/${x.slug}/`}>{c ? <img src={c.url} alt="" loading="lazy"/> : <span/>}<div><strong>{ar ? x.name.ar || x.name.en : x.name.en}</strong><small>{x.developer}</small></div>{pr && <span class="price" style="font-size:.95rem">{pr}</span>}</a>); })}</div>
+      <div style="margin-top:24px"><a class="link-arrow" href={areaHref(s.area, lang)}>{t.all} — {areaName(s.area)} {arrow}</a></div>
+    </div>
+  </div>
+</section>))}
+
+{ready.length > 0 && <section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="label">{t.readyL}</span><h2 class="h2">{t.readyH}</h2></div><a class="link-arrow" href={`${p}/projects/?status=ready`}>{t.all} {arrow}</a></div>
+    <div class="cards cards-4 rail">{ready.map((x) => <ProjectCard project={x} lang={lang}/>)}</div>
+  </div>
+</section>}
+
+{longPlans.length > 0 && <section class="section section-warm">
+  <div class="container">
+    <div class="section-head"><div><span class="label">{t.plansL}</span><h2 class="h2">{t.plansH}</h2></div></div>
+    <div class="cards cards-4 rail">{longPlans.map((x) => <ProjectCard project={x} lang={lang}/>)}</div>
+  </div>
+</section>}
+
+<section class="section" id="developers">
+  <div class="container">
+    <div class="section-head"><div><span class="label">{t.devL}</span><h2 class="h2">{t.devH}</h2></div></div>
+    <div class="devs">{devCounts.map(([d, n]) => <a class="dev" href={developerHref(d, lang)}><strong>{d}</strong><span>{n} {t.projects}</span></a>)}</div>
+  </div>
+</section>
+
+<section class="section trust">
+  <div class="container">
+    <h2 class="h2" style="max-width:20ch">{t.trustH}</h2>
+    <div class="trust-grid">{t.trust.map(([h, d]) => <div class="trust-item"><strong>{h}</strong><p>{d}</p></div>)}</div>
+    <div class="cta-row"><a class="btn btn-primary" href={`${p}/projects/?request=1#request`}>{t.ctaA}</a><a class="btn btn-ghost-light" href={`${p}/projects/`}>{t.ctaB}</a></div>
+  </div>
+</section>
+</BaseLayout>

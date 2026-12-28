@@ -1,0 +1,33 @@
+{
+  "name": "due-diligence-real-estate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run validate:content && npm run generate:redirects && astro build && node scripts/cf-routes.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate:content": "node scripts/validate-content.mjs",
+    "generate:redirects": "node scripts/generate-redirects.mjs",
+    "sync:content": "node scripts/sync-content.mjs",
+    "test:e2e": "playwright test",
+    "budget": "node scripts/performance-budget.mjs",
+    "audit:pilot": "node scripts/pilot-audit.mjs",
+    "normalize:content": "node scripts/normalize-content.mjs",
+    "refresh:content": "node scripts/refresh-content.mjs",
+    "fetch:media": "node scripts/fetch-media.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.6.13",
+    "astro": "^5.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.147.0"
+  }
+}

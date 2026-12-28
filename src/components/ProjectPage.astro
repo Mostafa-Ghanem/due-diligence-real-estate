@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import LeadForm from './LeadForm.astro';
+import type { Project } from '../lib/data/schema';
+import { contentRepository } from '../lib/data/repository';
+import { projectMedia } from '../lib/media';
+import { seoForProject } from '../lib/seo';
+import { fieldValue, formatPrice, downPayment, installmentYears, deliveryLabel, statusLabel, lastVerified, sources } from '../lib/facts';
+import { site, whatsappHref, phoneHref } from '../config/site';
+import { editorial } from '../lib/editorial';
+import { areaHref, developerHref } from '../lib/taxonomy';
+interface Props { project: Project; lang: 'en' | 'ar' }
+const { project: x, lang } = Astro.props;
+const ar = lang === 'ar';
+const arrow = ar ? '←' : '→';
+const p = ar ? '/ar' : '';
+const seo = seoForProject(x, lang);
+const media = projectMedia(x.id);
+const ed = editorial(x.id, lang);
+const name = ar ? ed.name || x.name.ar || x.name.en : x.name.en;
+const area = ar ? x.area.ar || x.area.en : x.area.en;
+const price = formatPrice(x, lang);
+const dp = downPayment(x);
+const yrs = installmentYears(x);
+const status = statusLabel(x, lang);
+const delivery = deliveryLabel(x, lang) || editorial(x.id, lang).delivery || x.delivery;
+const overview = ed.overview || fieldValue(x, 'overview') || x.content.intro[lang] || x.content.intro.en;
+const location = ed.location || fieldValue(x, 'location');
+const unitTypes = ed.unitTypes ?? (fieldValue(x, 'unit_types') || x.unitTypes).split(/,|;|\band\b|،/).map((s) => s.trim()).filter((s) => s && s.length < 40);
+const amenities = ed.amenities ?? fieldValue(x, 'amenities').split(/,|;|\band\b|،/).map((s) => s.trim().replace(/\.$/, '')).filter((s) => s && s.length < 48);
+const unitAreas = ed.unitAreas ?? fieldValue(x, 'unit_areas');
+const projectArea = ed.projectArea ?? (fieldValue(x, 'project_area') || x.projectArea);
+const planText = ed.paymentPlan || x.paymentPlan;
+const deliveryText = ed.delivery || x.delivery;
+const statusText = ed.status || x.status;
+const priceRange = fieldValue(x, 'price_range');
+const verified = lastVerified(x);
+const srcs = sources(x);
+const similar = contentRepository.all().filter((o) => o.id !== x.id && o.area.en === x.area.en && o.typeCategory === x.typeCategory && projectMedia(o.id).cover).slice(0, 3);
+const sameDev = contentRepository.all().filter((o) => o.developer === x.developer).length;
+const waText = `${ar ? 'مرحبًا، أريد تفاصيل مشروع' : 'Hi, I would like details about'} ${x.name.en} (${x.id})`;
+const mapQuery = encodeURIComponent(`${x.name.en} ${location || x.area.en} Egypt`);
+const t = ar ? {
+  home: 'الرئيسية', projects: 'المشروعات', photos: 'عرض كل الصور', from: 'يبدأ من', by: 'تطوير', in: 'في',
+  fStatus: 'الحالة', fDelivery: 'التسليم', fDown: 'المقدم', fYears: 'التقسيط', years: 'سنوات', na: 'غير معلن',
+  wa: 'واتساب', call: 'اتصال', req: 'اطلب التفاصيل', schedule: 'احجز مكالمة', note: 'الأسعار كما نشرها المصدر بتاريخ آخر تحقق. فريقنا يؤكد السعر الحالي وتوافر الوحدات.',
+  nav: [['overview', 'نظرة عامة'], ['payment', 'الأسعار والسداد'], ['units', 'الوحدات'], ['amenities', 'الخدمات'], ['location', 'الموقع'], ['gallery', 'الصور'], ['faq', 'أسئلة شائعة']],
+  overview: 'نظرة عامة', facts: 'بيانات سريعة', developer: 'المطور', locationL: 'الموقع', unitAreas: 'مساحات الوحدات', projectArea: 'مساحة المشروع', priceRange: 'نطاق الأسعار',
+  payment: 'الأسعار وخطة السداد', startPrice: 'السعر المبدئي', downL: 'مقدم', yearsL: 'سنوات تقسيط', planText: 'تفاصيل الخطة المنشورة',
+  units: 'أنواع الوحدات', amen: 'الخدمات والمميزات', masterplan: 'المخطط العام', locationH: 'الموقع على الخريطة', gallery: 'معرض الصور', floor: 'المساقط', brochure: 'البروشور', download: 'تحميل البروشور (PDF)',
+  devH: 'عن المطور', devP: (n: number) => `${n} مشروع على D.U.E Diligence`, devAll: 'كل مشروعات المطور', similar: 'مشروعات مشابهة في', faq: 'أسئلة شائعة', verifyH: 'آخر تحقق', verifyP: 'البيانات أعلاه مأخوذة من المصادر التالية. أي معلومة لم نتمكن من تأكيدها لم تُنشر.', srcs: 'المصادر',
+  q1: `كم يبدأ سعر ${name}؟`, a1: price ? `يبدأ السعر المنشور من ${price} حسب آخر تحقق بتاريخ ${verified}. تواصل معنا لتأكيد السعر الحالي.` : 'السعر غير منشور حاليًا. تواصل معنا لمعرفة آخر سعر.',
+  q2: `ما نظام السداد في ${name}؟`, a2: planText || 'غير منشور حاليًا.', q3: `متى موعد التسليم؟`, a3: deliveryText || 'لم يُعلن موعد مؤكد.', q4: `أين يقع ${name}؟`, a4: location || area,
+} : {
+  home: 'Home', projects: 'Projects', photos: 'View all photos', from: 'From', by: 'by', in: 'in',
+  fStatus: 'Status', fDelivery: 'Delivery', fDown: 'Down payment', fYears: 'Installments', years: 'years', na: 'Not published',
+  wa: 'WhatsApp', call: 'Call', req: 'Request details', schedule: 'Schedule a call', note: 'Prices as published by the source on the last-verified date. Our team confirms the current price and availability.',
+  nav: [['overview', 'Overview'], ['payment', 'Price & payment'], ['units', 'Units'], ['amenities', 'Amenities'], ['location', 'Location'], ['gallery', 'Gallery'], ['faq', 'FAQ']],
+  overview: 'Overview', facts: 'Quick facts', developer: 'Developer', locationL: 'Location', unitAreas: 'Unit areas', projectArea: 'Project area', priceRange: 'Price range',
+  payment: 'Price & payment plan', startPrice: 'Starting price', downL: 'Down payment', yearsL: 'Years of installments', planText: 'Published plan details',
+  units: 'Unit types', amen: 'Amenities & features', masterplan: 'Master plan', locationH: 'Location', gallery: 'Gallery', floor: 'Floor plans', brochure: 'Brochure', download: 'Download brochure (PDF)',
+  devH: 'About the developer', devP: (n: number) => `${n} project${n > 1 ? 's' : ''} on D.U.E Diligence`, devAll: 'All projects by this developer', similar: 'Similar projects in', faq: 'Frequently asked questions', verifyH: 'Last verified', verifyP: 'The information above comes from the sources below. Anything we could not confirm is not published.', srcs: 'Sources',
+  q1: `What is the starting price of ${name}?`, a1: price ? `The published starting price is ${price}, as of our last check on ${verified}. Contact us to confirm today's price.` : 'The price is not currently published. Contact us for the latest price.',
+  q2: `What payment plan does ${name} offer?`, a2: planText || 'Not currently published.', q3: 'When is delivery?', a3: deliveryText || 'No confirmed date has been announced.', q4: `Where is ${name} located?`, a4: location || area,
+};
+const faq = [[t.q1, t.a1], [t.q2, t.a2], [t.q3, t.a3], [t.q4, t.a4]];
+const jsonLd = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Residence', name: x.name.en, description: overview, address: { '@type': 'PostalAddress', addressLocality: x.area.en, addressCountry: 'EG' }, image: media.gallery.slice(0, 5).map((m) => site.url + m.url) },
+  { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+] };
+const g = media.gallery;
+---
+<BaseLayout title={seo.title} description={seo.description} lang={lang} canonical={`${site.url}${p}/projects/${x.slug}/`} alternate={`${site.url}${ar ? '' : '/ar'}/projects/${x.slug}/`} image={media.cover?.url} sticky>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)}/>
+{g.length > 0 && <div class="m-gallery" data-mg>
+  <div class="mg-track">{g.slice(0, 12).map((m, i) => <a href={`#img-${i}`}><img src={m.url} alt={`${name} — ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined}/></a>)}</div>
+  <div class="mg-shade"></div>
+  <a class="mg-back" href={areaHref(x.area.en, lang)} aria-label={area}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d={ar ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'} stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <button type="button" class="mg-share" data-share aria-label={ar ? 'مشاركة' : 'Share'}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  {Math.min(g.length, 12) > 1 && <span class="mg-count" dir="ltr"><b data-mg-i>1</b> / {Math.min(g.length, 12)}</span>}
+  {Math.min(g.length, 12) > 1 && <div class="mg-dots">{g.slice(0, 12).map((_, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>}
+</div>}
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={`${p}/`}>{t.home}</a><span>/</span><a href={`${p}/projects/`}>{t.projects}</a><span>/</span><a href={areaHref(x.area.en, lang)}>{area}</a><span>/</span><span>{name}</span></nav>
+  {g.length > 0 && <div class="gallery">
+    {g.slice(0, 5).map((m, i) => <a href={`#img-${i}`}><img src={m.url} alt={`${name} — ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined}/></a>)}
+    {media.count > 5 && <a class="gallery-all" href="#gallery">{t.photos} ({media.count})</a>}
+  </div>}
+</div>
+<div class="container p-body">
+  <div>
+  <div class="p-head">
+    <div>
+      <div class="p-badges">{status && <span class={`badge ${x.statusCode === 'new-launch' ? 'badge-red' : x.statusCode === 'ready' ? 'badge-ok' : ''}`}>{status}</span>}<span class="badge">{ar ? { residential: 'سكني', vacation: 'ساحلي', mixed: 'متعدد الاستخدامات', commercial: 'تجاري', other: '' }[x.typeCategory ?? 'other'] : x.type.en}</span></div>
+      <h1 class="p-title">{name}</h1>
+      <div class="p-sub"><span>{t.by} <a class="u" href={developerHref(x.developer, lang)}><b>{x.developer}</b></a></span><span>{t.in} <a class="u" href={areaHref(x.area.en, lang)}><b>{area}</b></a></span>{location && <span>{location}</span>}</div>
+      <div class="facts">
+        <div class="fact"><small>{t.from}</small><strong class="price">{price || t.na}</strong></div>
+        <div class="fact"><small>{t.fDown}</small><strong>{dp || t.na}</strong></div>
+        <div class="fact"><small>{t.fYears}</small><strong>{yrs ? `${yrs} ${t.years}` : t.na}</strong></div>
+        <div class="fact"><small>{t.fDelivery}</small><strong>{delivery || t.na}</strong></div>
+      </div>
+    </div>
+  </div>
+<nav class="p-nav" aria-label="Sections"><div class="p-nav-in">{t.nav.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</div></nav>
+  <div>
+    <section class="block" id="overview"><h2>{t.overview}</h2><p>{overview}</p>
+      <dl class="kv" style="margin-top:24px">
+        <div><dt>{t.developer}</dt><dd>{x.developer}</dd></div>
+        <div><dt>{t.locationL}</dt><dd>{location || area}</dd></div>
+        {unitAreas && <div><dt>{t.unitAreas}</dt><dd>{unitAreas}</dd></div>}
+        {projectArea && <div><dt>{t.projectArea}</dt><dd>{projectArea}</dd></div>}
+        {deliveryText && <div><dt>{t.fDelivery}</dt><dd>{deliveryText}</dd></div>}
+        {statusText && <div><dt>{t.fStatus}</dt><dd>{statusText}</dd></div>}
+      </dl>
+    </section>
+    {(ed.highlights || ed.watch || ed.suitedFor) && <section class="block" id="assessment"><h2>{ar ? 'تقييم D.U.E Diligence' : 'D.U.E Diligence assessment'}</h2>
+      <div class="assess">
+        {ed.highlights && <div><h3>{ar ? 'نقاط القوة' : 'Strengths'}</h3><ul>{ed.highlights.map((h) => <li>{h}</li>)}</ul></div>}
+        {ed.watch && <div class="assess-watch"><h3>{ar ? 'نقاط تحتاج انتباهك' : 'Worth checking'}</h3><ul>{ed.watch.map((h) => <li>{h}</li>)}</ul></div>}
+      </div>
+      {ed.suitedFor && <p style="margin-top:20px"><b>{ar ? 'لمن يناسب:' : 'Who it suits:'}</b> {ed.suitedFor}</p>}
+    </section>}
+    <section class="block" id="payment"><h2>{t.payment}</h2>
+      <div class="plan-box"><div><strong class="price">{price || '—'}</strong><span>{t.startPrice}</span></div><div><strong>{dp || '—'}</strong><span>{t.downL}</span></div><div><strong>{yrs ?? '—'}</strong><span>{t.yearsL}</span></div></div>
+      {priceRange && <p><b>{t.priceRange}:</b> {priceRange}</p>}
+      {planText && <p><b>{t.planText}:</b> {planText}</p>}
+    </section>
+    {unitTypes.length > 0 && <section class="block" id="units"><h2>{t.units}</h2><div class="pills">{unitTypes.map((u) => <span class="pill">{u}</span>)}</div>{unitAreas && <p style="margin-top:16px">{unitAreas}</p>}</section>}
+    {amenities.length > 0 && <section class="block" id="amenities"><h2>{t.amen}</h2><div class="pills">{amenities.map((a) => <span class="pill">{a}</span>)}</div></section>}
+    {media.masterplan.length > 0 && <section class="block" id="masterplan"><h2>{t.masterplan}</h2><a class="media-wide" href={media.masterplan[0]!.url}><img src={media.masterplan[0]!.url} alt={`${name} ${t.masterplan}`} loading="lazy"/></a></section>}
+    <section class="block" id="location"><h2>{t.locationH}</h2>{location && <p style="margin-bottom:16px">{location}</p>}<div class="map"><iframe title={t.locationH} loading="lazy" src={`https://maps.google.com/maps?q=${mapQuery}&z=12&output=embed`} referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>
+    {g.length > 1 && <section class="block" id="gallery"><h2>{t.gallery}</h2><div class="media-row">{g.map((m, i) => <a id={`img-${i}`} href={m.url} target="_blank" rel="noopener"><img src={m.url} alt={`${name} — ${i + 1}`} loading="lazy"/></a>)}</div></section>}
+    {media.floorplans.length > 0 && <section class="block"><h2>{t.floor}</h2><div class="media-row">{media.floorplans.map((m) => <a href={m.url} target="_blank" rel="noopener"><img src={m.url} alt={`${name} ${t.floor}`} loading="lazy"/></a>)}</div></section>}
+    {media.brochures.length > 0 && <section class="block"><h2>{t.brochure}</h2><a class="btn btn-outline" href={media.brochures[0]!.url} target="_blank" rel="noopener" data-event="download_brochure">{t.download}</a></section>}
+    <section class="block"><h2>{t.devH}</h2><div class="dev-card"><div class="dev-avatar">{x.developer.slice(0, 1)}</div><div><strong style="color:var(--ink)">{x.developer}</strong><div style="color:var(--muted);font-size:.9rem">{t.devP(sameDev)}</div><a class="link-arrow" style="margin-top:8px" href={developerHref(x.developer, lang)}>{t.devAll} {arrow}</a></div></div></section>
+    <section class="block faq" id="faq"><h2>{t.faq}</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
+    <section class="block" style="border-bottom:0"><div class="verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg><div><strong style="color:var(--ink)">{t.verifyH}: {verified}</strong><p style="color:var(--muted);font-size:.9rem;margin-top:4px">{t.verifyP}</p><ul>{srcs.map((s) => <li><a href={s.url} target="_blank" rel="nofollow noopener">{s.host}</a></li>)}</ul></div></div></section>
+  </div>
+  </div>
+    <aside class="p-aside" id="request"><div class="lead-card">
+      <span class="from">{t.from}</span><span class="price">{price || t.na}</span>
+      {(dp || yrs) && <div class="pay">{[dp && `${dp} ${ar ? 'مقدم' : 'down'}`, yrs && `${yrs} ${t.years}`].filter(Boolean).join(' · ')}</div>}
+      <div class="stack">
+        <div class="row2"><a class="btn btn-wa" href={whatsappHref(waText)} data-event="click_whatsapp">{t.wa}</a><a class="btn btn-outline" href={phoneHref()} data-event="click_call">{t.call}</a></div>
+        <LeadForm project={x} lang={lang}/>
+      </div>
+      <p class="lead-note">{t.note}</p>
+    </div></aside>
+</div>
+
+{similar.length > 0 && <section class="section section-warm"><div class="container"><div class="section-head"><h2 class="h2">{t.similar} {area}</h2></div><div class="cards rail">{similar.map((o) => <ProjectCard project={o} lang={lang}/>)}</div></div></section>}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mg]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.mg-track')!;
+    const label = root.querySelector('[data-mg-i]');
+    const dots = root.querySelectorAll('.mg-dots i');
+    track.addEventListener('scroll', () => {
+      const i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
+      if (label) label.textContent = String(i + 1);
+      dots.forEach((d, j) => d.classList.toggle('on', j === i));
+    }, { passive: true });
+  });
+  document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+    const data = { title: document.title, url: location.href };
+    if (navigator.share) { try { await navigator.share(data); } catch {} } else { try { await navigator.clipboard.writeText(location.href); } catch {} }
+  }));
+</script>
+<div class="sticky-cta"><a class="btn btn-wa" href={whatsappHref(waText)} data-event="click_whatsapp">{t.wa}</a><a class="btn btn-outline" href={phoneHref()} data-event="click_call">{t.call}</a><a class="btn btn-primary" href="#request" data-event="open_request">{t.req}</a></div>
+</BaseLayout>

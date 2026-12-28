@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import '../styles/mobile.css';
+import { site, phoneHref, whatsappHref } from '../config/site';
+import Flag from '../components/Flag.astro';
+import { navData } from '../lib/nav';
+interface Props { title: string; description?: string; lang?: 'en' | 'ar'; canonical?: string; alternate?: string; image?: string; sticky?: boolean }
+const { title, description = '', lang = 'en', canonical, alternate, image, sticky = false } = Astro.props;
+const ar = lang === 'ar';
+const p = ar ? '/ar' : '';
+const t = ar
+  ? { brand: 'D.U.E Diligence العقارية', projects: 'المشروعات', launches: 'إطلاقات جديدة', areas: 'المناطق', devs: 'المطورون', ready: 'استلام فوري', call: 'تواصل معنا', other: 'English', otherShort: 'EN', menu: 'القائمة', close: 'إغلاق', search: 'ابحث عن مشروع، منطقة أو مطور', all: 'كل المشروعات', home: 'الرئيسية', wa: 'واتساب', phone: 'اتصل بنا', browseAreas: 'تصفح بالمنطقة', topDevs: 'أشهر المطورين', allDevs: 'كل المطورين', helpH: 'محتاج مساعدة في الاختيار؟', helpP: 'كلمنا وهنرشحلك المناسب لميزانيتك.', projectsN: 'مشروع', otherHref: alternate ?? '/', tagline: 'منصة D.U.E Diligence لاكتشاف وتحليل المشروعات العقارية في مصر — بيانات موثقة من مصادرها، محدثة ومراجعة بدقة.', explore: 'استكشف', company: 'D.U.E Diligence', about: 'عن D.U.E Diligence', method: 'منهجية التحقق من البيانات', contact: 'تواصل', rights: 'كل الأسعار والخطط كما نشرها المطور أو المصدر في تاريخ آخر تحقق، وقد تتغير.' }
+  : { brand: 'D.U.E Diligence Real Estate', projects: 'Projects', launches: 'New launches', areas: 'Areas', devs: 'Developers', ready: 'Ready to move', call: 'Talk to us', other: 'العربية', otherShort: 'ع', menu: 'Menu', close: 'Close', search: 'Search a project, area or developer', all: 'All projects', home: 'Home', wa: 'WhatsApp', phone: 'Call us', browseAreas: 'Browse by area', topDevs: 'Top developers', allDevs: 'All developers', helpH: 'Need help choosing?', helpP: 'Talk to us and we will shortlist what fits your budget.', projectsN: 'projects', otherHref: alternate ?? '/ar/', tagline: 'D.U.E Diligence Real Estate — verified real-estate discovery for Egypt, traced to published sources, reviewed and dated.', explore: 'Explore', company: 'Company', about: 'About D.U.E Diligence', method: 'How we verify data', contact: 'Contact', rights: 'Prices and plans are shown as published by the developer or source on the last-verified date and may change.' };
+---
+<!doctype html>
+<html lang={lang} dir={ar ? 'rtl' : 'ltr'}>
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title}</title>
+{description && <meta name="description" content={description}/>}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="icon" type="image/png" href="/favicon.png"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><meta name="theme-color" content="#0F0F10"/>
+<link rel="canonical" href={canonical ?? Astro.url.href}/>
+{alternate && <link rel="alternate" hreflang={ar ? 'en' : 'ar'} href={alternate}/>}
+<meta property="og:title" content={title}/>{description && <meta property="og:description" content={description}/>}<meta property="og:image" content={new URL(image ?? '/brand/og.png', site.url).href}/>
+<slot name="head"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href={ar ? 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap' : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'}/>
+</head>
+<body class={sticky ? 'has-sticky' : 'has-tabbar'}>
+<header class="site-header"><div class="container">
+  <a href={`${p}/`} class="brand" aria-label={t.brand}><img class="brand-lockup" src="/brand/lockup-dark.svg" alt="D.U.E Diligence Real Estate" width="170" height="44"/></a>
+  <nav class="nav" aria-label="Primary">
+    <a href={`${p}/projects/`}>{t.projects}</a>
+    <a href={`${p}/projects/?status=new-launch`}>{t.launches}</a>
+    <a href={`${p}/projects/?status=ready`}>{t.ready}</a>
+    <div class="nav-mega"><button type="button" class="nav-mega-btn" aria-haspopup="true">{t.areas}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+      <div class="mega-panel"><div class="mega-areas">{navData.areas.map((a) => <a class="mega-area" href={`${p}/areas/${a.slug}/`}>{a.img && <img src={a.img} alt="" loading="lazy"/>}<span><strong>{ar ? a.ar : a.en}</strong><small>{a.count} {t.projectsN}</small></span></a>)}</div>
+        <div class="mega-devs"><span class="label">{t.topDevs}</span>{navData.developers.slice(0, 8).map((d) => <a href={d.href(lang)}>{d.name}<small>{d.count}</small></a>)}</div></div>
+    </div>
+    <a href={`${p}/#developers`}>{t.devs}</a>
+  </nav>
+  <div class="header-actions">
+    <a class="lang-switch" hreflang={ar ? 'en' : 'ar'} href={t.otherHref} aria-label={t.other}><Flag code={ar ? 'us' : 'eg'}/><span class="lang-long">{t.other}</span><span class="lang-short">{t.otherShort}</span></a>
+    <a class="btn btn-outline btn-sm hide-m" href={site.phone ? phoneHref() : `${p}/projects/`}>{t.call}</a>
+    <button type="button" class="burger" aria-label={t.menu} aria-controls="mm" aria-expanded="false" data-mm-open><span></span><span></span><span></span></button>
+  </div>
+</div></header>
+
+<div class="mm" id="mm" role="dialog" aria-modal="true" aria-label={t.menu} hidden>
+  <div class="mm-backdrop" data-mm-close></div>
+  <div class="mm-sheet">
+    <div class="mm-top">
+      <a href={`${p}/`} class="brand"><img class="brand-lockup" src="/brand/lockup-light.svg" alt="D.U.E Diligence Real Estate" width="148" height="38"/></a>
+      <a class="lang-switch" hreflang={ar ? 'en' : 'ar'} href={t.otherHref}><Flag code={ar ? 'us' : 'eg'}/><span>{t.other}</span></a>
+      <button type="button" class="mm-close" aria-label={t.close} data-mm-close><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="mm-body">
+      <form class="mm-search mm-in" style="--i:0" action={`${p}/projects/`} method="get" data-mm-search>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input name="q" list="mm-suggest" placeholder={t.search} autocomplete="off"/>
+      </form>
+      <div class="mm-tiles">
+        <a class="mm-tile mm-tile-red mm-in" style="--i:1" href={`${p}/projects/`}><strong>{navData.total}</strong><span>{t.all}</span></a>
+        <a class="mm-tile mm-in" style="--i:2" href={`${p}/projects/?status=new-launch`}><strong>{navData.launches}</strong><span>{t.launches}</span></a>
+        <a class="mm-tile mm-in" style="--i:3" href={`${p}/projects/?status=ready`}><strong>{navData.ready}</strong><span>{t.ready}</span></a>
+        <a class="mm-tile mm-in" style="--i:4" href={`${p}/projects/?years=8`}><strong>8+</strong><span>{ar ? 'سنوات تقسيط' : 'yr installments'}</span></a>
+      </div>
+      <div class="mm-sec mm-in" style="--i:5"><span class="label">{t.browseAreas}</span></div>
+      <div class="mm-areas">{navData.areas.map((a, i) => <a class="mm-area mm-in" style={`--i:${6 + i}`} href={`${p}/areas/${a.slug}/`}>{a.img && <img src={a.img} alt="" loading="lazy"/>}<span><strong>{ar ? a.ar : a.en}</strong><small>{a.count} {t.projectsN}</small></span></a>)}</div>
+      <div class="mm-sec mm-in" style="--i:12"><span class="label">{t.topDevs}</span></div>
+      <div class="mm-devs mm-in" style="--i:13">{navData.developers.map((d) => <a href={d.href(lang)}>{d.name}</a>)}</div>
+      <div class="mm-help mm-in" style="--i:14"><strong>{t.helpH}</strong><p>{t.helpP}</p>
+        <div class="mm-cta"><a class="btn btn-wa" href={whatsappHref(ar ? 'مرحبًا، محتاج مساعدة في اختيار مشروع' : 'Hi, I need help choosing a project')}>{t.wa}</a><a class="btn btn-outline" href={phoneHref()}>{t.phone}</a></div>
+      </div>
+    </div>
+  </div>
+  <datalist id="mm-suggest">{navData.areas.map((a) => <option value={ar ? a.ar : a.en}/>)}{navData.developers.map((d) => <option value={d.name}/>)}</datalist>
+</div>
+<main><slot/></main>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div><a href={`${p}/`} class="brand" aria-label={t.brand}><img class="brand-lockup" src="/brand/lockup-dark.svg" alt="D.U.E Diligence Real Estate" width="185" height="48"/></a><p style="max-width:40ch">{t.tagline}</p></div>
+    <div><h4>{t.explore}</h4><ul><li><a href={`${p}/projects/`}>{t.projects}</a></li><li><a href={`${p}/projects/?status=new-launch`}>{t.launches}</a></li><li><a href={`${p}/projects/?status=ready`}>{t.ready}</a></li></ul></div>
+    <div><h4>{t.areas}</h4><ul><li><a href={`${p}/areas/new-cairo/`}>{ar ? 'القاهرة الجديدة' : 'New Cairo'}</a></li><li><a href={`${p}/areas/new-capital/`}>{ar ? 'العاصمة الإدارية' : 'New Capital'}</a></li><li><a href={`${p}/areas/north-coast/`}>{ar ? 'الساحل الشمالي' : 'North Coast'}</a></li><li><a href={`${p}/areas/sheikh-zayed/`}>{ar ? 'الشيخ زايد' : 'Sheikh Zayed'}</a></li></ul></div>
+    <div><h4>{t.company}</h4><ul><li><a href={`${p}/`}>{t.about}</a></li><li><a href={`${p}/`}>{t.method}</a></li><li><a href={`${p}/projects/`}>{t.contact}</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 D.U.E Diligence Real Estate</span><span>{t.rights}</span></div>
+</div></footer>
+{!sticky && <nav class="tabbar" aria-label={t.menu}>
+  <a href={`${p}/`} class={Astro.url.pathname === `${p}/` ? 'is-on' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>{t.home}</a>
+  <a href={`${p}/projects/`} class={Astro.url.pathname.includes('/projects/') ? 'is-on' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>{t.projects}</a>
+  <button type="button" data-mm-open class={Astro.url.pathname.includes('/areas/') || Astro.url.pathname.includes('/developers/') ? 'is-on' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>{t.menu}</button>
+  <a class="tab-wa" href={whatsappHref(ar ? 'مرحبًا، عايز أستفسر عن مشروع' : 'Hi, I would like to ask about a project')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-3.9-1z"/></svg>{t.wa}</a>
+</nav>}
+<script>
+  const mm = document.getElementById('mm')!;
+  const openers = document.querySelectorAll<HTMLElement>('[data-mm-open]');
+  const open = () => { mm.hidden = false; requestAnimationFrame(() => mm.classList.add('is-open')); document.documentElement.classList.add('mm-lock'); openers.forEach((b) => b.setAttribute('aria-expanded', 'true')); };
+  const close = () => { mm.classList.remove('is-open'); document.documentElement.classList.remove('mm-lock'); openers.forEach((b) => b.setAttribute('aria-expanded', 'false')); setTimeout(() => { mm.hidden = true; }, 320); };
+  openers.forEach((b) => b.addEventListener('click', open));
+  mm.querySelectorAll('[data-mm-close]').forEach((b) => b.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mm.hidden) close(); });
+  // Header gets a shadow once the page scrolls.
+  const hdr = document.querySelector('.site-header')!;
+  const onScroll = () => hdr.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+</script>
+</body></html>

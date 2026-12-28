@@ -1,0 +1,7 @@
+---
+import DeveloperPage from '../../../components/DeveloperPage.astro';
+import { developerBySlug } from '../../../lib/taxonomy';
+const dev = developerBySlug(Astro.params.slug ?? '');
+if (!dev) return Astro.redirect('/ar/projects/', 302);
+---
+<DeveloperPage name={dev.name} slug={dev.slug} lang="ar"/>

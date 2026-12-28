@@ -1,0 +1,7 @@
+---
+import ProjectPage from '../../components/ProjectPage.astro';
+import { contentRepository } from '../../lib/data/repository';
+const project = contentRepository.bySlug(Astro.params.slug ?? '');
+if (!project) return Astro.redirect('/404/', 302);
+---
+<ProjectPage project={project} lang="en"/>

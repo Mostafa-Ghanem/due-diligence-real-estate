@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 88" fill="none" role="img" aria-label="D.U.E Diligence Real Estate">
+  <defs>
+    <linearGradient id="due-gold-d" x1="6" y1="6" x2="82" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5CCA9"/>
+      <stop offset="50%" stop-color="#C8A57E"/>
+      <stop offset="100%" stop-color="#A67E53"/>
+    </linearGradient>
+    <linearGradient id="due-gold-t" x1="98" y1="12" x2="320" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFC4A0"/>
+      <stop offset="100%" stop-color="#B99268"/>
+    </linearGradient>
+  </defs>
+  <!-- Stylized D mark -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M6 10H44C63.5 10 76 22.2 76 44C76 65.8 63.5 78 44 78H6V10ZM20 24V64H43C54.5 64 61 57 61 44C61 31 54.5 24 43 24H20Z" fill="url(#due-gold-d)"/>
+  <rect x="26" y="37.5" width="30" height="13" rx="1" fill="url(#due-gold-d)"/>
+  <!-- Wordmark -->
+  <text x="90" y="38" fill="url(#due-gold-t)" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="4.5">D.U.E</text>
+  <text x="90" y="61" fill="#FFFFFF" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="22.5" font-weight="800" letter-spacing="1.6">DILIGENCE</text>
+  <text x="91" y="76" fill="url(#due-gold-t)" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="10.5" font-weight="600" letter-spacing="5.8">REAL ESTATE</text>
+</svg>

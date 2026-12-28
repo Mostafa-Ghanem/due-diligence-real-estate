@@ -1,0 +1,3699 @@
+{
+  "approved": true,
+  "pilot": [
+    "NEW::ivoire-east",
+    "NEW::amara-residence",
+    "BM-004",
+    "BM-002",
+    "BM-030",
+    "BM-018",
+    "BM-020",
+    "BM-019",
+    "BM-022",
+    "BM-044"
+  ],
+  "rows": [
+    {
+      "id": "BM-002",
+      "slug": "31-north-tower",
+      "name": "31 North Tower",
+      "nameAr": "31 North - ثيرتي وان نورث",
+      "developer": "Nile Development Group",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Sales inquiries and bookings are open",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 114,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 16,
+        "large": 6,
+        "official": 0,
+        "maxWidth": 5782,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-018",
+      "slug": "carnelia-al-ain-sokhna",
+      "name": "Carnelia Sokhna",
+      "nameAr": "كارنيليا العين السخنة",
+      "developer": "Ajna Developments",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 114,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 17,
+        "large": 15,
+        "official": 0,
+        "maxWidth": 1923,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::pause-north-coast",
+      "slug": "pause-north-coast",
+      "name": "PAUSE North Coast",
+      "nameAr": "",
+      "developer": "K Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "new-launch",
+      "status": "Launched",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 114,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 8,
+        "large": 6,
+        "official": 8,
+        "maxWidth": 1875,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-026",
+      "slug": "east-tower-project",
+      "name": "East Tower",
+      "nameAr": "ايست تاور",
+      "developer": "UC Development",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "under-construction",
+      "status": "Construction started January 19, 2025; expected completion May 31, 2027.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 113,
+      "mediaCount": 11,
+      "inventory": {
+        "downloaded": 11,
+        "brochures": 0,
+        "images": 14,
+        "large": 8,
+        "official": 0,
+        "maxWidth": 2560,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-093",
+      "slug": "sueno-new-capital-compound",
+      "name": "Sueno New Capital Compound",
+      "nameAr": "كمبوند سوانيو العاصمة الادارية",
+      "developer": "SAK Development",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 112,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 11,
+        "large": 4,
+        "official": 0,
+        "maxWidth": 1921,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-042",
+      "slug": "jnoub-compound-new-capital",
+      "name": "Jnoub New Capital Compound",
+      "nameAr": "كمبوند جنوب",
+      "developer": "Orientals For Urban Development (OUD)",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "under-construction",
+      "status": "Construction started June 4, 2025; expected completion December 14, 2028",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 108,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 17,
+        "large": 2,
+        "official": 0,
+        "maxWidth": 2754,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-112",
+      "slug": "compound-zed-towers-el-sheikh-zayed-apartment-and-penthouses-prices",
+      "name": "ZED Towers Sheikh Zayed",
+      "nameAr": "ابراج زيد الشيخ زايد",
+      "developer": "Ora Developments",
+      "area": "Sheikh Zayed",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Partially delivered and selling.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 107,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 9,
+        "large": 2,
+        "official": 0,
+        "maxWidth": 1600,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-030",
+      "slug": "fouka-bay-north-coast",
+      "name": "Fouka Bay",
+      "nameAr": "فوكا باي الساحل الشمالي",
+      "developer": "Tatweer Misr",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "unknown",
+      "status": "Operating village with developer units offered; all four phases were handed over between 2020 and 2022",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 106,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 10,
+        "large": 5,
+        "official": 0,
+        "maxWidth": 3224,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "projectArea",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-096",
+      "slug": "taj-city-new-cairo-compound",
+      "name": "Taj City New Cairo",
+      "nameAr": "كمبوند تاج سيتي القاهرة الجديدة",
+      "developer": "Madinet Masr (Madinet Nasr Housing & Development, MNHD)",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "under-construction",
+      "status": "Under construction",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 106,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 8,
+        "large": 2,
+        "official": 0,
+        "maxWidth": 1600,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-064",
+      "slug": "o-west-compound-6-october",
+      "name": "O West Compound",
+      "nameAr": "او ويست اوراسكوم 6 اكتوبر",
+      "developer": "Orascom Development Egypt",
+      "area": "6th of October City",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 105,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 9,
+        "large": 3,
+        "official": 0,
+        "maxWidth": 1920,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-077",
+      "slug": "ramatan-new-capital",
+      "name": "Ramatan New Capital",
+      "nameAr": "رامتان العاصمة الادارية",
+      "developer": "EL Naghy for Engineering Consultation and Contracting",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "Execution exceeded 90%; preliminary handovers of more than 120 units began.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 105,
+      "mediaCount": 11,
+      "inventory": {
+        "downloaded": 11,
+        "brochures": 0,
+        "images": 10,
+        "large": 1,
+        "official": 0,
+        "maxWidth": 3508,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-102",
+      "slug": "the-walk-mall-new-capital",
+      "name": "The Walk Mall New Capital",
+      "nameAr": "مول ذا ووك العاصمة الإدارية",
+      "developer": "Constructa Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 105,
+      "mediaCount": 7,
+      "inventory": {
+        "downloaded": 7,
+        "brochures": 0,
+        "images": 11,
+        "large": 7,
+        "official": 0,
+        "maxWidth": 1920,
+        "brochure": false
+      },
+      "gaps": [
+        "projectArea",
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::amara-residence",
+      "slug": "amara-residence",
+      "name": "Amara Residence",
+      "nameAr": "",
+      "developer": "New Plan Developments",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "new-launch",
+      "status": "Launched",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 105,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 5,
+        "large": 5,
+        "official": 5,
+        "maxWidth": 5000,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-006",
+      "slug": "aroma-sokhna",
+      "name": "Aroma Residence",
+      "nameAr": "قرية اروما العين السخنة",
+      "developer": "Residence Developments",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 104,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 11,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-041",
+      "slug": "jefaira-north-coast",
+      "name": "Jefaira North Coast",
+      "nameAr": "جيفيرا الساحل الشمالى",
+      "developer": "Inertia Egypt Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "under-construction",
+      "status": "Construction started; listed as off-plan",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 104,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 12,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 854,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-063",
+      "slug": "north-edge-new-alamein-north-coast",
+      "name": "North Edge Towers New Alamein",
+      "nameAr": "ابراج نورث ايدج العلمين الجديدة",
+      "developer": "City Edge Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 104,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 2,
+        "images": 8,
+        "large": 3,
+        "official": 0,
+        "maxWidth": 2122,
+        "brochure": false
+      },
+      "gaps": [
+        "projectArea"
+      ]
+    },
+    {
+      "id": "BM-094",
+      "slug": "sun-capital-compound-6-october",
+      "name": "Sun Capital 6 October",
+      "nameAr": "صن كابيتال 6 اكتوبر",
+      "developer": "Arabia Developments",
+      "area": "6th of October City",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "Ready-to-move units are listed.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 104,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 12,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1366,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-105",
+      "slug": "villette-sodic-new-cairo",
+      "name": "Villette Sodic New Cairo",
+      "nameAr": "كمبوند فيليت سوديك",
+      "developer": "SODIC Developments",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 104,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 1,
+        "images": 12,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": []
+    },
+    {
+      "id": "BM-109",
+      "slug": "white-sand-north-coast",
+      "name": "White Sand North Coast",
+      "nameAr": "وايت ساند الساحل الشمالي",
+      "developer": "GV Developments (Green Valley Developments)",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 104,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 13,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::grand-lane",
+      "slug": "grand-lane",
+      "name": "Grand Lane",
+      "nameAr": "",
+      "developer": "HDP (Housing and Development Properties)",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "new-launch",
+      "status": "Launched",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 104,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 8,
+        "large": 0,
+        "official": 8,
+        "maxWidth": 1200,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-022",
+      "slug": "de-joya-2-compound",
+      "name": "De Joya 2 New Capital",
+      "nameAr": "كمبوند دي جويا 2",
+      "developer": "Taj Misr Developments",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "under-construction",
+      "status": "Limited units available; 90% construction complete",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 103,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 9,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1132,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-029",
+      "slug": "fifth-square-new-cairo",
+      "name": "Fifth Square New Cairo",
+      "nameAr": "كمبوند فيفث سكوير",
+      "developer": "Al Marasem Development",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "unknown",
+      "status": "Booking is advertised on the developer's page.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 103,
+      "mediaCount": 11,
+      "inventory": {
+        "downloaded": 11,
+        "brochures": 0,
+        "images": 13,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1024,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-083",
+      "slug": "scene-7-compound",
+      "name": "Scene 7 Compound",
+      "nameAr": "كمبوند سين سفن",
+      "developer": "Akam Developments",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "under-construction",
+      "status": "Construction complete (100%)",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 103,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 7,
+        "large": 1,
+        "official": 0,
+        "maxWidth": 1600,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-021",
+      "slug": "compound-azzar-2-new-cairo",
+      "name": "Azzar 2 New Cairo",
+      "nameAr": "كمبوند ازار 2",
+      "developer": "Reedy Group",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 102,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 21,
+        "large": 14,
+        "official": 0,
+        "maxWidth": 2362,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-036",
+      "slug": "il-monte-galala-ain-sokhna",
+      "name": "IL Monte Galala",
+      "nameAr": "المونت جلالة",
+      "developer": "Tatweer Misr",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 102,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 8,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1024,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-082",
+      "slug": "sarai-compound-new-cairo",
+      "name": "Sarai New Cairo",
+      "nameAr": "كمبوند سراي القاهرة الجديدة",
+      "developer": "Madinet Masr for Housing and Development (MMHD)",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Active sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 102,
+      "mediaCount": 9,
+      "inventory": {
+        "downloaded": 9,
+        "brochures": 0,
+        "images": 7,
+        "large": 4,
+        "official": 0,
+        "maxWidth": 1600,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-100",
+      "slug": "the-icon-residence-new-cairo",
+      "name": "The Icon Residence New Cairo",
+      "nameAr": "كمبوند ذا ايكون التجمع الخامس",
+      "developer": "Style Home Real Estate",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "Ready units available for inspection and immediate delivery",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 102,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 12,
+        "large": 1,
+        "official": 0,
+        "maxWidth": 1671,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-019",
+      "slug": "castle-landmark",
+      "name": "Castle Landmark Compound",
+      "nameAr": "كاسيل لاند مارك العاصمة الادارية",
+      "developer": "Castle Development",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "sold-out",
+      "status": "Final-phase sales; limited developer inventory. The first and second phases are sold out.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 101,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 7,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-044",
+      "slug": "keeva-sabbour",
+      "name": "Keeva 6 October Compound",
+      "nameAr": "كيفا صبور 6 اكتوبر",
+      "developer": "Al Ahly Sabbour Developments",
+      "area": "6th of October City",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 100,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 4,
+        "large": 1,
+        "official": 0,
+        "maxWidth": 1900,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-074",
+      "slug": "pyramids-business-tower",
+      "name": "Pyramids Business Tower",
+      "nameAr": "مول بيراميدز بيزنس تاور",
+      "developer": "Pyramids Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 100,
+      "mediaCount": 9,
+      "inventory": {
+        "downloaded": 9,
+        "brochures": 0,
+        "images": 9,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1180,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-048",
+      "slug": "la-vista-ras-el-hekma",
+      "name": "La Vista Ras El Hekma",
+      "nameAr": "لافيستا راس الحكمة",
+      "developer": "La Vista Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "under-construction",
+      "status": "Under Construction",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 99,
+      "mediaCount": 10,
+      "inventory": {
+        "downloaded": 10,
+        "brochures": 0,
+        "images": 9,
+        "large": 3,
+        "official": 0,
+        "maxWidth": 1937,
+        "brochure": false
+      },
+      "gaps": [
+        "projectArea",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-076",
+      "slug": "quan-tower-new-capital",
+      "name": "Quan Tower New Capital",
+      "nameAr": "كوان تاور العاصمة الإدارية",
+      "developer": "Contact Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "under-construction",
+      "status": "Under Construction (official developer update dated 2025-10-05 reports the structural framework through the 9th floor).",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 99,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 5,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 768,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::ivoire-east",
+      "slug": "ivoire-east",
+      "name": "Ivoire East",
+      "nameAr": "",
+      "developer": "PRE Developments",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Residential project marketed with units for sale",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 99,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 3,
+        "large": 0,
+        "official": 3,
+        "maxWidth": 1150,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::steigenberger-resort-ayalora-al-sokhna",
+      "slug": "steigenberger-resort-ayalora-al-sokhna",
+      "name": "Steigenberger Resort Ayalora, Al Sokhna",
+      "nameAr": "",
+      "developer": "Alarinova",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "under-construction",
+      "status": "Under construction; reported construction progress had reached 30%.",
+      "verification": "HIGH",
+      "sourceDate": "2026-10-06",
+      "score": 99,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 0,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 0,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-047",
+      "slug": "la-vista-bay-east-north-coast",
+      "name": "La Vista Bay East North Coast",
+      "nameAr": "لافيستا باي ايست الساحل الشمالي",
+      "developer": "La Vista Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "under-construction",
+      "status": "Under Construction",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 98,
+      "mediaCount": 8,
+      "inventory": {
+        "downloaded": 8,
+        "brochures": 0,
+        "images": 8,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 648,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-068",
+      "slug": "palm-hills-new-alamein",
+      "name": "Palm Hills New Alamein",
+      "nameAr": "بالم هيلز العلمين الجديدة",
+      "developer": "Palm Hills Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "selling",
+      "status": "Active sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 98,
+      "mediaCount": 10,
+      "inventory": {
+        "downloaded": 10,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1250,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-084",
+      "slug": "sea-view-north-coast",
+      "name": "Sea View North Coast",
+      "nameAr": "سي فيو الساحل الشمالي",
+      "developer": "Jdar Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 98,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 4,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1093,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-099",
+      "slug": "the-groove-ain-sokhna",
+      "name": "The Groove Ain Sokhna",
+      "nameAr": "ذا جروف العين السخنة",
+      "developer": "DM Development",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "under-construction",
+      "status": "Under construction",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 98,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 8,
+        "large": 1,
+        "official": 0,
+        "maxWidth": 2560,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-113",
+      "slug": "i-business-park-towers",
+      "name": "I Business Park",
+      "nameAr": "ابراج اي بيزنس بارك",
+      "developer": "ARQA Development Group",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "under-construction",
+      "status": "Under construction; a large percentage of construction was completed as of February 2025.",
+      "verification": "HIGH",
+      "sourceDate": "2026-10-06",
+      "score": 98,
+      "mediaCount": 0,
+      "inventory": {
+        "downloaded": 0,
+        "brochures": 0,
+        "images": 8,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "media",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-055",
+      "slug": "marseilia-beach-4-north-coast",
+      "name": "Marseilia Beach 4 North Coast",
+      "nameAr": "مارسيليا بيتش 4 الساحل الشمالي",
+      "developer": "Marseilia Group",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "selling",
+      "status": "For sale",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 97,
+      "mediaCount": 9,
+      "inventory": {
+        "downloaded": 9,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1016,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::unoia",
+      "slug": "unoia",
+      "name": "UNOIA",
+      "nameAr": "",
+      "developer": "Voya Development",
+      "area": "Sheikh Zayed",
+      "typeCategory": "residential",
+      "statusCode": "new-launch",
+      "status": "Launched",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 97,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 2,
+        "large": 0,
+        "official": 2,
+        "maxWidth": 1440,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-010",
+      "slug": "azha-ain-sokhna",
+      "name": "Azha Sokhna",
+      "nameAr": "ازها العين السخنة",
+      "developer": "Madaar Developments",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "under-construction",
+      "status": "Under Construction",
+      "verification": "HIGH",
+      "sourceDate": "2026-10-06",
+      "score": 96,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1185,
+        "brochure": false
+      },
+      "gaps": [
+        "delivery",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-060",
+      "slug": "mountain-view-north-coast-ras-el-hekma",
+      "name": "Mountain View Ras El Hekma",
+      "nameAr": "ماونتن فيو الساحل الشمالي",
+      "developer": "Mountain View",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "new-launch",
+      "status": "Currently marketed, with Skala identified as the newest island launch.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 96,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1200,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-095",
+      "slug": "swan-lake-residence",
+      "name": "Swan Lake Residences",
+      "nameAr": "سوان ليك ريزيدنس",
+      "developer": "Hassan Allam Properties",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "The Phoenix sub-phase is reported as actively selling.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 96,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1100,
+        "brochure": false
+      },
+      "gaps": [
+        "projectArea",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-104",
+      "slug": "v-business-tower-new-capital",
+      "name": "V Business Tower New Capital",
+      "nameAr": "ڤي بيزنس تاور العاصمة الادارية",
+      "developer": "V Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 96,
+      "mediaCount": 4,
+      "inventory": {
+        "downloaded": 4,
+        "brochures": 0,
+        "images": 13,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-017",
+      "slug": "cali-coast-north-coast",
+      "name": "Cali Coast North Coast",
+      "nameAr": "كالي كوست الساحل الشمالي",
+      "developer": "Maven Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 95,
+      "mediaCount": 7,
+      "inventory": {
+        "downloaded": 7,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 768,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-069",
+      "slug": "palm-hills-sokhna",
+      "name": "Palm Hills Sokhna",
+      "nameAr": "بالم هيلز العين السخنة",
+      "developer": "Palm Hills Developments",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "resale",
+      "status": "Sold out at the developer level; offers are resale.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 94,
+      "mediaCount": 11,
+      "inventory": {
+        "downloaded": 11,
+        "brochures": 0,
+        "images": 12,
+        "large": 9,
+        "official": 0,
+        "maxWidth": 2804,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::new-kairo",
+      "slug": "new-kairo",
+      "name": "New Kairo",
+      "nameAr": "",
+      "developer": "The G Developments",
+      "area": "New Cairo",
+      "typeCategory": "mixed",
+      "statusCode": "ready",
+      "status": "In development; fully finished villas and apartments are being delivered",
+      "verification": "HIGH",
+      "sourceDate": "2026-10-06",
+      "score": 94,
+      "mediaCount": 7,
+      "inventory": {
+        "downloaded": 7,
+        "brochures": 0,
+        "images": 0,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 0,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-005",
+      "slug": "alma-compound-sheikh-zayed",
+      "name": "ALMA",
+      "nameAr": "كمبوند الما الشيخ زايد",
+      "developer": "IWAN Developments",
+      "area": "Sheikh Zayed",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 93,
+      "mediaCount": 1,
+      "inventory": {
+        "downloaded": 1,
+        "brochures": 0,
+        "images": 12,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 700,
+        "brochure": false
+      },
+      "gaps": [
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-008",
+      "slug": "aurora-new-capital-mall",
+      "name": "Aurora New Capital Mall",
+      "nameAr": "مول ارورا العاصمة الإدارية",
+      "developer": "Doja Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "resale",
+      "status": "RTM/resale and selling; the source reports limited developer inventory",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 93,
+      "mediaCount": 7,
+      "inventory": {
+        "downloaded": 7,
+        "brochures": 0,
+        "images": 4,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 768,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-033",
+      "slug": "hacienda-bay-north-coast",
+      "name": "Hacienda Bay",
+      "nameAr": "هاسيندا باي الساحل الشمالي",
+      "developer": "Palm Hills Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "unknown",
+      "status": "New release: Building C in the Golf View phase",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 93,
+      "mediaCount": 1,
+      "inventory": {
+        "downloaded": 1,
+        "brochures": 0,
+        "images": 17,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 800,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-078",
+      "slug": "rivan-new-capital-compound",
+      "name": "Rivan New Capital Compound",
+      "nameAr": "كمبوند ريفان",
+      "developer": "Altameer Arabian",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "Ready to Move (delivered since 2024)",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 93,
+      "mediaCount": 1,
+      "inventory": {
+        "downloaded": 1,
+        "brochures": 1,
+        "images": 10,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "weakMedia"
+      ]
+    },
+    {
+      "id": "BM-106",
+      "slug": "vinci-new-capital",
+      "name": "Vinci New Capital",
+      "nameAr": "كمبوند فينشي العاصمة",
+      "developer": "Misr Italia Developments",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 93,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 13,
+        "large": 10,
+        "official": 0,
+        "maxWidth": 2391,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-023",
+      "slug": "de-joya-3-new-capital",
+      "name": "De Joya 3 New Capital",
+      "nameAr": "كمبوند دي جويا 3",
+      "developer": "Taj Misr",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "Ready to move; limited remaining inventory.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 92,
+      "mediaCount": 8,
+      "inventory": {
+        "downloaded": 8,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "projectArea",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-025",
+      "slug": "double-two-tower-new-capital",
+      "name": "Double Two Tower New Capital",
+      "nameAr": "دبل تو تاور",
+      "developer": "Nakheel Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 92,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 4,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::maresidence-signature-rotana",
+      "slug": "maresidence-signature-rotana",
+      "name": "MAResidence Signature Rotana",
+      "nameAr": "",
+      "developer": "Al Marasem International",
+      "area": "Sheikh Zayed",
+      "typeCategory": "residential",
+      "statusCode": "new-launch",
+      "status": "Launched",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 92,
+      "mediaCount": 0,
+      "inventory": {
+        "downloaded": 0,
+        "brochures": 0,
+        "images": 8,
+        "large": 0,
+        "official": 8,
+        "maxWidth": 650,
+        "brochure": false
+      },
+      "gaps": [
+        "media",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-046",
+      "slug": "la-mirada-compound-new-cairo",
+      "name": "La Mirada New Cairo Compound",
+      "nameAr": "كمبوند لاميرادا القاهرة الجديدة",
+      "developer": "Grand Plaza Developments",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "under-construction",
+      "status": "Under Construction",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-05-03",
+      "score": 91,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 7,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1249,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-101",
+      "slug": "the-marq-ville-new-cairo",
+      "name": "The Marq Ville Mostakbal City",
+      "nameAr": "كمبوند ذا مارك فيل",
+      "developer": "The Address Real Estate Development Company",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "Nearing delivery; unit handover started in 2024",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 91,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 9,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::jazura",
+      "slug": "jazura",
+      "name": "Jazura",
+      "nameAr": "",
+      "developer": "Samco Holding",
+      "area": "New Cairo",
+      "typeCategory": "mixed",
+      "statusCode": "under-construction",
+      "status": "Construction started",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 91,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 0,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 0,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::nammos-ras-el-hekma",
+      "slug": "nammos-ras-el-hekma",
+      "name": "Nammos Ras El Hekma",
+      "nameAr": "",
+      "developer": "Modon Holding, in partnership with Nammos Hotels & Resorts",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "new-launch",
+      "status": "Announced",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 91,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 0,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 0,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::village-de-la-capitale",
+      "slug": "village-de-la-capitale",
+      "name": "Village de la Capitale",
+      "nameAr": "",
+      "developer": "Palm Hills Developments",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "new-launch",
+      "status": "Launching now",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 91,
+      "mediaCount": 3,
+      "inventory": {
+        "downloaded": 3,
+        "brochures": 0,
+        "images": 6,
+        "large": 1,
+        "official": 6,
+        "maxWidth": 2500,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-012",
+      "slug": "baymount-sokhna",
+      "name": "Baymount Sokhna",
+      "nameAr": "قرية باي ماونت العين السخنة",
+      "developer": "MAVEN Developments",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "ready",
+      "status": "Ready/Delivered",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 90,
+      "mediaCount": 11,
+      "inventory": {
+        "downloaded": 11,
+        "brochures": 0,
+        "images": 14,
+        "large": 1,
+        "official": 0,
+        "maxWidth": 2937,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-103",
+      "slug": "three-sixty-mall-new-cairo",
+      "name": "Three Sixty Mall New Cairo",
+      "nameAr": "مول ثري سيكستي",
+      "developer": "Landmark Sabbour Developments",
+      "area": "New Cairo",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Units are listed, but current availability should be confirmed.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 90,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1170,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-107",
+      "slug": "vye-sodic-new-zayed-compound",
+      "name": "VYE Sodic New Zayed",
+      "nameAr": "كمبوند فاي سوديك الشيخ زايد",
+      "developer": "SODIC",
+      "area": "Sheikh Zayed",
+      "typeCategory": "residential",
+      "statusCode": "unknown",
+      "status": "Ongoing developer-direct sales phase (described in July 2026).",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 89,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 5,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1200,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "projectArea",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-009",
+      "slug": "avalon-new-capital",
+      "name": "Avalon Mall New Capital",
+      "nameAr": "مول افالون العاصمة الادارية",
+      "developer": "W Assets Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Units are available for booking.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 88,
+      "mediaCount": 4,
+      "inventory": {
+        "downloaded": 4,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-024",
+      "slug": "dorado-mall-new-capital",
+      "name": "Dorado Mall New Capital",
+      "nameAr": "مول دورادو العاصمة الادارية",
+      "developer": "Capital Link Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "selling",
+      "status": "Listed for sale; current unit availability should be confirmed",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 88,
+      "mediaCount": 1,
+      "inventory": {
+        "downloaded": 1,
+        "brochures": 0,
+        "images": 5,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-045",
+      "slug": "kernel-business-hub-new-cairo",
+      "name": "Kernel Business Hub New Cairo",
+      "nameAr": "كارنيل بيزنس هب",
+      "developer": "Affix Developments",
+      "area": "New Cairo",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Completion date recorded as May 2024; status not explicitly stated",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 88,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 9,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::q-bay",
+      "slug": "q-bay",
+      "name": "Q Bay",
+      "nameAr": "",
+      "developer": "Q Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "new-launch",
+      "status": "New launch (2026)",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 88,
+      "mediaCount": 9,
+      "inventory": {
+        "downloaded": 9,
+        "brochures": 0,
+        "images": 0,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 0,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-020",
+      "slug": "coast-82-north-coast",
+      "name": "Coast 82 North Coast",
+      "nameAr": "كوست 82 الساحل الشمالي",
+      "developer": "Hyde Park Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "ready",
+      "status": "Ready/Delivered",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 87,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 13,
+        "large": 11,
+        "official": 0,
+        "maxWidth": 3958,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-079",
+      "slug": "rixoz-mall-new-capital",
+      "name": "Rixoz Mall New Capital",
+      "nameAr": "ريكسوز مول العاصمة الادارية",
+      "developer": "Four Season Group",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 86,
+      "mediaCount": 0,
+      "inventory": {
+        "downloaded": 0,
+        "brochures": 0,
+        "images": 8,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "media",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-108",
+      "slug": "white-14-downtown-business-complex",
+      "name": "White 14 Downtown",
+      "nameAr": "مول وايت 14 بيزنس",
+      "developer": "Master Builder Group (MBG)",
+      "area": "New Capital City",
+      "typeCategory": "mixed",
+      "statusCode": "selling",
+      "status": "Listed for sale",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 86,
+      "mediaCount": 2,
+      "inventory": {
+        "downloaded": 2,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 768,
+        "brochure": false
+      },
+      "gaps": [
+        "projectArea",
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-111",
+      "slug": "zed-east-new-cairo",
+      "name": "ZED East New Cairo",
+      "nameAr": "زيد ايست القاهرة الجديدة",
+      "developer": "Ora Developers",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "Initial handovers have started; the project is not stated to be fully delivered.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 86,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 7,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1457,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::montania-gate",
+      "slug": "montania-gate",
+      "name": "Montania Gate",
+      "nameAr": "",
+      "developer": "Everestview Development",
+      "area": "Sheikh Zayed",
+      "typeCategory": "mixed",
+      "statusCode": "new-launch",
+      "status": "Launched",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 86,
+      "mediaCount": 7,
+      "inventory": {
+        "downloaded": 7,
+        "brochures": 0,
+        "images": 0,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 0,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-016",
+      "slug": "cairo-gate-emaar-sheikh-zayed",
+      "name": "Cairo Gate Emaar Sheikh Zayed",
+      "nameAr": "كايرو جيت الشيخ زايد",
+      "developer": "Emaar Misr",
+      "area": "Sheikh Zayed",
+      "typeCategory": "residential",
+      "statusCode": "unknown",
+      "status": "Residential unit deliveries have started.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 85,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-051",
+      "slug": "lake-view-residence",
+      "name": "Lake View Residence",
+      "nameAr": "ليك فيو ريزدنس التجمع",
+      "developer": "El Hazek Group",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "sold-out",
+      "status": "Ready and sold out",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 85,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1275,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-052",
+      "slug": "lakefront-october-compound",
+      "name": "Lakefront October Compound",
+      "nameAr": "كمبوند ليك فرونت 6 اكتوبر",
+      "developer": "Memaar Al Morshedy",
+      "area": "6th of October City",
+      "typeCategory": "residential",
+      "statusCode": "resale",
+      "status": "Completed and delivered; ready-to-move units are available in the resale market.",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 85,
+      "mediaCount": 8,
+      "inventory": {
+        "downloaded": 8,
+        "brochures": 0,
+        "images": 7,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1000,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-054",
+      "slug": "marassi-north-coast",
+      "name": "Marassi North Coast",
+      "nameAr": "مراسي الساحل الشمالي",
+      "developer": "Emaar Misr",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 85,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 21,
+        "large": 7,
+        "official": 0,
+        "maxWidth": 1687,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "delivery",
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-050",
+      "slug": "lafayette-mall-new-capital",
+      "name": "Lafayette Mall New Capital",
+      "nameAr": "لافاييت مول",
+      "developer": "Hometown Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Reported as 100% constructed",
+      "verification": "MEDIUM",
+      "sourceDate": "2026",
+      "score": 84,
+      "mediaCount": 7,
+      "inventory": {
+        "downloaded": 7,
+        "brochures": 0,
+        "images": 10,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1200,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-073",
+      "slug": "podia-towermenassat-downtown",
+      "name": "Podia Tower",
+      "nameAr": "بوديا تاور دوان تاون",
+      "developer": "Menassat Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "under-construction",
+      "status": "Under construction; 80% of the concrete structure was complete, with around 24 floors completed as of April 21, 2026.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 84,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 4,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1440,
+        "brochure": false
+      },
+      "gaps": [
+        "delivery",
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::park-sight",
+      "slug": "park-sight",
+      "name": "Park Sight",
+      "nameAr": "",
+      "developer": "IL Cazar Developments",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "new-launch",
+      "status": "Launched",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 84,
+      "mediaCount": 3,
+      "inventory": {
+        "downloaded": 3,
+        "brochures": 0,
+        "images": 0,
+        "large": 0,
+        "official": 1,
+        "maxWidth": 0,
+        "brochure": true
+      },
+      "gaps": [
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-057",
+      "slug": "mivida-new-cairo",
+      "name": "Mivida New Cairo",
+      "nameAr": "كمبوند ميفيدا القاهرة الجديدة",
+      "developer": "Emaar Misr",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "sold-out",
+      "status": "Sold out; listed as ready. The listing gives July 20, 2026 as the sold-out date.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 83,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 4,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 800,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-035",
+      "slug": "il-bosco-mostakbal-city-compound",
+      "name": "Il Bosco City",
+      "nameAr": "كمبوند البوسكو سيتي المستقبل",
+      "developer": "Misr Italia Properties",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "First phases begin handover; main amenities and clubhouse become operational",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 82,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 9,
+        "large": 5,
+        "official": 0,
+        "maxWidth": 2933,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-053",
+      "slug": "majada-sokhna",
+      "name": "Majada Ain Sokhna",
+      "nameAr": "ماجدا إيوان العين السخنة",
+      "developer": "IWAN Developments",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 82,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 9,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1200,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-070",
+      "slug": "paragon-mall-new-capital",
+      "name": "Paragon Mall New Capital",
+      "nameAr": "مول باراجون العاصمة الادارية",
+      "developer": "Buildaria Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "ready",
+      "status": "Ready/Delivered",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 82,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 7,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1170,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::v-a",
+      "slug": "v-a",
+      "name": "VÉA",
+      "nameAr": "",
+      "developer": "IL CAZAR",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "under-construction",
+      "status": "Approximately 70% construction complete",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 82,
+      "mediaCount": 1,
+      "inventory": {
+        "downloaded": 1,
+        "brochures": 1,
+        "images": 0,
+        "large": 0,
+        "official": 1,
+        "maxWidth": 0,
+        "brochure": true
+      },
+      "gaps": [
+        "weakMedia"
+      ]
+    },
+    {
+      "id": "BM-058",
+      "slug": "mountain-park-compound-ocotber",
+      "name": "Mountain Park Compound October",
+      "nameAr": "كمبوند ماونتن بارك اكتوبر",
+      "developer": "Mountain View Developments",
+      "area": "6th of October City",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 80,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 12,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1170,
+        "brochure": false
+      },
+      "gaps": [
+        "delivery",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-027",
+      "slug": "ein-hills-sokhna-resort",
+      "name": "Ein Hills Sokhna Resort",
+      "nameAr": "عين هيلز السخنة",
+      "developer": "El Shahawi Group",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 79,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 14,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1200,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::westrict",
+      "slug": "westrict",
+      "name": "Westrict",
+      "nameAr": "",
+      "developer": "TLD",
+      "area": "Sheikh Zayed",
+      "typeCategory": "mixed",
+      "statusCode": "new-launch",
+      "status": "Launched as a mixed-use development",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 79,
+      "mediaCount": 8,
+      "inventory": {
+        "downloaded": 8,
+        "brochures": 0,
+        "images": 0,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 0,
+        "brochure": false
+      },
+      "gaps": [
+        "delivery",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-015",
+      "slug": "cairo-business-plaza-new-capital",
+      "name": "Cairo Business Plaza New Capital",
+      "nameAr": "كايرو بيزنس بلازا العاصمة الادارية",
+      "developer": "Better Home",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 77,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 6,
+        "large": 1,
+        "official": 0,
+        "maxWidth": 2000,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-034",
+      "slug": "hacienda-white-north-coast",
+      "name": "Hacienda White",
+      "nameAr": "هاسيندا وايت الساحل الشمالي",
+      "developer": "Palm Hills Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "resale",
+      "status": "Resale only; direct developer sales are closed.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 77,
+      "mediaCount": 0,
+      "inventory": {
+        "downloaded": 0,
+        "brochures": 0,
+        "images": 11,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 700,
+        "brochure": false
+      },
+      "gaps": [
+        "media",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-065",
+      "slug": "october-plaza-sodic-compound",
+      "name": "October Plaza Sodic Compound",
+      "nameAr": "اكتوبر بلازا سوديك",
+      "developer": "SODIC Developments",
+      "area": "6th of October City",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 77,
+      "mediaCount": 2,
+      "inventory": {
+        "downloaded": 2,
+        "brochures": 0,
+        "images": 5,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 648,
+        "brochure": false
+      },
+      "gaps": [
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-098",
+      "slug": "the-crown-palm-hills-6th-of-october",
+      "name": "The Crown Palm Hills 6 October",
+      "nameAr": "ذا كراون بالم هيلز 6 أكتوبر",
+      "developer": "Palm Hills Developments",
+      "area": "6th of October City",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "Ready units are available for viewing and handover, alongside units with later delivery dates.",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 77,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 17,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1382,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-011",
+      "slug": "badya-palm-hills-compound",
+      "name": "Badya Palm Hills",
+      "nameAr": "بادية بالم هيلز 6 أكتوبر",
+      "developer": "Palm Hills Developments",
+      "area": "6th of October City",
+      "typeCategory": "residential",
+      "statusCode": "selling",
+      "status": "Active sales with a live selection spanning delivered districts and new phases.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 76,
+      "mediaCount": 4,
+      "inventory": {
+        "downloaded": 4,
+        "brochures": 0,
+        "images": 9,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::the-hillage",
+      "slug": "the-hillage",
+      "name": "The Hillage",
+      "nameAr": "",
+      "developer": "Madaar Developments",
+      "area": "Sheikh Zayed",
+      "typeCategory": "residential",
+      "statusCode": "unknown",
+      "status": "Current availability is not confirmed; the source advises contacting them to confirm.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 76,
+      "mediaCount": 1,
+      "inventory": {
+        "downloaded": 1,
+        "brochures": 0,
+        "images": 0,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 0,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "secondarySource",
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-013",
+      "slug": "blue-mall-new-capital",
+      "name": "Blue Mall New Capital",
+      "nameAr": "بلو مول العاصمة الادارية",
+      "developer": "Four Season Group",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "ready",
+      "status": "Ready/Delivered",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 75,
+      "mediaCount": 4,
+      "inventory": {
+        "downloaded": 4,
+        "brochures": 0,
+        "images": 4,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-032",
+      "slug": "grand-square-mall-new-capital",
+      "name": "Grand Square Mall New Capital",
+      "nameAr": "جراند سكوير مول",
+      "developer": "Pyramids Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "ready",
+      "status": "Full operational launch was described as pending; the source does not confirm that the project is fully operational.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 75,
+      "mediaCount": 5,
+      "inventory": {
+        "downloaded": 5,
+        "brochures": 0,
+        "images": 7,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1170,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-056",
+      "slug": "milano-tower-new-capital",
+      "name": "Milano Tower",
+      "nameAr": "ميلانو تاور العاصمة الادارية",
+      "developer": "Gosour Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 75,
+      "mediaCount": 4,
+      "inventory": {
+        "downloaded": 4,
+        "brochures": 0,
+        "images": 8,
+        "large": 1,
+        "official": 0,
+        "maxWidth": 1754,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-038",
+      "slug": "jaya-business-complex-new-capital",
+      "name": "Jaya Business Complex",
+      "nameAr": "مول جايا بيزنس العاصمة الادارية",
+      "developer": "Egyptian Developers",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 74,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 7,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-043",
+      "slug": "katameya-coast-north-coast",
+      "name": "Katameya Coast North Coast",
+      "nameAr": "قطامية كوست الساحل",
+      "developer": "Starlight Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 74,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 5,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-087",
+      "slug": "sky-condo-new-cairo",
+      "name": "Sky Condos New Cairo",
+      "nameAr": "سكاي كوندوز التجمع الخامس",
+      "developer": "SODIC Developments",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "Ready/Delivered",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 74,
+      "mediaCount": 5,
+      "inventory": {
+        "downloaded": 5,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "projectArea",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-039",
+      "slug": "jebal-el-sokhna-resort",
+      "name": "Jebal Ain Sokhna",
+      "nameAr": "قرية جبال العين السخنة",
+      "developer": "PRE Developments",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 73,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 10,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-062",
+      "slug": "nile-business-city-new-capital",
+      "name": "Nile Business City",
+      "nameAr": "نايل بيزنس سيتي",
+      "developer": "Nile Development",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 73,
+      "mediaCount": 9,
+      "inventory": {
+        "downloaded": 9,
+        "brochures": 0,
+        "images": 3,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 768,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-071",
+      "slug": "pavo-tower-new-capital",
+      "name": "Pavo Tower New Capital",
+      "nameAr": "بافو تاور العاصمة الادارية الجديدة",
+      "developer": "Mercon Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 73,
+      "mediaCount": 7,
+      "inventory": {
+        "downloaded": 7,
+        "brochures": 0,
+        "images": 5,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1345,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-075",
+      "slug": "pyramids-mall-new-capital",
+      "name": "Pyramids Mall New Capital",
+      "nameAr": "مول بيراميدز العاصمة الادارية الجديدة",
+      "developer": "Pyramids Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 73,
+      "mediaCount": 7,
+      "inventory": {
+        "downloaded": 7,
+        "brochures": 0,
+        "images": 5,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-092",
+      "slug": "strip-mall-new-cairo-sarai-mall",
+      "name": "Strip Mall New Cairo",
+      "nameAr": "ستريب مول التجمع الخامس",
+      "developer": "Madinet Nasr for Housing & Development (MNHD)",
+      "area": "New Cairo",
+      "typeCategory": "commercial",
+      "statusCode": "under-construction",
+      "status": "Under construction",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 73,
+      "mediaCount": 5,
+      "inventory": {
+        "downloaded": 5,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1519,
+        "brochure": false
+      },
+      "gaps": [
+        "price",
+        "projectArea",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-081",
+      "slug": "ryan-tower-new-capital",
+      "name": "Ryan Tower New Capital",
+      "nameAr": "ريان تاور العاصمة الإدارية",
+      "developer": "Khaled Sabry Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 72,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 5,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1080,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-110",
+      "slug": "x-business-complex-new-capital",
+      "name": "X Business Complex",
+      "nameAr": "مول اكس بيزنس كومبلكس",
+      "developer": "Doja Development",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Semi-constructed",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 72,
+      "mediaCount": 2,
+      "inventory": {
+        "downloaded": 2,
+        "brochures": 0,
+        "images": 3,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1080,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-067",
+      "slug": "palm-hills-6-october",
+      "name": "Palm Hills 6 October Compound",
+      "nameAr": "كمبوند بالم هيلز 6 أكتوبر",
+      "developer": "Palm Hills Developments",
+      "area": "6th of October City",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "Fully delivered",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 71,
+      "mediaCount": 10,
+      "inventory": {
+        "downloaded": 10,
+        "brochures": 0,
+        "images": 14,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 959,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-072",
+      "slug": "pavo-tower-new-capital-2",
+      "name": "Pavo Tower New Capital",
+      "nameAr": "بافو تاور العاصمة الادارية الجديدة",
+      "developer": "Mercon Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 71,
+      "mediaCount": 5,
+      "inventory": {
+        "downloaded": 5,
+        "brochures": 0,
+        "images": 5,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-080",
+      "slug": "ronza-tower-mall-new-capital",
+      "name": "Ronza Tower Mall New Capital",
+      "nameAr": "مول رونزا تاور العاصمة الادارية",
+      "developer": "Khaled Sabry Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "selling",
+      "status": "Active Sales",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 71,
+      "mediaCount": 0,
+      "inventory": {
+        "downloaded": 0,
+        "brochures": 0,
+        "images": 5,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "projectArea",
+        "media",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-088",
+      "slug": "smart-mall-new-capital",
+      "name": "Smart Mall New Capital",
+      "nameAr": "سمارت مول العاصمة الادرية",
+      "developer": "El Captain Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "under-construction",
+      "status": "Under construction",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 71,
+      "mediaCount": 0,
+      "inventory": {
+        "downloaded": 0,
+        "brochures": 0,
+        "images": 4,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 768,
+        "brochure": false
+      },
+      "gaps": [
+        "media",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-014",
+      "slug": "bo-islands-north-coast",
+      "name": "Bo Island North Coast",
+      "nameAr": "بو ايلاند الساحل الشمالى",
+      "developer": "Maxim Developments",
+      "area": "North Coast",
+      "typeCategory": "vacation",
+      "statusCode": "ready",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 70,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 3,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-004",
+      "slug": "allegria-sodic-sheikh-zayed",
+      "name": "Allegria SODIC Sheikh Zayed",
+      "nameAr": "كمبوند اليجريا الشيخ زايد",
+      "developer": "SODIC Developments",
+      "area": "Sheikh Zayed",
+      "typeCategory": "residential",
+      "statusCode": "ready",
+      "status": "Ready; handed over",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 69,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 12,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1005,
+        "brochure": false
+      },
+      "gaps": [
+        "projectArea",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-031",
+      "slug": "golden-yard-new-capital-compound",
+      "name": "Golden Yard New Capital Compound",
+      "nameAr": "كمبوند جولدن يارد العاصمة الادارية",
+      "developer": "Marseilia Group",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "resale",
+      "status": "Sold out from the developer; resale units are available",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 69,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 992,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-049",
+      "slug": "la-vista-topaz-ain-sokhna",
+      "name": "La Vista Topaz Ain Sokhna",
+      "nameAr": "لافيستا توباز العين السخنة",
+      "developer": "La Vista Developments",
+      "area": "Ain Sokhna",
+      "typeCategory": "vacation",
+      "statusCode": "ready",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 68,
+      "mediaCount": 8,
+      "inventory": {
+        "downloaded": 8,
+        "brochures": 0,
+        "images": 7,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 960,
+        "brochure": false
+      },
+      "gaps": [
+        "status",
+        "projectArea",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-090",
+      "slug": "sodic-westown-sheikh-zayed-compound",
+      "name": "Sodic Westown Sheikh Zayed",
+      "nameAr": "كمبوند سوديك ويست تاون الشيخ زايد",
+      "developer": "SODIC Development",
+      "area": "Sheikh Zayed",
+      "typeCategory": "residential",
+      "statusCode": "sold-out",
+      "status": "Primary units are reported sold out.",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 67,
+      "mediaCount": 2,
+      "inventory": {
+        "downloaded": 2,
+        "brochures": 0,
+        "images": 10,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1280,
+        "brochure": false
+      },
+      "gaps": [
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-114",
+      "slug": "oia-towers-new-capital",
+      "name": "Sofitel Oia Towers",
+      "nameAr": "اويا تاورز العاصمة الادارية",
+      "developer": "Edge Holding",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "ready",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 67,
+      "mediaCount": 12,
+      "inventory": {
+        "downloaded": 12,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1155,
+        "brochure": false
+      },
+      "gaps": [
+        "price",
+        "status",
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::33west",
+      "slug": "33west",
+      "name": "33west",
+      "nameAr": "",
+      "developer": "KUD Developments",
+      "area": "Sheikh Zayed",
+      "typeCategory": "commercial",
+      "statusCode": "under-construction",
+      "status": "Excavation and leveling works had begun, as reported on November 24, 2025.",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 67,
+      "mediaCount": 0,
+      "inventory": {
+        "downloaded": 0,
+        "brochures": 0,
+        "images": 0,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 0,
+        "brochure": false
+      },
+      "gaps": [
+        "delivery",
+        "projectArea",
+        "media",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-001",
+      "slug": "1-ninety-sabbour",
+      "name": "1-NINETY",
+      "nameAr": "واحد شارع التسعين",
+      "developer": "Landmark Sabbour",
+      "area": "New Cairo",
+      "typeCategory": "mixed",
+      "statusCode": "ready",
+      "status": "Some components are operational, including the mall and W Hotel.",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 66,
+      "mediaCount": 7,
+      "inventory": {
+        "downloaded": 7,
+        "brochures": 0,
+        "images": 6,
+        "large": 1,
+        "official": 0,
+        "maxWidth": 1900,
+        "brochure": false
+      },
+      "gaps": [
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-007",
+      "slug": "audaz-mall-new-capital",
+      "name": "Audaz Mall New Capital",
+      "nameAr": "اوداز مول العاصمة الادارية",
+      "developer": "Gates Development",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 65,
+      "mediaCount": 11,
+      "inventory": {
+        "downloaded": 11,
+        "brochures": 0,
+        "images": 5,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1145,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "delivery",
+        "status",
+        "secondarySource",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-097",
+      "slug": "the-city-compound-new-capital",
+      "name": "The City Compound New Capital",
+      "nameAr": "كمبوند ذا سيتي",
+      "developer": "Master Group",
+      "area": "New Capital City",
+      "typeCategory": "residential",
+      "statusCode": "under-construction",
+      "status": "Under Construction",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 65,
+      "mediaCount": 1,
+      "inventory": {
+        "downloaded": 1,
+        "brochures": 0,
+        "images": 9,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 750,
+        "brochure": false
+      },
+      "gaps": [
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-003",
+      "slug": "77-business-complex-new-capital",
+      "name": "77 Business Complex New Capital",
+      "nameAr": "مول 77 بيزنس العاصمة الادارية",
+      "developer": "Genoa Developments",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "ready",
+      "status": "Delivered",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 63,
+      "mediaCount": 2,
+      "inventory": {
+        "downloaded": 2,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 768,
+        "brochure": false
+      },
+      "gaps": [
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-037",
+      "slug": "infinity-tower-new-capital",
+      "name": "Infinity Tower New Capital",
+      "nameAr": "انفينيتي تاور العاصمة الادارية الجديدة",
+      "developer": "Infinity Misr",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "under-construction",
+      "status": "Under construction",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 63,
+      "mediaCount": 2,
+      "inventory": {
+        "downloaded": 2,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1080,
+        "brochure": false
+      },
+      "gaps": [
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-028",
+      "slug": "evira-mall-new-capital",
+      "name": "Evira Mall New Capital",
+      "nameAr": "ايفيرا مول العاصمة الادارية الجديدة",
+      "developer": "Four Season Group",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "MEDIUM",
+      "sourceDate": "2026-10-06",
+      "score": 62,
+      "mediaCount": 3,
+      "inventory": {
+        "downloaded": 3,
+        "brochures": 0,
+        "images": 4,
+        "large": 1,
+        "official": 0,
+        "maxWidth": 1600,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "delivery",
+        "status",
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-089",
+      "slug": "sodic-eastown-new-cairo",
+      "name": "SODIC Eastown New Cairo",
+      "nameAr": "كمبوند ايست تاون التجمع الخامس",
+      "developer": "SODIC Developments",
+      "area": "New Cairo",
+      "typeCategory": "residential",
+      "statusCode": "unknown",
+      "status": "Existing, with services operating",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 57,
+      "mediaCount": 3,
+      "inventory": {
+        "downloaded": 3,
+        "brochures": 0,
+        "images": 7,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1200,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "delivery",
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-086",
+      "slug": "seventy-mall-new-capital",
+      "name": "Seventy Mall New Capital",
+      "nameAr": "سيفنتي مول العاصمة الادارية الجديدة",
+      "developer": "Four Season Group",
+      "area": "New Capital City",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 55,
+      "mediaCount": 2,
+      "inventory": {
+        "downloaded": 2,
+        "brochures": 0,
+        "images": 4,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1200,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "NEW::etaje",
+      "slug": "etaje",
+      "name": "ETAJE",
+      "nameAr": "",
+      "developer": "Madinet Masr",
+      "area": "New Cairo",
+      "typeCategory": "mixed",
+      "statusCode": "new-launch",
+      "status": "Launched; structural works are targeted for completion within four years.",
+      "verification": "HIGH",
+      "sourceDate": "2026-10-06",
+      "score": 54,
+      "mediaCount": 1,
+      "inventory": {
+        "downloaded": 1,
+        "brochures": 0,
+        "images": 0,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 0,
+        "brochure": false
+      },
+      "gaps": [
+        "price",
+        "paymentPlan",
+        "delivery",
+        "secondarySource",
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-066",
+      "slug": "ozone-medical-center-new-cairo",
+      "name": "Ozone Medical Center New Cairo",
+      "nameAr": "مول اوزون التجمع الخامس",
+      "developer": "Catalyst Developments",
+      "area": "New Cairo",
+      "typeCategory": "commercial",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 53,
+      "mediaCount": 2,
+      "inventory": {
+        "downloaded": 2,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 802,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "secondarySource",
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-085",
+      "slug": "senet-3-downtown-new-capital",
+      "name": "Senet 3 Downtown New Capital",
+      "nameAr": "سينيت3 العاصمة الادارية الجديدة",
+      "developer": "Concept Developments",
+      "area": "New Capital City",
+      "typeCategory": "mixed",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "LOW",
+      "sourceDate": "2026-10-06",
+      "score": 53,
+      "mediaCount": 1,
+      "inventory": {
+        "downloaded": 1,
+        "brochures": 0,
+        "images": 7,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 768,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "projectArea",
+        "weakMedia",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-040",
+      "slug": "jedar-compound-6-october",
+      "name": "Jedar Compound 6 October",
+      "nameAr": "كمبوند جدار 6 أكتوبر",
+      "developer": "Iwan Developments",
+      "area": "6th of October City",
+      "typeCategory": "residential",
+      "statusCode": "unknown",
+      "status": "Unknown",
+      "verification": "LOW",
+      "sourceDate": "",
+      "score": 50,
+      "mediaCount": 6,
+      "inventory": {
+        "downloaded": 6,
+        "brochures": 0,
+        "images": 13,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 700,
+        "brochure": false
+      },
+      "gaps": [
+        "statusCode",
+        "status",
+        "unitTypes",
+        "projectArea",
+        "brochure"
+      ]
+    },
+    {
+      "id": "BM-061",
+      "slug": "mountain-view-sheikh-zayed",
+      "name": "Mountain View Sheikh Zayed (Giza Plateau)",
+      "nameAr": "ماونتن فيو الشيخ زايد",
+      "developer": "Mountain View Developments",
+      "area": "Sheikh Zayed",
+      "typeCategory": "residential",
+      "statusCode": "resale",
+      "status": "Fully delivered; current sales described as resale.",
+      "verification": "LOW",
+      "sourceDate": "",
+      "score": 48,
+      "mediaCount": 2,
+      "inventory": {
+        "downloaded": 2,
+        "brochures": 0,
+        "images": 6,
+        "large": 0,
+        "official": 0,
+        "maxWidth": 1366,
+        "brochure": false
+      },
+      "gaps": [
+        "unitTypes",
+        "projectArea",
+        "weakMedia",
+        "brochure"
+      ]
+    }
+  ]
+}

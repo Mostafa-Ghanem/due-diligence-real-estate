@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import { contentRepository } from '../lib/data/repository';
+import { projectMedia } from '../lib/media';
+import { formatPrice, lastVerified } from '../lib/facts';
+import { areaHref, areaByName } from '../lib/taxonomy';
+import { site } from '../config/site';
+interface Props { name: string; slug: string; lang: 'en' | 'ar' }
+const { name, slug, lang } = Astro.props;
+const ar = lang === 'ar';
+const p = ar ? '/ar' : '';
+const all = contentRepository.all().filter((x) => x.developer === name)
+  .sort((a, b) => (projectMedia(a.id).cover ? 0 : 1) - (projectMedia(b.id).cover ? 0 : 1));
+const delivered = all.filter((x) => x.statusCode === 'ready' || x.statusCode === 'resale');
+const current = all.filter((x) => !delivered.includes(x));
+const areaList = [...new Set(all.map((x) => x.area.en))];
+// Official site: the most common official URL host recorded by the 2026 research on this developer's projects.
+const hosts = all.map((x) => x.latest?.officialUrl).filter(Boolean).map((u) => new URL(u!).origin);
+const official = hosts.sort((a, b) => hosts.filter((h) => h === b).length - hosts.filter((h) => h === a).length)[0];
+const hero = all.map((x) => projectMedia(x.id).cover).find(Boolean);
+const verified = all.map(lastVerified).sort().reverse()[0];
+const t = ar
+  ? { title: `${name} — مشروعات المطور وأسعارها 2026 | D.U.E Diligence العقارية`, desc: `كل مشروعات ${name} على D.U.E Diligence العقارية: ${all.length} مشروع في ${areaList.length} منطقة بأسعار وخطط سداد منشورة.`, crumbs: 'المطورون', projects: 'مشروع', areas: 'مناطق النشاط', site: 'الموقع الرسمي', current: 'مشروعات حالية', delivered: 'مشروعات مسلّمة / جاهزة', overview: 'نظرة سريعة', table: { project: 'المشروع', area: 'المنطقة', price: 'يبدأ من', status: 'التسليم' }, note: `بيانات المطور مجمعة من صفحات مشروعاته على D.U.E Diligence العقارية. آخر تحقق: ${verified}. نبذة وتاريخ الشركة قيد المراجعة من مصادر رسمية ولن تُنشر قبل تأكيدها.` }
+  : { title: `${name} — projects & 2026 prices | D.U.E Diligence Real Estate`, desc: `All ${name} projects on D.U.E Diligence Real Estate: ${all.length} projects in ${areaList.length} areas with published prices and payment plans.`, crumbs: 'Developers', projects: 'projects', areas: 'Active areas', site: 'Official website', current: 'Current projects', delivered: 'Delivered / ready projects', overview: 'At a glance', table: { project: 'Project', area: 'Area', price: 'From', status: 'Delivery' }, note: `Developer data is compiled from its project pages on D.U.E Diligence Real Estate. Last verified: ${verified}. Company profile and history are being reviewed against official sources and will not be published until confirmed.` };
+---
+<BaseLayout title={t.title} description={t.desc} lang={lang} canonical={`${site.url}${p}/developers/${slug}/`} alternate={`${site.url}${ar ? '' : '/ar'}/developers/${slug}/`} image={hero?.url}>
+<div class="container">
+  <nav class="crumbs"><a href={`${p}/`}>{ar ? 'الرئيسية' : 'Home'}</a><span>/</span><span>{t.crumbs}</span><span>/</span><span>{name}</span></nav>
+  <div class="dev-head">
+    <div class="dev-avatar dev-avatar-lg">{name.slice(0, 1)}</div>
+    <div>
+      <h1 class="p-title">{name}</h1>
+      <div class="p-sub"><span><b>{all.length}</b> {t.projects}</span><span>{t.areas}: {areaList.map((a, i) => <>{i > 0 && ' · '}<a class="u" href={areaHref(a, lang)}>{ar ? areaByName(a)?.ar ?? a : a}</a></>)}</span>{official && <span><a class="u" href={official} target="_blank" rel="nofollow noopener">{t.site} ↗</a></span>}</div>
+    </div>
+  </div>
+  <div class="table-wrap"><h2 class="h3" style="margin-bottom:12px">{t.overview}</h2>
+    <table class="tbl"><thead><tr><th>{t.table.project}</th><th>{t.table.area}</th><th>{t.table.price}</th><th>{t.table.status}</th></tr></thead>
+    <tbody>{all.map((x) => <tr><td><a href={`${p}/projects/${x.slug}/`}>{ar ? x.name.ar || x.name.en : x.name.en}</a></td><td>{ar ? x.area.ar : x.area.en}</td><td class="price">{formatPrice(x, lang) || '—'}</td><td>{x.deliveryYear ?? (x.statusCode === 'ready' ? (ar ? 'جاهز' : 'Ready') : '—')}</td></tr>)}</tbody></table>
+  </div>
+  <p class="area-note" style="margin:16px 0 0">{t.note}</p>
+</div>
+{current.length > 0 && <section class="section"><div class="container"><div class="section-head"><h2 class="h2">{t.current} ({current.length})</h2></div><div class="cards">{current.map((x) => <ProjectCard project={x} lang={lang}/>)}</div></div></section>}
+{delivered.length > 0 && <section class="section section-warm"><div class="container"><div class="section-head"><h2 class="h2">{t.delivered} ({delivered.length})</h2></div><div class="cards">{delivered.map((x) => <ProjectCard project={x} lang={lang}/>)}</div></div></section>}
+</BaseLayout>

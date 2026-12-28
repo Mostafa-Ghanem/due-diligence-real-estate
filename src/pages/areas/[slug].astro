@@ -1,0 +1,7 @@
+---
+import AreaPage from '../../components/AreaPage.astro';
+import { areaBySlug } from '../../lib/taxonomy';
+const area = areaBySlug(Astro.params.slug ?? '');
+if (!area) return Astro.redirect('/projects/', 302);
+---
+<AreaPage area={area} lang="en"/>

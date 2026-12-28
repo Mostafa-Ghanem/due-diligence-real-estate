@@ -1,0 +1,52 @@
+---
+import type { Project } from '../lib/data/schema';
+import { site } from '../config/site';
+interface Props { project?: Project; lang: 'en' | 'ar' }
+const { project, lang } = Astro.props;
+const ar = lang === 'ar';
+const t = ar
+  ? { name: 'الاسم', phone: 'رقم الموبايل', time: 'أفضل وقت للتواصل', any: 'أي وقت', morning: 'صباحًا', evening: 'مساءً', submit: 'اطلب التفاصيل', ok: 'تم استلام طلبك. سيتواصل معك أحد مستشارينا خلال ساعات العمل.' }
+  : { name: 'Full name', phone: 'Mobile number', time: 'Best time to call', any: 'Any time', morning: 'Morning', evening: 'Evening', submit: 'Request details', ok: 'Thank you — your request is in. An advisor will contact you during working hours.' };
+---
+<form class="form" data-lead-form data-endpoint={site.leadEndpoint} data-whatsapp={site.whatsapp} novalidate>
+  <div class="form-fields" style="display:grid;gap:10px">
+    <label class="visually-hidden" for="lf-name">{t.name}</label><input id="lf-name" name="name" required autocomplete="name" placeholder={t.name}/>
+    <label class="visually-hidden" for="lf-phone">{t.phone}</label><input id="lf-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder={t.phone} dir="ltr"/>
+    <label class="visually-hidden" for="lf-time">{t.time}</label><select id="lf-time" name="call_time"><option value="any">{t.time}: {t.any}</option><option value="morning">{t.morning}</option><option value="evening">{t.evening}</option></select>
+    <input type="hidden" name="project_id" value={project?.id ?? ''}/><input type="hidden" name="project_name" value={project?.name.en ?? ''}/>
+    <input type="hidden" name="language" value={lang}/><input type="hidden" name="page"/><input type="hidden" name="source"/><input type="hidden" name="utm"/>
+    <button class="btn btn-primary" type="submit">{t.submit}</button>
+  </div>
+  <div class="form-ok" role="status">{t.ok}</div>
+</form>
+<script>
+  // Attribution: keep the first-touch UTM/gclid/fbclid for the session and attach it to every lead.
+  const KEY = 'due_attr';
+  const qs = new URLSearchParams(location.search);
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+  let attr: Record<string, string> = {};
+  try { attr = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch {}
+  if (keys.some((k) => qs.get(k))) { attr = Object.fromEntries(keys.filter((k) => qs.get(k)).map((k) => [k, qs.get(k)!])); try { sessionStorage.setItem(KEY, JSON.stringify(attr)); } catch {} }
+  const track = (event: string, params: Record<string, unknown> = {}) => { (window as any).dataLayer = (window as any).dataLayer || []; (window as any).dataLayer.push({ event, ...params }); };
+  document.querySelectorAll<HTMLElement>('[data-event]').forEach((el) => el.addEventListener('click', () => track(el.dataset.event!, { project_id: (document.querySelector('[name=project_id]') as HTMLInputElement | null)?.value })));
+  document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
+    (form.elements.namedItem('page') as HTMLInputElement).value = location.pathname;
+    (form.elements.namedItem('source') as HTMLInputElement).value = attr.utm_source || document.referrer || 'direct';
+    (form.elements.namedItem('utm') as HTMLInputElement).value = JSON.stringify(attr);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data = Object.fromEntries(new FormData(form).entries());
+      const endpoint = form.dataset.endpoint;
+      if (endpoint) { try { await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); } catch {} }
+      // No CRM endpoint yet: hand the request to WhatsApp so it is never lost.
+      else if (form.dataset.whatsapp) {
+        const skip = new Set(['utm', 'source']);
+        const text = Object.entries(data).filter(([k, v]) => v && !skip.has(k)).map(([k, v]) => `${k}: ${v}`).join('\n');
+        window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`, '_blank');
+      }
+      track('generate_lead', { project_id: data.project_id, language: data.language });
+      form.classList.add('is-sent');
+    });
+  });
+</script>
