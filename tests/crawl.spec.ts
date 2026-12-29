@@ -55,7 +55,10 @@ test('every rule in the redirect map is honoured', async ({ request }) => {
   for (const rule of active) {
     const { status, location } = await statusOf(request, rule.from);
     expect(status, rule.from).toBe(Number(rule.action));
-    if (rule.action === '301') expect(new URL(location, 'http://x').pathname, rule.from).toBe(new URL(rule.to, 'http://x').pathname);
+    if (rule.action === '301') {
+      expect(location, `${rule.from} location header`).toBeTruthy();
+      expect(new URL(location!, 'http://x').pathname, rule.from).toBe(new URL(rule.to, 'http://x').pathname);
+    }
   }
 });
 
