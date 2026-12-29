@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import projects from '../src/data/projects.json';
+import projects from '../src/data/projects.json' with { type: "json" };
 
 test('all 131 publishable project routes resolve EN + AR', async ({request}) => {
   expect(projects).toHaveLength(131);
