@@ -71,7 +71,7 @@ const t = ar ? {
   <div class="container hero-inner">
     <h1 class="display">{t.h1}</h1>
     <p class="lead">{t.lead}</p>
-    <div class="hero-tabs" role="tablist" aria-label={ar ? 'تصفية سريعة' : 'Quick mode'}>
+    <div class="hero-tabs" role="group" aria-label={ar ? 'تصفية سريعة' : 'Quick mode'}>
       <button type="button" class="hero-tab is-on" data-htab-status="" data-htab-type="">{ar ? 'كل المشروعات' : 'All Projects'}</button>
       <button type="button" class="hero-tab" data-htab-status="new-launch" data-htab-type="">{t.launchesH}</button>
       <button type="button" class="hero-tab" data-htab-status="ready" data-htab-type="">{t.readyH}</button>
