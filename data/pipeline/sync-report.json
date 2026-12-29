@@ -1,28 +1,26 @@
 {
-  "ranAt": "2026-12-28T10:48:05.849Z",
-  "elapsedSec": 10.8,
+  "ranAt": "2026-12-29T12:06:14.314Z",
+  "elapsedSec": 13.2,
   "llmTokensUsed": 0,
-  "totalProjects": 330,
+  "totalProjects": 1325,
   "newProjectsAdded": 200,
-  "baselineUniqueKept": 130,
-  "duplicatesRemoved": [
-    "BM-072 (Pavo Tower New Capital)"
-  ],
-  "baselineMatchedPF": 20,
-  "baselinePricesRefreshed": 20,
-  "imagesDownloaded": 936,
+  "baselineUniqueKept": 1125,
+  "duplicatesRemoved": [],
+  "baselineMatchedPF": 210,
+  "baselinePricesRefreshed": 208,
+  "imagesDownloaded": 1244,
   "imagesFailed": 0,
-  "masterplansAdded": 8,
-  "brochuresLinked": 13,
+  "masterplansAdded": 0,
+  "brochuresLinked": 0,
   "audit": {
-    "withPrice": 329,
-    "priceCoveragePct": 99.7,
-    "zeroImg": 6,
-    "oneImg": 3,
-    "multiImg": 321,
-    "imageCoveragePct": 98.2,
-    "multiImagePct": 97.3,
-    "hasMasterplan": 55,
-    "totalGalleryImages": 1969
+    "withPrice": 1112,
+    "priceCoveragePct": 83.9,
+    "zeroImg": 440,
+    "oneImg": 14,
+    "multiImg": 871,
+    "imageCoveragePct": 66.8,
+    "multiImagePct": 65.7,
+    "hasMasterplan": 108,
+    "totalGalleryImages": 4502
   }
 }
