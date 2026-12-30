@@ -1,6 +1,6 @@
 {
-  "ranAt": "2026-12-29T12:06:14.314Z",
-  "elapsedSec": 13.2,
+  "ranAt": "2026-12-30T11:38:17.833Z",
+  "elapsedSec": 8.7,
   "llmTokensUsed": 0,
   "totalProjects": 1325,
   "newProjectsAdded": 200,
@@ -8,7 +8,7 @@
   "duplicatesRemoved": [],
   "baselineMatchedPF": 210,
   "baselinePricesRefreshed": 208,
-  "imagesDownloaded": 1244,
+  "imagesDownloaded": 932,
   "imagesFailed": 0,
   "masterplansAdded": 0,
   "brochuresLinked": 0,
@@ -16,11 +16,11 @@
     "withPrice": 1112,
     "priceCoveragePct": 83.9,
     "zeroImg": 440,
-    "oneImg": 14,
-    "multiImg": 871,
+    "oneImg": 11,
+    "multiImg": 874,
     "imageCoveragePct": 66.8,
-    "multiImagePct": 65.7,
+    "multiImagePct": 66,
     "hasMasterplan": 108,
-    "totalGalleryImages": 4502
+    "totalGalleryImages": 4527
   }
 }
