@@ -1,11 +1,11 @@
 {
-  "ranAt": "2026-12-31T12:00:04.426Z",
-  "verifiedDate": "2026-12-31",
-  "elapsedSec": 31.5,
+  "ranAt": "2027-01-01T12:18:52.187Z",
+  "verifiedDate": "2027-01-01",
+  "elapsedSec": 25.9,
   "llmTokensUsed": 0,
-  "totalUnits": 1796,
-  "pfDetailPagesFetched": 630,
-  "pfUnitRows": 1137,
-  "projectFallbackRows": 659,
+  "totalUnits": 1782,
+  "pfDetailPagesFetched": 629,
+  "pfUnitRows": 1121,
+  "projectFallbackRows": 661,
   "uniqueProjectsCovered": 1109
 }
